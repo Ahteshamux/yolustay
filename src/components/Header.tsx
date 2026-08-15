@@ -11,6 +11,7 @@ const nav = [
   { href: "/buildings", label: "Buildings" },
   { href: "/rent-a-car", label: "Rent a Car" },
   { href: "/security", label: "Security" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 

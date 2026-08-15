@@ -1,10 +1,19 @@
 import type { MetadataRoute } from "next";
 import { apartments } from "@/data/apartments";
 import { buildings } from "@/data/buildings";
+import { publishedPosts } from "@/data/blog";
 import { site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/apartments", "/buildings", "/rent-a-car", "/security", "/contact"];
+  const staticRoutes = [
+    "",
+    "/apartments",
+    "/buildings",
+    "/rent-a-car",
+    "/security",
+    "/blog",
+    "/contact",
+  ];
 
   return [
     ...staticRoutes.map((route) => ({
@@ -21,6 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${site.url}/apartments/${a.slug}`,
       changeFrequency: "weekly" as const,
       priority: 0.9,
+    })),
+    ...publishedPosts.map((p) => ({
+      url: `${site.url}/blog/${p.slug}`,
+      lastModified: p.date,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

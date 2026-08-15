@@ -60,6 +60,7 @@ export default function Footer() {
             </li>
             <FooterLink href="/rent-a-car">Rent a car</FooterLink>
             <FooterLink href="/security">Private security</FooterLink>
+            <FooterLink href="/blog">Lahore guides</FooterLink>
           </FooterCol>
         </div>
 

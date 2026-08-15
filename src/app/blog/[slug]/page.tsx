@@ -1,0 +1,152 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import StickyWhatsApp from "@/components/StickyWhatsApp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { getPost, publishedPosts } from "@/data/blog";
+import { site } from "@/data/site";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return publishedPosts.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const more = publishedPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+  return (
+    <>
+      <article className="section max-w-3xl py-12">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-muted">
+          <Link href="/" className="hover:text-ink">Home</Link>
+          <span aria-hidden>/</span>
+          <Link href="/blog" className="hover:text-ink">Blog</Link>
+        </nav>
+
+        {post.date && (
+          <time
+            dateTime={post.date}
+            className="text-[11px] font-semibold uppercase tracking-widest text-muted"
+          >
+            {new Date(post.date).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </time>
+        )}
+
+        <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+          {post.title}
+        </h1>
+        <p className="mt-4 text-base leading-relaxed text-ink/60 sm:text-lg">{post.excerpt}</p>
+
+        {/*
+          Post bodies are written as HTML in src/data/blog.ts. Keep the markup
+          simple — h2, h3, p, ul, ol, blockquote, a — and the styles below
+          handle the rest.
+        */}
+        <div
+          className="mt-10 leading-relaxed text-ink/80
+                     [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-2
+                     [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand [&_blockquote]:pl-4 [&_blockquote]:text-ink/70
+                     [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-ink
+                     [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink
+                     [&_li]:mb-1.5 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-5
+                     [&_p]:mt-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5"
+          dangerouslySetInnerHTML={{ __html: post.body ?? "" }}
+        />
+
+        <aside className="mt-12 rounded-card bg-brand p-6 sm:p-8">
+          <h2 className="text-xl font-extrabold text-ink">Staying in Lahore?</h2>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/70">
+            We manage serviced apartments across five DHA towers. Send us your
+            dates and we&rsquo;ll come back with what&rsquo;s free and what it costs.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <WhatsAppButton
+              message={`Hi ${site.name}! I read your guide "${post.title}" and I'd like to ask about an apartment.`}
+              variant="ink"
+            >
+              Check availability
+            </WhatsAppButton>
+            <Link
+              href="/apartments"
+              className="rounded-full border border-ink/25 px-5 py-3 text-center text-sm font-semibold text-ink transition hover:bg-ink hover:text-white"
+            >
+              Browse apartments
+            </Link>
+          </div>
+        </aside>
+      </article>
+
+      {more.length > 0 && (
+        <section className="section max-w-3xl pb-12">
+          <h2 className="mb-5 text-xl font-extrabold tracking-tight">More guides</h2>
+          <ul className="divide-y divide-line/15 border-y border-line/15">
+            {more.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className="group flex items-center gap-4 py-4">
+                  <span className="font-semibold group-hover:text-ink/70">{p.title}</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="ml-auto h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <StickyWhatsApp
+        message={`Hi ${site.name}! I have a question about staying in Lahore.`}
+        cta="Ask us on WhatsApp"
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.excerpt,
+            datePublished: post.date,
+            author: { "@type": "Organization", name: site.name },
+            publisher: { "@type": "Organization", name: site.name },
+            mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+          }),
+        }}
+      />
+    </>
+  );
+}
