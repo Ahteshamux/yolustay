@@ -1,0 +1,277 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ApartmentCard from "@/components/ApartmentCard";
+import Gallery from "@/components/Gallery";
+import SectionHeading from "@/components/SectionHeading";
+import StickyWhatsApp from "@/components/StickyWhatsApp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { apartments, bedroomLabel, getApartment } from "@/data/apartments";
+import { getBuilding } from "@/data/buildings";
+import { site } from "@/data/site";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return apartments.map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const apartment = getApartment(slug);
+  if (!apartment) return {};
+  const building = getBuilding(apartment.buildingSlug);
+
+  return {
+    title: `${apartment.name} at ${building?.name}, ${building?.area}`,
+    description: apartment.summary,
+    alternates: { canonical: `/apartments/${apartment.slug}` },
+    openGraph: {
+      title: `${apartment.name} — ${building?.name}, Lahore`,
+      description: apartment.summary,
+      images: apartment.images.slice(0, 1),
+    },
+  };
+}
+
+export default async function ApartmentPage({ params }: Props) {
+  const { slug } = await params;
+  const apartment = getApartment(slug);
+  if (!apartment) notFound();
+
+  const building = getBuilding(apartment.buildingSlug);
+
+  const bookingMessage =
+    `Hi ${site.name}! I'd like to book the "${apartment.name}" at ${building?.name}, ` +
+    `${building?.area} (PKR ${apartment.pricePkr.toLocaleString()}/night).\n` +
+    `Check-in: \nCheck-out: \nGuests: `;
+
+  // Same building first, then anything else with a similar layout.
+  const similar = apartments
+    .filter((a) => a.slug !== apartment.slug)
+    .sort((a, b) => {
+      const score = (x: typeof apartment) =>
+        (x.buildingSlug === apartment.buildingSlug ? 2 : 0) +
+        (x.bedrooms === apartment.bedrooms ? 1 : 0);
+      return score(b) - score(a);
+    })
+    .slice(0, 3);
+
+  return (
+    <>
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="section pt-6">
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+          <Crumb href="/">Home</Crumb>
+          <Sep />
+          <Crumb href="/apartments">Apartments</Crumb>
+          <Sep />
+          <Crumb href={`/buildings/${building?.slug}`}>{building?.name}</Crumb>
+          <Sep />
+          <li aria-current="page" className="font-medium text-ink">
+            {apartment.name}
+          </li>
+        </ol>
+      </nav>
+
+      <div className="section pb-8 pt-5">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
+          {building?.name} · {building?.area}, {building?.city}
+        </p>
+        <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+          {apartment.name}
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/60 sm:text-base">
+          {apartment.summary}
+        </p>
+      </div>
+
+      <div className="section grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+        <div>
+          <Gallery images={apartment.images} alt={apartment.name} />
+
+          {/* Specs */}
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Spec label="Bedrooms" value={bedroomLabel(apartment.bedrooms)} />
+            <Spec label="Bathrooms" value={`${apartment.bathrooms}`} />
+            <Spec label="Sleeps" value={`${apartment.guests} guests`} />
+            <Spec label="Area" value={`${apartment.area.toLocaleString()} sq ft`} />
+          </dl>
+
+          <section className="mt-10">
+            <h2 className="text-xl font-bold">About this apartment</h2>
+            <p className="mt-3 leading-relaxed text-ink/70">{apartment.description}</p>
+          </section>
+
+          <section className="mt-10">
+            <h2 className="text-xl font-bold">What’s included</h2>
+            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {apartment.amenities.map((a) => (
+                <li key={a} className="flex items-center gap-2.5 text-sm text-ink/75">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand">
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 text-ink" fill="none" stroke="currentColor" strokeWidth="3.5">
+                      <path d="m5 13 4 4L19 7" />
+                    </svg>
+                  </span>
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {building && (
+            <section className="mt-10 rounded-card border border-line/15 bg-paper-2 p-6">
+              <h2 className="text-xl font-bold">The building</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">{building.about}</p>
+              <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-muted">
+                What’s nearby
+              </h3>
+              <ul className="mt-3 space-y-2">
+                {building.nearby.map((n) => (
+                  <li key={n} className="flex items-start gap-2.5 text-sm text-ink/70">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand ring-1 ring-ink/20" />
+                    {n}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={`/buildings/${building.slug}`}
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold hover:text-ink/70"
+              >
+                See all apartments in {building.name}
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </Link>
+            </section>
+          )}
+        </div>
+
+        {/* Booking card — sticky on desktop, inline on mobile */}
+        <aside className="lg:sticky lg:top-24">
+          <div className="rounded-card border border-line/20 bg-white p-6 shadow-[0_8px_40px_-20px_rgba(0,0,0,0.3)]">
+            <div className="flex items-end gap-2">
+              <span className="text-3xl font-extrabold leading-none">
+                PKR {apartment.pricePkr.toLocaleString()}
+              </span>
+              <span className="pb-0.5 text-sm text-muted">/ night</span>
+            </div>
+            <p className="mt-1.5 text-sm text-muted">
+              ≈ ${apartment.priceUsd} per night · taxes included
+            </p>
+
+            <div className="mt-5 rounded-xl bg-paper-2 p-4 text-sm text-ink/70">
+              <p className="font-semibold text-ink">Weekly &amp; monthly rates available</p>
+              <p className="mt-1 leading-relaxed">
+                Staying longer than a week? Ask for the long-stay rate when you message.
+              </p>
+            </div>
+
+            <WhatsAppButton message={bookingMessage} className="mt-5 w-full !py-4 !text-base">
+              Book on WhatsApp
+            </WhatsAppButton>
+
+            <WhatsAppButton
+              message={`Hi ${site.name}! Is the "${apartment.name}" at ${building?.name} available? I'd like to ask a few questions first.`}
+              variant="outline"
+              className="mt-2.5 w-full"
+            >
+              Ask a question
+            </WhatsAppButton>
+
+            <ul className="mt-6 space-y-2.5 border-t border-line/15 pt-5 text-sm text-ink/65">
+              <Perk>Instant confirmation on WhatsApp</Perk>
+              <Perk>No booking fee, no deposit</Perk>
+              <Perk>Free cancellation up to 48h before</Perk>
+              <Perk>Airport pickup available</Perk>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      {/* Similar */}
+      <section className="section py-16">
+        <SectionHeading
+          title="You might also like"
+          href="/apartments"
+          linkLabel="All apartments"
+        />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {similar.map((a) => (
+            <ApartmentCard key={a.slug} apartment={a} />
+          ))}
+        </div>
+      </section>
+
+      <StickyWhatsApp
+        message={bookingMessage}
+        label={`PKR ${apartment.pricePkr.toLocaleString()}`}
+        sublabel="per night"
+        cta="Book now"
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Apartment",
+            name: apartment.name,
+            description: apartment.description,
+            numberOfBedrooms: apartment.bedrooms,
+            numberOfBathroomsTotal: apartment.bathrooms,
+            occupancy: { "@type": "QuantitativeValue", maxValue: apartment.guests },
+            floorSize: {
+              "@type": "QuantitativeValue",
+              value: apartment.area,
+              unitCode: "FTK",
+            },
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Lahore",
+              addressRegion: "Punjab",
+              addressCountry: "PK",
+              streetAddress: `${building?.name}, ${building?.area}`,
+            },
+          }),
+        }}
+      />
+    </>
+  );
+}
+
+function Spec({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl border border-line/15 bg-paper-2 p-4">
+      <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</dt>
+      <dd className="mt-1 text-sm font-bold">{value}</dd>
+    </div>
+  );
+}
+
+function Perk({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex items-center gap-2.5">
+      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <path d="m5 13 4 4L19 7" />
+      </svg>
+      {children}
+    </li>
+  );
+}
+
+function Crumb({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link href={href} className="hover:text-ink">
+        {children}
+      </Link>
+    </li>
+  );
+}
+
+const Sep = () => (
+  <li aria-hidden className="text-line">
+    /
+  </li>
+);

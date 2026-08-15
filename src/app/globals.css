@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand */
+  --color-brand: #fdfe01;
+  --color-brand-dim: #e4e501;
+  --color-brand-soft: #fbfcd4;
+
+  /* Neutrals — near-black surface family */
+  --color-ink: #0b0b0c;
+  --color-ink-2: #141417;
+  --color-ink-3: #1e1e22;
+  --color-line: #2a2a30;
+  --color-muted: #8b8b94;
+  --color-paper: #ffffff;
+  --color-paper-2: #f6f6f4;
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* room for the sticky mobile WhatsApp bar */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Yellow is only ever a surface, never text on white. */
+@utility btn-brand {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3
+         text-sm font-semibold text-ink transition
+         hover:bg-brand-dim active:scale-[0.98]
+         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
+}
+
+@utility btn-ink {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3
+         text-sm font-semibold text-white transition
+         hover:bg-ink-3 active:scale-[0.98]
+         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
+}
+
+@utility btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-line/40 bg-white
+         px-5 py-3 text-sm font-semibold text-ink transition
+         hover:border-ink hover:bg-paper-2 active:scale-[0.98];
+}
+
+@utility section {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Horizontal scroll rails used on mobile listing rows */
+@utility rail {
+  @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2
+         [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

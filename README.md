@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yolu
 
-## Getting Started
+Luxury serviced apartments in Lahore — booked entirely over WhatsApp.
+Secondary services: chauffeured car rental and private security.
 
-First, run the development server:
+Built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4.
+All 33 pages are statically generated, so it can be hosted free on Vercel.
+
+---
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install     # once
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## The three things you'll change most
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Your WhatsApp number
 
-## Learn More
+Open [`src/data/site.ts`](src/data/site.ts) and edit two fields:
 
-To learn more about Next.js, take a look at the following resources:
+```ts
+whatsapp: "923000000000",        // digits only, country code, no + or spaces
+whatsappDisplay: "+92 300 000 0000",
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**This is currently a placeholder — the site won't take a real booking until you change it.**
+Every button on every page reads from here, so one edit updates the whole site.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Adding or editing an apartment
 
-## Deploy on Vercel
+All listings live in [`src/data/apartments.ts`](src/data/apartments.ts). Copy an
+existing block, change the values, and it appears automatically in:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- the home page (if you set `featured: true`)
+- the `/apartments` grid and its filters
+- its building's page
+- the sitemap, and its own page at `/apartments/<slug>`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`slug` must be unique and URL-safe — it becomes the web address.
+`bedrooms: 0` renders as "Studio" everywhere.
+`badge` (optional) shows a yellow ribbon on the card, e.g. `"Most booked"`.
+
+Buildings work the same way in [`src/data/buildings.ts`](src/data/buildings.ts),
+cars in [`src/data/cars.ts`](src/data/cars.ts), security in
+[`src/data/security.ts`](src/data/security.ts).
+
+### 3. Adding photos
+
+Every listing names its photo paths in the data file, e.g.
+`/images/apartments/penta-duplex-1.jpg`. Until that file exists, a branded
+placeholder renders in its place — which is why the site looks complete right now.
+
+To add real photos:
+
+1. Save the file into `public/images/apartments/` using **exactly** the name in the data file.
+2. Restart the dev server (or run `npm run images`).
+
+The placeholder swaps itself out. No code change needed.
+
+Folders: `public/images/{apartments,buildings,cars,security}/` plus `public/images/hero.jpg`
+for the home page hero.
+
+> Photos are matched at build time via `src/data/imageManifest.ts`, which is
+> generated automatically before `dev` and `build`. Don't edit it by hand.
+
+**Sizing:** landscape, 4:3 or 16:10, around 1600px wide, JPG. Next.js resizes
+and serves modern formats automatically.
+
+---
+
+## Structure
+
+```
+src/
+  app/
+    page.tsx                  Home
+    apartments/               Grid + filters, and /apartments/[slug]
+    buildings/                Index, and /buildings/[slug]
+    rent-a-car/  security/  contact/
+    sitemap.ts  robots.ts     SEO, generated from the data files
+  components/                 Header, Footer, cards, WhatsApp CTAs, gallery
+  data/                       ← everything you edit lives here
+```
+
+## Design notes
+
+- Brand colour is `#FDFE01`, defined once as `--color-brand` in
+  [`src/app/globals.css`](src/app/globals.css).
+- Yellow is only ever used as a **background** with black text — as pure text on
+  white it fails contrast badly and becomes unreadable. Stick to `btn-brand`,
+  or the badge/pill patterns already in the components.
+- Designed mobile-first. The sticky bottom WhatsApp bar appears on phones only;
+  on desktop the booking card sticks to the side of the apartment page instead.
+
+## Before you go live
+
+- [ ] Replace the WhatsApp number in `src/data/site.ts`
+- [ ] Confirm the five building names are correct
+- [ ] Check every price against what you actually charge
+- [ ] Add real photos
+- [ ] Set `url` in `src/data/site.ts` to your real domain (used for the sitemap and link previews)
+- [ ] Replace `src/app/favicon.ico`

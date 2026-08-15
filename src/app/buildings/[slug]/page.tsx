@@ -1,0 +1,134 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ApartmentCard from "@/components/ApartmentCard";
+import SmartImage from "@/components/SmartImage";
+import StickyWhatsApp from "@/components/StickyWhatsApp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { apartmentsByBuilding } from "@/data/apartments";
+import { buildings, getBuilding } from "@/data/buildings";
+import { site } from "@/data/site";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return buildings.map((b) => ({ slug: b.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const building = getBuilding(slug);
+  if (!building) return {};
+
+  return {
+    title: `${building.name} apartments for rent — ${building.area}, Lahore`,
+    description: `${building.blurb} Serviced apartments in ${building.name}, ${building.area} Lahore — nightly and monthly rates, booked on WhatsApp.`,
+    alternates: { canonical: `/buildings/${building.slug}` },
+  };
+}
+
+export default async function BuildingPage({ params }: Props) {
+  const { slug } = await params;
+  const building = getBuilding(slug);
+  if (!building) notFound();
+
+  const units = apartmentsByBuilding(building.slug);
+  const from = units.length ? Math.min(...units.map((u) => u.pricePkr)) : 0;
+
+  return (
+    <>
+      <section className="relative overflow-hidden bg-ink text-white">
+        <div className="absolute inset-0">
+          <SmartImage
+            src={building.image}
+            alt={building.name}
+            label={building.name}
+            sizes="100vw"
+            priority
+            className="opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/40" />
+        </div>
+
+        <div className="section relative py-16 sm:py-24">
+          <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-white/50">
+            <Link href="/" className="hover:text-brand">Home</Link>
+            <span aria-hidden>/</span>
+            <Link href="/buildings" className="hover:text-brand">Buildings</Link>
+            <span aria-hidden>/</span>
+            <span className="text-white/80">{building.name}</span>
+          </nav>
+
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">
+            {building.area}, {building.city}
+          </p>
+          <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            {building.name}
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+            {building.blurb}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <WhatsAppButton
+              message={`Hi ${site.name}! I'm interested in an apartment at ${building.name}, ${building.area}. What's available?`}
+            >
+              Check availability
+            </WhatsAppButton>
+            {units.length > 0 && (
+              <span className="rounded-full border border-white/20 px-4 py-2.5 text-sm">
+                {units.length} {units.length === 1 ? "apartment" : "apartments"} · from{" "}
+                <strong className="text-brand">PKR {from.toLocaleString()}</strong> / night
+              </span>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className="section grid gap-10 py-12 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+        <div>
+          <h2 className="text-xl font-bold">About {building.name}</h2>
+          <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>
+        </div>
+        <div className="rounded-card border border-line/15 bg-paper-2 p-6">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-muted">What’s nearby</h2>
+          <ul className="mt-4 space-y-2.5">
+            {building.nearby.map((n) => (
+              <li key={n} className="flex items-start gap-2.5 text-sm text-ink/70">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand ring-1 ring-ink/20" />
+                {n}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <section className="section pb-10">
+        <h2 className="mb-6 text-2xl font-extrabold tracking-tight">
+          Apartments in {building.name}
+        </h2>
+        {units.length > 0 ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {units.map((a) => (
+              <ApartmentCard key={a.slug} apartment={a} />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
+            <p className="text-base font-semibold">Nothing listed here right now</p>
+            <p className="mt-2 text-sm text-ink/60">
+              Message us — we often have units before they go on the site.
+            </p>
+          </div>
+        )}
+      </section>
+
+      <StickyWhatsApp
+        message={`Hi ${site.name}! I'd like to book an apartment at ${building.name}, ${building.area}.`}
+        label={building.name}
+        sublabel={units.length ? `From PKR ${from.toLocaleString()} / night` : undefined}
+        cta="Enquire"
+      />
+    </>
+  );
+}

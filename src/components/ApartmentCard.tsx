@@ -1,0 +1,60 @@
+import Link from "next/link";
+import type { Apartment } from "@/data/types";
+import { bedroomLabel } from "@/data/apartments";
+import { getBuilding } from "@/data/buildings";
+import SmartImage from "./SmartImage";
+
+export default function ApartmentCard({ apartment }: { apartment: Apartment }) {
+  const building = getBuilding(apartment.buildingSlug);
+
+  return (
+    <Link
+      href={`/apartments/${apartment.slug}`}
+      className="group flex flex-col overflow-hidden rounded-card border border-line/15 bg-white transition
+                 hover:-translate-y-0.5 hover:border-line/30 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.18)]
+                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-ink-2">
+        <SmartImage
+          src={apartment.images[0]}
+          alt={`${apartment.name} at ${building?.name ?? "Yolu"}`}
+          label={apartment.name}
+          sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw"
+          className="transition duration-500 group-hover:scale-105"
+        />
+        {apartment.badge && (
+          <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink">
+            {apartment.badge}
+          </span>
+        )}
+        <span className="absolute bottom-3 left-3 rounded-full bg-ink/90 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+          PKR {apartment.pricePkr.toLocaleString()}{" "}
+          <span className="font-normal text-white/60">/ night</span>
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
+          {building?.name} · {building?.area}
+        </p>
+        <h3 className="mt-1.5 text-base font-bold leading-snug">{apartment.name}</h3>
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink/60">
+          {apartment.summary}
+        </p>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 text-xs font-medium text-ink/70">
+          <Spec>{bedroomLabel(apartment.bedrooms)}</Spec>
+          <Dot />
+          <Spec>{apartment.bathrooms} bath</Spec>
+          <Dot />
+          <Spec>{apartment.guests} guests</Spec>
+          <Dot />
+          <Spec>{apartment.area.toLocaleString()} sq ft</Spec>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+const Spec = ({ children }: { children: React.ReactNode }) => <span>{children}</span>;
+const Dot = () => <span className="text-line/60" aria-hidden>·</span>;
