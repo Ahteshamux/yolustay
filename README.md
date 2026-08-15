@@ -78,16 +78,30 @@ and serves modern formats automatically.
 ## Structure
 
 ```
+content/
+  blog-plan.md                ← the 20-post editorial plan, briefs and house voice
 src/
   app/
     page.tsx                  Home
     apartments/               Grid + filters, and /apartments/[slug]
     buildings/                Index, and /buildings/[slug]
+    blog/                     Index, and /blog/[slug]
     rent-a-car/  security/  contact/
     sitemap.ts  robots.ts     SEO, generated from the data files
   components/                 Header, Footer, cards, WhatsApp CTAs, gallery
   data/                       ← everything you edit lives here
 ```
+
+## The blog
+
+Twenty posts are planned but none are published. The full briefs — angle, key
+points, keywords, and the house rules for not sounding AI-generated — are in
+[`content/blog-plan.md`](content/blog-plan.md).
+
+The publishing queue itself is [`src/data/blog.ts`](src/data/blog.ts). Every post
+is `status: "planned"`, which means invisible to visitors and to Google. To
+publish one: write the body, set the `date`, change status to `"published"`.
+It then appears on `/blog`, gets its own page, and is added to the sitemap.
 
 ## Design notes
 
