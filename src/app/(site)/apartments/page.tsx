@@ -3,7 +3,11 @@ import { Suspense } from "react";
 import ApartmentFilters from "@/components/ApartmentFilters";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import PageHeader from "@/components/PageHeader";
+import { getPublishedApartments } from "@/db/queries";
 import { site } from "@/data/site";
+
+/** Rebuilt hourly, and immediately whenever an apartment is saved in the admin. */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Apartments for rent in Lahore",
@@ -11,7 +15,9 @@ export const metadata: Metadata = {
     "Browse serviced studio, one, two and three-bedroom apartments in DHA Lahore. Nightly and monthly rates, daily housekeeping, booked on WhatsApp.",
 };
 
-export default function ApartmentsPage() {
+export default async function ApartmentsPage() {
+  const apartments = await getPublishedApartments();
+
   return (
     <>
       <PageHeader
@@ -22,7 +28,7 @@ export default function ApartmentsPage() {
 
       <div className="section py-10">
         <Suspense fallback={<div className="h-40" />}>
-          <ApartmentFilters />
+          <ApartmentFilters apartments={apartments} />
         </Suspense>
       </div>
 

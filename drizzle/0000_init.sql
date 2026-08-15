@@ -1,0 +1,43 @@
+CREATE TABLE "apartments" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"slug" text NOT NULL,
+	"name" text NOT NULL,
+	"building_slug" text NOT NULL,
+	"bedrooms" integer DEFAULT 0 NOT NULL,
+	"bathrooms" integer DEFAULT 1 NOT NULL,
+	"guests" integer DEFAULT 2 NOT NULL,
+	"area" integer DEFAULT 0 NOT NULL,
+	"price_pkr" integer DEFAULT 0 NOT NULL,
+	"price_usd" integer DEFAULT 0 NOT NULL,
+	"summary" text DEFAULT '' NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"amenities" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"images" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"featured" boolean DEFAULT false NOT NULL,
+	"badge" text,
+	"published" boolean DEFAULT true NOT NULL,
+	"sort_order" integer DEFAULT 0 NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "apartments_slug_unique" UNIQUE("slug")
+);
+--> statement-breakpoint
+CREATE TABLE "posts" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"slug" text NOT NULL,
+	"title" text NOT NULL,
+	"excerpt" text DEFAULT '' NOT NULL,
+	"body" text DEFAULT '' NOT NULL,
+	"head_keyword" text DEFAULT '' NOT NULL,
+	"long_tail_keywords" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"audience" text DEFAULT '' NOT NULL,
+	"key_points" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"internal_links" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"status" text DEFAULT 'planned' NOT NULL,
+	"published_at" timestamp with time zone,
+	"cover_image" text,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "posts_slug_unique" UNIQUE("slug"),
+	CONSTRAINT "posts_status_check" CHECK ("posts"."status" IN ('planned', 'published'))
+);

@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ApartmentCard from "./ApartmentCard";
-import { apartments, bedroomLabel } from "@/data/apartments";
 import { buildings } from "@/data/buildings";
+import type { ApartmentRow } from "@/db/schema";
 
 const BEDROOM_OPTIONS = [
   { value: "all", label: "Any size" },
@@ -21,7 +21,7 @@ const SORT_OPTIONS = [
   { value: "size", label: "Largest first" },
 ];
 
-export default function ApartmentFilters() {
+export default function ApartmentFilters({ apartments }: { apartments: ApartmentRow[] }) {
   const params = useSearchParams();
 
   const [building, setBuilding] = useState<string>(params.get("building") ?? "all");
@@ -52,7 +52,7 @@ export default function ApartmentFilters() {
         sorted.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
     }
     return sorted;
-  }, [building, bedrooms, guests, sort]);
+  }, [apartments, building, bedrooms, guests, sort]);
 
   const isFiltered = building !== "all" || bedrooms !== "all" || guests !== "all";
 
@@ -186,5 +186,3 @@ function Select({
     </label>
   );
 }
-
-export { bedroomLabel };

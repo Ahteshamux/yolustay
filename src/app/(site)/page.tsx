@@ -4,18 +4,24 @@ import SectionHeading from "@/components/SectionHeading";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { apartments, featuredApartments } from "@/data/apartments";
 import { buildings } from "@/data/buildings";
 import { cars } from "@/data/cars";
 import { site } from "@/data/site";
+import { getFeaturedApartments, getPublishedApartments } from "@/db/queries";
 import FaqList from "@/components/FaqList";
 
-export default function HomePage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
   const topCars = cars.slice(0, 4);
+  const [featured, all] = await Promise.all([
+    getFeaturedApartments(),
+    getPublishedApartments(),
+  ]);
 
   return (
     <>
-      <Hero />
+      <Hero apartmentCount={all.length} />
       <TrustStrip />
 
       {/* Featured apartments */}
@@ -28,7 +34,7 @@ export default function HomePage() {
           linkLabel="View all apartments"
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredApartments.slice(0, 6).map((apartment) => (
+          {featured.slice(0, 6).map((apartment) => (
             <ApartmentCard key={apartment.slug} apartment={apartment} />
           ))}
         </div>
@@ -102,7 +108,7 @@ export default function HomePage() {
 
 /* ─────────────────────────────────────────────────────────── */
 
-function Hero() {
+function Hero({ apartmentCount }: { apartmentCount: number }) {
   return (
     <section className="relative overflow-hidden bg-ink text-white">
       <div className="absolute inset-0">
@@ -150,7 +156,7 @@ function Hero() {
         </div>
 
         <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
-          <Stat value={`${apartments.length}`} label="Managed units" />
+          <Stat value={`${apartmentCount}`} label="Managed units" />
           <Stat value={`${buildings.length}`} label="Premium towers" />
           <Stat value="24/7" label="Reception" />
         </dl>

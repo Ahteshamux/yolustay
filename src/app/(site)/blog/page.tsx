@@ -3,8 +3,10 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { publishedPosts } from "@/data/blog";
+import { getPublishedPosts } from "@/db/queries";
 import { site } from "@/data/site";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Guides to staying in Lahore",
@@ -12,7 +14,9 @@ export const metadata: Metadata = {
     "Practical guides to DHA Lahore from the people who manage the apartments — costs, neighbourhoods, arrivals, power, and the things nobody tells you.",
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const publishedPosts = await getPublishedPosts();
+
   return (
     <>
       <PageHeader
@@ -31,12 +35,12 @@ export default function BlogPage() {
                 className="group flex flex-col rounded-card border border-line/15 bg-white p-6 transition
                            hover:-translate-y-0.5 hover:border-line/30 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.18)]"
               >
-                {post.date && (
+                {post.publishedAt && (
                   <time
-                    dateTime={post.date}
+                    dateTime={new Date(post.publishedAt).toISOString()}
                     className="text-[11px] font-semibold uppercase tracking-widest text-muted"
                   >
-                    {new Date(post.date).toLocaleDateString("en-GB", {
+                    {new Date(post.publishedAt).toLocaleDateString("en-GB", {
                       day: "numeric",
                       month: "long",
                       year: "numeric",

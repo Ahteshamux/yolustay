@@ -1,0 +1,240 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { isAuthenticated } from "@/lib/auth";
+import {
+  createApartment,
+  createPost,
+  deleteApartment,
+  deletePost,
+  updateApartment,
+  updatePost,
+} from "@/db/queries";
+
+/**
+ * Every action re-checks the session. A server action is a public HTTP
+ * endpoint — the fact that its button only renders behind a login is not
+ * protection on its own.
+ */
+async function requireAdmin() {
+  if (!(await isAuthenticated())) {
+    throw new Error("Not authorised");
+  }
+}
+
+/** "Penta Square Studio!" → "penta-square-studio" */
+function slugify(input: string) {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+/** Textarea with one item per line → array, blanks dropped. */
+function lines(value: FormDataEntryValue | null) {
+  return String(value ?? "")
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/* ── Apartments ───────────────────────────────────────────────────── */
+
+const apartmentSchema = z.object({
+  slug: z.string().min(1, "Slug is required").max(80),
+  name: z.string().min(1, "Name is required").max(120),
+  buildingSlug: z.string().min(1, "Pick a building"),
+  bedrooms: z.coerce.number().int().min(0).max(20),
+  bathrooms: z.coerce.number().int().min(0).max(20),
+  guests: z.coerce.number().int().min(1).max(50),
+  area: z.coerce.number().int().min(0).max(100_000),
+  pricePkr: z.coerce.number().int().min(0).max(100_000_000),
+  priceUsd: z.coerce.number().int().min(0).max(1_000_000),
+  summary: z.string().max(300),
+  description: z.string().max(8000),
+  amenities: z.array(z.string().max(120)).max(60),
+  images: z.array(z.string().max(500)).max(30),
+  featured: z.boolean(),
+  badge: z.string().max(40).nullable(),
+  published: z.boolean(),
+  sortOrder: z.coerce.number().int().min(0).max(9999),
+});
+
+function readApartmentForm(formData: FormData) {
+  const name = String(formData.get("name") ?? "");
+  const rawSlug = String(formData.get("slug") ?? "").trim();
+
+  return apartmentSchema.safeParse({
+    slug: rawSlug ? slugify(rawSlug) : slugify(name),
+    name,
+    buildingSlug: formData.get("buildingSlug"),
+    bedrooms: formData.get("bedrooms"),
+    bathrooms: formData.get("bathrooms"),
+    guests: formData.get("guests"),
+    area: formData.get("area"),
+    pricePkr: formData.get("pricePkr"),
+    priceUsd: formData.get("priceUsd"),
+    summary: String(formData.get("summary") ?? ""),
+    description: String(formData.get("description") ?? ""),
+    amenities: lines(formData.get("amenities")),
+    images: lines(formData.get("images")),
+    featured: formData.get("featured") === "on",
+    badge: String(formData.get("badge") ?? "").trim() || null,
+    published: formData.get("published") === "on",
+    sortOrder: formData.get("sortOrder") || 0,
+  });
+}
+
+/** Refreshes every public page that could show this apartment. */
+function revalidateApartment(slug: string, buildingSlug: string) {
+  revalidatePath("/");
+  revalidatePath("/apartments");
+  revalidatePath(`/apartments/${slug}`);
+  revalidatePath("/buildings");
+  revalidatePath(`/buildings/${buildingSlug}`);
+  revalidatePath("/sitemap.xml");
+}
+
+export async function saveApartmentAction(
+  id: string | null,
+  _prev: { error?: string } | null,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  await requireAdmin();
+
+  const parsed = readApartmentForm(formData);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+
+  try {
+    if (id) {
+      await updateApartment(id, parsed.data);
+    } else {
+      await createApartment(parsed.data);
+    }
+  } catch (error) {
+    const message = String(error);
+    if (message.includes("apartments_slug_unique") || message.includes("duplicate key")) {
+      return { error: `The web address "${parsed.data.slug}" is already used by another apartment.` };
+    }
+    return { error: "Could not save. Please try again." };
+  }
+
+  revalidateApartment(parsed.data.slug, parsed.data.buildingSlug);
+  redirect("/admin/apartments?saved=1");
+}
+
+export async function deleteApartmentAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "");
+  const slug = String(formData.get("slug") ?? "");
+  const buildingSlug = String(formData.get("buildingSlug") ?? "");
+  if (!id) return;
+
+  await deleteApartment(id);
+  revalidateApartment(slug, buildingSlug);
+  redirect("/admin/apartments?deleted=1");
+}
+
+/* ── Blog posts ───────────────────────────────────────────────────── */
+
+const postSchema = z.object({
+  slug: z.string().min(1, "Slug is required").max(80),
+  title: z.string().min(1, "Title is required").max(200),
+  excerpt: z.string().max(500),
+  body: z.string().max(120_000),
+  headKeyword: z.string().max(120),
+  longTailKeywords: z.array(z.string().max(160)).max(30),
+  audience: z.string().max(300),
+  keyPoints: z.array(z.string().max(400)).max(40),
+  internalLinks: z.array(z.string().max(200)).max(20),
+  status: z.enum(["planned", "published"]),
+  coverImage: z.string().max(500).nullable(),
+});
+
+function readPostForm(formData: FormData) {
+  const title = String(formData.get("title") ?? "");
+  const rawSlug = String(formData.get("slug") ?? "").trim();
+
+  return postSchema.safeParse({
+    slug: rawSlug ? slugify(rawSlug) : slugify(title),
+    title,
+    excerpt: String(formData.get("excerpt") ?? ""),
+    body: String(formData.get("body") ?? ""),
+    headKeyword: String(formData.get("headKeyword") ?? ""),
+    longTailKeywords: lines(formData.get("longTailKeywords")),
+    audience: String(formData.get("audience") ?? ""),
+    keyPoints: lines(formData.get("keyPoints")),
+    internalLinks: lines(formData.get("internalLinks")),
+    status: formData.get("status") === "published" ? "published" : "planned",
+    coverImage: String(formData.get("coverImage") ?? "").trim() || null,
+  });
+}
+
+export async function savePostAction(
+  id: string | null,
+  _prev: { error?: string } | null,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  await requireAdmin();
+
+  const parsed = readPostForm(formData);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+
+  const data = parsed.data;
+
+  // A published post with no body would be an empty page in search results.
+  if (data.status === "published" && data.body.trim().length < 50) {
+    return { error: "Write the post before publishing it — the body is empty." };
+  }
+
+  const existingPublishedAt = formData.get("publishedAt");
+  const publishedAt =
+    data.status === "published"
+      ? existingPublishedAt
+        ? new Date(String(existingPublishedAt))
+        : new Date()
+      : null;
+
+  try {
+    if (id) {
+      await updatePost(id, { ...data, publishedAt });
+    } else {
+      await createPost({ ...data, publishedAt });
+    }
+  } catch (error) {
+    const message = String(error);
+    if (message.includes("posts_slug_unique") || message.includes("duplicate key")) {
+      return { error: `The web address "${data.slug}" is already used by another post.` };
+    }
+    return { error: "Could not save. Please try again." };
+  }
+
+  revalidatePath("/blog");
+  revalidatePath(`/blog/${data.slug}`);
+  revalidatePath("/sitemap.xml");
+  redirect("/admin/blog?saved=1");
+}
+
+export async function deletePostAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "");
+  const slug = String(formData.get("slug") ?? "");
+  if (!id) return;
+
+  await deletePost(id);
+  revalidatePath("/blog");
+  revalidatePath(`/blog/${slug}`);
+  revalidatePath("/sitemap.xml");
+  redirect("/admin/blog?deleted=1");
+}

@@ -3,9 +3,11 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
-import { apartmentsByBuilding } from "@/data/apartments";
 import { buildings } from "@/data/buildings";
+import { getPublishedApartments } from "@/db/queries";
 import { site } from "@/data/site";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Buildings we host in — DHA Lahore",
@@ -13,7 +15,9 @@ export const metadata: Metadata = {
     "Penta Square, Gold Crest, Opus, Goldberg and Aurum — the five DHA Lahore towers where Yolu manages serviced apartments.",
 };
 
-export default function BuildingsPage() {
+export default async function BuildingsPage() {
+  const all = await getPublishedApartments();
+
   return (
     <>
       <PageHeader
@@ -24,8 +28,10 @@ export default function BuildingsPage() {
 
       <div className="section space-y-6 py-10">
         {buildings.map((building) => {
-          const count = apartmentsByBuilding(building.slug).length;
-          const from = Math.min(...apartmentsByBuilding(building.slug).map((a) => a.pricePkr));
+          const units = all.filter((a) => a.buildingSlug === building.slug);
+          const count = units.length;
+          // Math.min() of an empty list is Infinity, so guard it.
+          const from = count ? Math.min(...units.map((a) => a.pricePkr)) : 0;
 
           return (
             <Link
@@ -57,9 +63,11 @@ export default function BuildingsPage() {
                   <span className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-ink">
                     {count} {count === 1 ? "apartment" : "apartments"}
                   </span>
-                  <span className="text-sm text-ink/70">
-                    From <strong>PKR {from.toLocaleString()}</strong> / night
-                  </span>
+                  {count > 0 && (
+                    <span className="text-sm text-ink/70">
+                      From <strong>PKR {from.toLocaleString()}</strong> / night
+                    </span>
+                  )}
                 </div>
               </div>
             </Link>

@@ -3,18 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { getPost, publishedPosts } from "@/data/blog";
+import { getPostBySlug, getPublishedPosts } from "@/db/queries";
+import { slugsForPrerender } from "@/lib/prerender";
 import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return publishedPosts.map((p) => ({ slug: p.slug }));
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const rows = await slugsForPrerender("blog posts", getPublishedPosts);
+  return rows.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPostBySlug(slug);
   if (!post) return {};
 
   return {
@@ -25,17 +29,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       title: post.title,
       description: post.excerpt,
-      publishedTime: post.date,
+      publishedTime: post.publishedAt
+        ? new Date(post.publishedAt).toISOString()
+        : undefined,
     },
   };
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const more = publishedPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const all = await getPublishedPosts();
+  const more = all.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <>
@@ -46,12 +53,12 @@ export default async function BlogPostPage({ params }: Props) {
           <Link href="/blog" className="hover:text-ink">Blog</Link>
         </nav>
 
-        {post.date && (
+        {post.publishedAt && (
           <time
-            dateTime={post.date}
+            dateTime={new Date(post.publishedAt).toISOString()}
             className="text-[11px] font-semibold uppercase tracking-widest text-muted"
           >
-            {new Date(post.date).toLocaleDateString("en-GB", {
+            {new Date(post.publishedAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "long",
               year: "numeric",
@@ -140,7 +147,9 @@ export default async function BlogPostPage({ params }: Props) {
             "@type": "BlogPosting",
             headline: post.title,
             description: post.excerpt,
-            datePublished: post.date,
+            datePublished: post.publishedAt
+              ? new Date(post.publishedAt).toISOString()
+              : undefined,
             author: { "@type": "Organization", name: site.name },
             publisher: { "@type": "Organization", name: site.name },
             mainEntityOfPage: `${site.url}/blog/${post.slug}`,

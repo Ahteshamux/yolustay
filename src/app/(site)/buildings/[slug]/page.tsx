@@ -5,11 +5,13 @@ import ApartmentCard from "@/components/ApartmentCard";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { apartmentsByBuilding } from "@/data/apartments";
 import { buildings, getBuilding } from "@/data/buildings";
+import { getApartmentsByBuilding } from "@/db/queries";
 import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return buildings.map((b) => ({ slug: b.slug }));
@@ -32,7 +34,7 @@ export default async function BuildingPage({ params }: Props) {
   const building = getBuilding(slug);
   if (!building) notFound();
 
-  const units = apartmentsByBuilding(building.slug);
+  const units = await getApartmentsByBuilding(building.slug);
   const from = units.length ? Math.min(...units.map((u) => u.pricePkr)) : 0;
 
   return (

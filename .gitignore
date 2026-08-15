@@ -42,3 +42,7 @@ next-env.d.ts
 
 # generated
 src/data/imageManifest.ts
+
+# local env
+.env.local
+.env

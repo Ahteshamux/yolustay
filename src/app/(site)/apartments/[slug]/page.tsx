@@ -6,19 +6,29 @@ import Gallery from "@/components/Gallery";
 import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { apartments, bedroomLabel, getApartment } from "@/data/apartments";
 import { getBuilding } from "@/data/buildings";
+import { getApartmentBySlug, getPublishedApartments } from "@/db/queries";
+import { bedroomLabel } from "@/lib/format";
+import { slugsForPrerender } from "@/lib/prerender";
 import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return apartments.map((a) => ({ slug: a.slug }));
+export const revalidate = 3600;
+
+/**
+ * Pre-renders the apartments that exist at build time. Anything added later
+ * through the admin renders on first visit and is then cached — no rebuild
+ * needed to publish a new listing.
+ */
+export async function generateStaticParams() {
+  const rows = await slugsForPrerender("apartments", getPublishedApartments);
+  return rows.map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const apartment = getApartment(slug);
+  const apartment = await getApartmentBySlug(slug);
   if (!apartment) return {};
   const building = getBuilding(apartment.buildingSlug);
 
@@ -36,10 +46,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ApartmentPage({ params }: Props) {
   const { slug } = await params;
-  const apartment = getApartment(slug);
+  const apartment = await getApartmentBySlug(slug);
   if (!apartment) notFound();
 
   const building = getBuilding(apartment.buildingSlug);
+  const apartments = await getPublishedApartments();
 
   const bookingMessage =
     `Hi ${site.name}! I'd like to book the "${apartment.name}" at ${building?.name}, ` +
@@ -88,7 +99,11 @@ export default async function ApartmentPage({ params }: Props) {
 
       <div className="section grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
         <div>
-          <Gallery images={apartment.images} alt={apartment.name} />
+          {/* A listing with no photos yet still needs one placeholder frame. */}
+          <Gallery
+            images={apartment.images.length ? apartment.images : [""]}
+            alt={apartment.name}
+          />
 
           {/* Specs */}
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">

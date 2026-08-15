@@ -29,7 +29,11 @@ export default function SmartImage({
   sizes = "(max-width: 768px) 100vw, 33vw",
   priority,
 }: Props) {
-  if (hasImage(src)) {
+  // Photos uploaded through the admin are absolute URLs on the storage host;
+  // only local /images paths are checked against the build-time manifest.
+  const isRemote = src.startsWith("http://") || src.startsWith("https://");
+
+  if (isRemote || hasImage(src)) {
     return (
       <Image
         src={src}

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { site } from "@/data/site";
 
 const sans = Plus_Jakarta_Sans({
@@ -44,41 +42,14 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/**
+ * Only the document shell. The public site's header and footer live in
+ * (site)/layout.tsx so that /admin can have its own chrome.
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} antialiased`}>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LodgingBusiness",
-              name: site.name,
-              description: site.description,
-              url: site.url,
-              telephone: `+${site.whatsapp}`,
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Lahore",
-                addressRegion: "Punjab",
-                addressCountry: "PK",
-                streetAddress: site.address,
-              },
-              areaServed: "Lahore",
-            }),
-          }}
-        />
-      </body>
+      <body className={`${sans.variable} antialiased`}>{children}</body>
     </html>
   );
 }

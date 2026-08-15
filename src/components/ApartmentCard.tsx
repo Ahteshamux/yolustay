@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { Apartment } from "@/data/types";
-import { bedroomLabel } from "@/data/apartments";
 import { getBuilding } from "@/data/buildings";
+import type { ApartmentRow } from "@/db/schema";
+import { bedroomLabel } from "@/lib/format";
 import SmartImage from "./SmartImage";
 
-export default function ApartmentCard({ apartment }: { apartment: Apartment }) {
+export default function ApartmentCard({ apartment }: { apartment: ApartmentRow }) {
   const building = getBuilding(apartment.buildingSlug);
 
   return (
@@ -16,7 +16,7 @@ export default function ApartmentCard({ apartment }: { apartment: Apartment }) {
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-ink-2">
         <SmartImage
-          src={apartment.images[0]}
+          src={apartment.images[0] ?? ""}
           alt={`${apartment.name} at ${building?.name ?? "Yolu"}`}
           label={apartment.name}
           sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw"

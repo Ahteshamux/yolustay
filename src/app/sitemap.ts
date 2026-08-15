@@ -1,10 +1,16 @@
 import type { MetadataRoute } from "next";
-import { apartments } from "@/data/apartments";
 import { buildings } from "@/data/buildings";
-import { publishedPosts } from "@/data/blog";
+import { getPublishedApartments, getPublishedPosts } from "@/db/queries";
 import { site } from "@/data/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [apartments, posts] = await Promise.all([
+    getPublishedApartments(),
+    getPublishedPosts(),
+  ]);
+
   const staticRoutes = [
     "",
     "/apartments",
@@ -28,12 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...apartments.map((a) => ({
       url: `${site.url}/apartments/${a.slug}`,
+      lastModified: a.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
-    ...publishedPosts.map((p) => ({
+    ...posts.map((p) => ({
       url: `${site.url}/blog/${p.slug}`,
-      lastModified: p.date,
+      lastModified: p.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

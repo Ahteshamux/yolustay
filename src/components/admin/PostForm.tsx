@@ -1,0 +1,164 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
+import { savePostAction } from "@/app/admin/actions";
+import type { PostRow } from "@/db/schema";
+import { Area, Card, Field, Select, Text } from "./Fields";
+
+export default function PostForm({ post }: { post?: PostRow }) {
+  const action = savePostAction.bind(null, post?.id ?? null);
+  const [state, formAction] = useActionState(action, null);
+
+  return (
+    <form action={formAction} className="grid gap-5 lg:grid-cols-[1.7fr_1fr] lg:items-start">
+      <div className="grid gap-5">
+        <Card title="The post">
+          <Field label="Title">
+            <Text name="title" defaultValue={post?.title} required />
+          </Field>
+
+          <Field
+            label="Web address"
+            hint={
+              post
+                ? "Changing this breaks existing links and loses any ranking the post has."
+                : "Leave empty and it is made from the title."
+            }
+          >
+            <Text name="slug" defaultValue={post?.slug} placeholder="lahore-smog-season" />
+          </Field>
+
+          <Field label="Excerpt" hint="The card summary, and the description Google shows.">
+            <Area name="excerpt" rows={3} defaultValue={post?.excerpt} />
+          </Field>
+
+          <Field
+            label="Body"
+            hint="Simple HTML: <h2>, <h3>, <p>, <ul><li>, <blockquote>, <a href>."
+          >
+            <Area
+              name="body"
+              rows={22}
+              defaultValue={post?.body}
+              className="font-mono text-[13px]"
+              placeholder={"<p>Open with the specific problem…</p>\n\n<h2>A section heading</h2>\n<p>…</p>"}
+            />
+          </Field>
+        </Card>
+      </div>
+
+      {/* Sidebar: publishing state, then the brief to write against. */}
+      <div className="grid gap-5">
+        <Card title="Publishing">
+          <Field
+            label="Status"
+            hint="Planned posts are invisible to visitors and to search engines. Published ones go live immediately."
+          >
+            <Select
+              name="status"
+              defaultValue={post?.status ?? "planned"}
+              options={[
+                { value: "planned", label: "Planned — not visible" },
+                { value: "published", label: "Published — live" },
+              ]}
+            />
+          </Field>
+
+          {/* Keeps the original publish date when re-saving a live post. */}
+          <input
+            type="hidden"
+            name="publishedAt"
+            value={post?.publishedAt ? new Date(post.publishedAt).toISOString() : ""}
+          />
+
+          <Field label="Cover image URL" hint="Optional.">
+            <Text name="coverImage" defaultValue={post?.coverImage} />
+          </Field>
+
+          {state?.error && (
+            <p
+              role="alert"
+              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+            >
+              {state.error}
+            </p>
+          )}
+
+          <div className="flex gap-3">
+            <SubmitButton isEdit={Boolean(post)} />
+            <Link href="/admin/blog" className="btn-outline">
+              Cancel
+            </Link>
+          </div>
+        </Card>
+
+        <Card
+          title="The brief"
+          description="Carried over from the editorial plan. Write against it."
+        >
+          <Field label="Who this is for">
+            <Area name="audience" rows={2} defaultValue={post?.audience} />
+          </Field>
+
+          <Field label="Head keyword" hint="The one short term this post aims at.">
+            <Text name="headKeyword" defaultValue={post?.headKeyword} />
+          </Field>
+
+          <Field label="Long-tail keywords" hint="One per line. These bring the early traffic.">
+            <Area
+              name="longTailKeywords"
+              rows={5}
+              defaultValue={(post?.longTailKeywords ?? []).join("\n")}
+            />
+          </Field>
+
+          <Field label="Key points" hint="One per line. Tick them off as you write.">
+            <Area name="keyPoints" rows={7} defaultValue={(post?.keyPoints ?? []).join("\n")} />
+          </Field>
+
+          <Field label="Internal links" hint="One per line, e.g. /apartments.">
+            <Area
+              name="internalLinks"
+              rows={3}
+              defaultValue={(post?.internalLinks ?? []).join("\n")}
+            />
+          </Field>
+        </Card>
+
+        {/* Onscreen reminder of the rules that keep posts from sounding generated. */}
+        <div className="rounded-card border border-line/15 bg-white p-5 text-sm">
+          <h2 className="text-base font-bold">Before publishing</h2>
+          <ul className="mt-3 grid gap-2 text-ink/65">
+            {[
+              "Read it aloud — would you say this on WhatsApp?",
+              "At least five named places, prices or times",
+              "One sentence that admits a downside",
+              "No: nestled, bustling, vibrant, seamless, curated",
+              "Ends on something useful, not a summary",
+            ].map((rule) => (
+              <li key={rule} className="flex gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand ring-1 ring-ink/20" />
+                {rule}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </form>
+  );
+}
+
+function SubmitButton({ isEdit }: { isEdit: boolean }) {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="btn-brand flex-1 !py-3.5 disabled:opacity-60"
+    >
+      {pending ? "Saving…" : isEdit ? "Save post" : "Create post"}
+    </button>
+  );
+}
