@@ -33,9 +33,7 @@ export default async function DashboardLayout({
       <header className="border-b border-line/15 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
           <Link href="/admin" className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink">
-              <span className="h-2.5 w-2.5 rounded-sm bg-brand" />
-            </span>
+            <img src="/Icon logo.svg" alt="" className="h-8 w-8 rounded-lg object-contain" />
             <span className="font-extrabold tracking-tight">Yolu admin</span>
           </Link>
 

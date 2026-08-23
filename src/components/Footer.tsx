@@ -10,20 +10,29 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand">
-                <span className="h-3 w-3 rounded-sm bg-ink" />
-              </span>
+              <img src="/Icon logo.svg" alt="" className="h-9 w-9 rounded-lg object-contain" />
               <span className="text-xl font-extrabold tracking-tight">{site.name}</span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               {site.description}
             </p>
-            <WhatsAppButton
-              message={`Hi ${site.name}! I'd like to know more about your apartments.`}
-              className="mt-5"
-            >
-              Message us
-            </WhatsAppButton>
+            <div className="mt-5 flex flex-col gap-2">
+              <WhatsAppButton
+                message={`Hi ${site.name}! I'd like to know more about your apartments.`}
+                className="w-full justify-center"
+              >
+                Message us
+              </WhatsAppButton>
+              <a
+                href="tel:+923023142826"
+                className="btn-outline w-full flex items-center justify-center gap-2 !bg-transparent !text-white hover:!bg-white/10 hover:!border-white border-white/20"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                Call +92 302 3142826
+              </a>
+            </div>
           </div>
 
           <FooterCol title="Apartments">
@@ -56,6 +65,15 @@ export default function Footer() {
                 className="hover:text-brand"
               >
                 {site.whatsappDisplay}
+              </a>
+            </li>
+            <li className="text-sm text-white/60">
+              <span className="mb-1 block text-white">Call Direct</span>
+              <a
+                href="tel:+923023142826"
+                className="hover:text-brand font-semibold"
+              >
+                +92 302 3142826
               </a>
             </li>
             <FooterLink href="/rent-a-car">Rent a car</FooterLink>

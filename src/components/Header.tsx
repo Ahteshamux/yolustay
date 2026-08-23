@@ -38,11 +38,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/15 bg-white/85 backdrop-blur-md">
       <div className="section flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2" aria-label={`${site.name} home`}>
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink">
-            <span className="h-3 w-3 rounded-sm bg-brand" />
-          </span>
-          <span className="text-xl font-extrabold tracking-tight">{site.name}</span>
+        <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
+          <img src="/Logo.svg" alt={site.name} className="h-10 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -63,6 +60,16 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href="tel:+923023142826"
+            className="btn-ink !hidden !px-4 !py-2.5 md:!inline-flex gap-2 items-center"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Call now
+          </a>
+
           <WhatsAppButton
             message={`Hi ${site.name}! I'd like to enquire about an apartment in Lahore.`}
             className="!hidden !px-4 !py-2.5 md:!inline-flex"
@@ -106,6 +113,16 @@ export default function Header() {
             >
               Chat with us on WhatsApp
             </WhatsAppButton>
+
+            <a
+              href="tel:+923023142826"
+              className="btn-ink mt-2 w-full flex items-center justify-center gap-2"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              Call now
+            </a>
           </nav>
         </div>
       )}

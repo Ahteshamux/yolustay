@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
+  icons: {
+    icon: "/Icon logo.svg",
+  },
   keywords: [
     "apartments in Lahore",
     "serviced apartments DHA Lahore",
@@ -48,7 +51,7 @@ export const viewport: Viewport = {
  */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${sans.variable} antialiased`}>{children}</body>
     </html>
   );

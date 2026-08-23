@@ -9,19 +9,17 @@ import { cars } from "@/data/cars";
 import { site } from "@/data/site";
 import { getFeaturedApartments, getPublishedApartments } from "@/db/queries";
 import FaqList from "@/components/FaqList";
+import HeroSearch from "@/components/HeroSearch";
 
 export const revalidate = 3600;
 
 export default async function HomePage() {
   const topCars = cars.slice(0, 4);
-  const [featured, all] = await Promise.all([
-    getFeaturedApartments(),
-    getPublishedApartments(),
-  ]);
+  const featured = await getFeaturedApartments();
 
   return (
     <>
-      <Hero apartmentCount={all.length} />
+      <Hero />
       <TrustStrip />
 
       {/* Featured apartments */}
@@ -108,69 +106,33 @@ export default async function HomePage() {
 
 /* ─────────────────────────────────────────────────────────── */
 
-function Hero({ apartmentCount }: { apartmentCount: number }) {
+function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
-      <div className="absolute inset-0">
-        <SmartImage
-          src="/images/hero.jpg"
-          alt="Luxury apartment tower in DHA Lahore"
-          label="Hero image"
-          sizes="100vw"
-          priority
-          className="opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
-      </div>
-
-      <div className="section relative py-20 sm:py-28 lg:py-36">
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-          Now hosting in DHA Phase 4, 5 &amp; 6 — Lahore
+    <section className="relative overflow-hidden bg-brand text-ink pt-20 pb-24 sm:pt-24 sm:pb-28 md:pb-32">
+      <div className="section relative flex flex-col items-center text-center gap-0">
+        
+        {/* Eyebrow Subheading */}
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-ink/60 mb-3 block lg:whitespace-nowrap">
+          Serviced residences inside Lahore's premium towers
         </p>
 
-        <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+        {/* Main Heading (One Line on desktop) */}
+        <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl lg:whitespace-nowrap">
           Luxury apartments in Lahore.
-          <span className="mt-2 block text-brand">Booked in one message.</span>
         </h1>
 
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-          Serviced studios to three-bedroom residences inside Penta Square, Gold
-          Crest, Opus, Goldberg and Aurum. Nightly and monthly rates, daily
-          housekeeping, 24/7 security.
+        {/* Subheading (One Line on desktop) */}
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink/75 sm:text-base font-semibold lg:whitespace-nowrap">
+          Daily housekeeping, backup power, and 24/7 security. Booked instantly over WhatsApp.
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <WhatsAppButton
-            message={`Hi ${site.name}! I'd like to check availability for an apartment in Lahore.`}
-            className="w-full sm:w-auto !px-7 !py-4 !text-base"
-          >
-            Check availability
-          </WhatsAppButton>
-          <Link
-            href="/apartments"
-            className="w-full rounded-full border border-white/20 bg-white/5 px-7 py-4 text-center text-base font-semibold backdrop-blur transition hover:bg-white/10 sm:w-auto"
-          >
-            Browse apartments
-          </Link>
+        {/* Centered Search Bar below subheading */}
+        <div className="mt-10 w-full flex justify-center relative z-10">
+          <HeroSearch />
         </div>
 
-        <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
-          <Stat value={`${apartmentCount}`} label="Managed units" />
-          <Stat value={`${buildings.length}`} label="Premium towers" />
-          <Stat value="24/7" label="Reception" />
-        </dl>
       </div>
     </section>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div>
-      <dt className="text-2xl font-extrabold text-brand sm:text-3xl">{value}</dt>
-      <dd className="mt-1 text-xs text-white/55 sm:text-sm">{label}</dd>
-    </div>
   );
 }
 
@@ -259,25 +221,17 @@ function Features() {
         align="center"
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature, i) => (
+        {features.map((feature) => (
           <div
             key={feature.title}
-            className={`rounded-card border p-5 transition ${
-              i === 0
-                ? "border-brand bg-brand"
-                : "border-line/15 bg-white hover:border-line/30"
-            }`}
+            className="group rounded-card border border-line/15 bg-white p-5 transition-all duration-300 hover:border-brand hover:bg-brand"
           >
-            <div
-              className={`grid h-9 w-9 place-items-center rounded-full ${
-                i === 0 ? "bg-ink text-brand" : "bg-ink text-white"
-              }`}
-            >
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-colors duration-300 group-hover:text-brand">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="m5 13 4 4L19 7" />
               </svg>
             </div>
-            <h3 className="mt-4 text-base font-bold">{feature.title}</h3>
+            <h3 className="mt-4 text-base font-bold text-ink">{feature.title}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-ink/65">{feature.body}</p>
           </div>
         ))}

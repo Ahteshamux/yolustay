@@ -71,6 +71,16 @@ export default function ContactPage() {
             <p className="mt-1 text-sm text-ink/60">Available 24/7 · replies in minutes</p>
           </InfoCard>
 
+          <InfoCard title="Direct Call">
+            <a
+              href="tel:+923023142826"
+              className="text-base font-bold hover:underline"
+            >
+              +92 302 3142826
+            </a>
+            <p className="mt-1 text-sm text-ink/60">Call us directly anytime for bookings and support</p>
+          </InfoCard>
+
           <InfoCard title="Office">
             <p className="text-sm leading-relaxed text-ink/70">{site.address}</p>
           </InfoCard>

@@ -34,9 +34,7 @@ export default async function LoginPage({ searchParams }: Props) {
     <div className="flex min-h-screen items-center justify-center bg-paper-2 px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex items-center justify-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink">
-            <span className="h-3 w-3 rounded-sm bg-brand" />
-          </span>
+          <img src="/Icon logo.svg" alt="" className="h-9 w-9 rounded-lg object-contain" />
           <span className="text-xl font-extrabold tracking-tight">Yolu admin</span>
         </div>
 

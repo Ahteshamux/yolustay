@@ -26,7 +26,7 @@ export default function ApartmentFilters({ apartments }: { apartments: Apartment
 
   const [building, setBuilding] = useState<string>(params.get("building") ?? "all");
   const [bedrooms, setBedrooms] = useState<string>(params.get("bedrooms") ?? "all");
-  const [guests, setGuests] = useState<string>("all");
+  const [guests, setGuests] = useState<string>(params.get("guests") ?? "all");
   const [sort, setSort] = useState<string>("featured");
 
   const results = useMemo(() => {

@@ -24,7 +24,7 @@ export default function WhatsAppButton({
   className = "",
 }: Props) {
   const cls =
-    variant === "brand" ? "btn-brand" : variant === "ink" ? "btn-ink" : "btn-outline";
+    variant === "brand" ? "btn-whatsapp" : variant === "ink" ? "btn-ink" : "btn-outline";
 
   return (
     <a
