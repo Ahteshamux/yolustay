@@ -3,7 +3,7 @@
  * Change the WhatsApp number here and every CTA on the site updates.
  */
 export const site = {
-  name: "Yolu",
+  name: "Yolu Stay",
   tagline: "Luxury apartments in Lahore, booked on WhatsApp",
   description:
     "Serviced apartments for nightly and monthly stays in DHA Lahore's premium towers — Penta Square, Gold Crest, Opus, Goldberg and Aurum. Plus chauffeured cars and private security.",
@@ -17,7 +17,7 @@ export const site = {
   address: "DHA Phase 5, Lahore, Punjab, Pakistan",
 
   /** Used for canonical URLs and Open Graph. */
-  url: "https://yolu.pk",
+  url: "https://yolustay.com",
 
   socials: {
     instagram: "https://instagram.com/",

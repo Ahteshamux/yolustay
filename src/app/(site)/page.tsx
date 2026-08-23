@@ -1,4 +1,4 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import ApartmentCard from "@/components/ApartmentCard";
 import SectionHeading from "@/components/SectionHeading";
 import SmartImage from "@/components/SmartImage";
@@ -8,10 +8,23 @@ import { buildings } from "@/data/buildings";
 import { cars } from "@/data/cars";
 import { site } from "@/data/site";
 import { getFeaturedApartments, getPublishedApartments } from "@/db/queries";
+import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import HeroSearch from "@/components/HeroSearch";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay",
+  description:
+    "Book serviced apartments in DHA Lahore — Penta Square, Gold Crest, Opus, Goldberg & Aurum. Nightly & monthly stays from PKR 13,499. Daily housekeeping, backup power & 24/7 security. Book on WhatsApp.",
+  alternates: { canonical: "https://yolustay.com" },
+  openGraph: {
+    title: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay",
+    description:
+      "Book serviced apartments in DHA Lahore — Penta Square, Gold Crest, Opus, Goldberg & Aurum. Nightly & monthly stays from PKR 13,499.",
+  },
+};
 
 export default async function HomePage() {
   const topCars = cars.slice(0, 4);
