@@ -5,6 +5,7 @@ import { apartments, posts, type NewApartmentRow, type NewPostRow } from "./sche
 /* ── Apartments: public reads ─────────────────────────────────────── */
 
 export async function getPublishedApartments() {
+  if (!process.env.DATABASE_URL) return [];
   return db
     .select()
     .from(apartments)
@@ -13,6 +14,7 @@ export async function getPublishedApartments() {
 }
 
 export async function getFeaturedApartments() {
+  if (!process.env.DATABASE_URL) return [];
   return db
     .select()
     .from(apartments)
@@ -21,6 +23,7 @@ export async function getFeaturedApartments() {
 }
 
 export async function getApartmentBySlug(slug: string) {
+  if (!process.env.DATABASE_URL) return undefined;
   const [row] = await db
     .select()
     .from(apartments)
@@ -30,6 +33,7 @@ export async function getApartmentBySlug(slug: string) {
 }
 
 export async function getApartmentsByBuilding(buildingSlug: string) {
+  if (!process.env.DATABASE_URL) return [];
   return db
     .select()
     .from(apartments)
@@ -43,6 +47,7 @@ export async function getApartmentsByBuilding(buildingSlug: string) {
 
 /** Includes unpublished units — admin only. */
 export async function getAllApartments() {
+  if (!process.env.DATABASE_URL) return [];
   return db
     .select()
     .from(apartments)
@@ -50,16 +55,19 @@ export async function getAllApartments() {
 }
 
 export async function getApartmentById(id: string) {
+  if (!process.env.DATABASE_URL) return undefined;
   const [row] = await db.select().from(apartments).where(eq(apartments.id, id)).limit(1);
   return row;
 }
 
 export async function createApartment(values: NewApartmentRow) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
   const [row] = await db.insert(apartments).values(values).returning();
   return row;
 }
 
 export async function updateApartment(id: string, values: Partial<NewApartmentRow>) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
   const [row] = await db
     .update(apartments)
     .set({ ...values, updatedAt: new Date() })
@@ -69,12 +77,14 @@ export async function updateApartment(id: string, values: Partial<NewApartmentRo
 }
 
 export async function deleteApartment(id: string) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
   await db.delete(apartments).where(eq(apartments.id, id));
 }
 
 /* ── Posts: public reads ──────────────────────────────────────────── */
 
 export async function getPublishedPosts() {
+  if (!process.env.DATABASE_URL) return [];
   return db
     .select()
     .from(posts)
@@ -83,6 +93,7 @@ export async function getPublishedPosts() {
 }
 
 export async function getPostBySlug(slug: string) {
+  if (!process.env.DATABASE_URL) return undefined;
   const [row] = await db
     .select()
     .from(posts)
@@ -95,20 +106,24 @@ export async function getPostBySlug(slug: string) {
 
 /** Includes planned posts — admin only. */
 export async function getAllPosts() {
+  if (!process.env.DATABASE_URL) return [];
   return db.select().from(posts).orderBy(desc(posts.createdAt));
 }
 
 export async function getPostById(id: string) {
+  if (!process.env.DATABASE_URL) return undefined;
   const [row] = await db.select().from(posts).where(eq(posts.id, id)).limit(1);
   return row;
 }
 
 export async function createPost(values: NewPostRow) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
   const [row] = await db.insert(posts).values(values).returning();
   return row;
 }
 
 export async function updatePost(id: string, values: Partial<NewPostRow>) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
   const [row] = await db
     .update(posts)
     .set({ ...values, updatedAt: new Date() })
@@ -118,5 +133,6 @@ export async function updatePost(id: string, values: Partial<NewPostRow>) {
 }
 
 export async function deletePost(id: string) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
   await db.delete(posts).where(eq(posts.id, id));
 }
