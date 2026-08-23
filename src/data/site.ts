@@ -10,8 +10,8 @@ export const site = {
   city: "Lahore, Pakistan",
 
   /** Digits only, full international format, no + or spaces. */
-  whatsapp: "923000000000",
-  whatsappDisplay: "+92 300 000 0000",
+  whatsapp: "923023142826",
+  whatsappDisplay: "+92 302 314 2826",
 
   email: "hello@yolu.pk",
   address: "DHA Phase 5, Lahore, Punjab, Pakistan",
