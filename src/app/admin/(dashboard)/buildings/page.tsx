@@ -110,7 +110,14 @@ export default async function AdminBuildingsPage({ searchParams }: Props) {
                           <form action={deleteBuildingAction}>
                             <input type="hidden" name="id" value={row.id} />
                             <input type="hidden" name="slug" value={row.slug} />
-                            <DeleteButton name={row.name} />
+                            <DeleteButton
+                              name={row.name}
+                              blockedReason={
+                                units
+                                  ? `Move or delete its ${units} apartment${units === 1 ? "" : "s"} first — they would be left without a building.`
+                                  : undefined
+                              }
+                            />
                           </form>
                         </div>
                       </td>
