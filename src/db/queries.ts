@@ -1,6 +1,12 @@
 import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "./index";
-import { apartments, posts, type NewApartmentRow, type NewPostRow } from "./schema";
+import {
+  adminUsers,
+  apartments,
+  posts,
+  type NewApartmentRow,
+  type NewPostRow,
+} from "./schema";
 
 /* ── Apartments: public reads ─────────────────────────────────────── */
 
@@ -135,4 +141,31 @@ export async function updatePost(id: string, values: Partial<NewPostRow>) {
 export async function deletePost(id: string) {
   if (!process.env.DATABASE_URL) throw new Error("Database not connected");
   await db.delete(posts).where(eq(posts.id, id));
+}
+
+/* ── Admin account ────────────────────────────────────────────────── */
+
+/** The stored admin, or undefined when none has been set up yet. */
+export async function getAdminUser(username: string) {
+  if (!process.env.DATABASE_URL) return undefined;
+  const [row] = await db
+    .select()
+    .from(adminUsers)
+    .where(eq(adminUsers.username, username))
+    .limit(1);
+  return row;
+}
+
+/** Creates the account on first run, replaces the password after that. */
+export async function setAdminPassword(username: string, passwordHash: string) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
+  const [row] = await db
+    .insert(adminUsers)
+    .values({ username, passwordHash })
+    .onConflictDoUpdate({
+      target: adminUsers.username,
+      set: { passwordHash, updatedAt: new Date() },
+    })
+    .returning();
+  return row;
 }

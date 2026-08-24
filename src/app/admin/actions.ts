@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAuthenticated } from "@/lib/auth";
+import { hashPassword, verifyPassword, MIN_PASSWORD_LENGTH } from "@/lib/password";
 import {
+  getAdminUser,
+  setAdminPassword,
   createApartment,
   createPost,
   deleteApartment,
@@ -237,4 +240,46 @@ export async function deletePostAction(formData: FormData) {
   revalidatePath(`/blog/${slug}`);
   revalidatePath("/sitemap.xml");
   redirect("/admin/blog?deleted=1");
+}
+
+/* ── Admin password ───────────────────────────────────────────────── */
+
+/**
+ * Changes the password from inside the admin panel.
+ *
+ * The current password is required, so someone who walks up to an unlocked
+ * browser cannot lock the real owner out.
+ */
+export async function changePasswordAction(
+  _prev: { error?: string; ok?: boolean } | null,
+  formData: FormData,
+): Promise<{ error?: string; ok?: boolean }> {
+  await requireAdmin();
+
+  const username = (process.env.ADMIN_USERNAME || "admin").trim();
+  const current = String(formData.get("currentPassword") ?? "");
+  const next = String(formData.get("newPassword") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  if (next !== confirm) {
+    return { error: "The two new passwords do not match." };
+  }
+  if (next.trim().length < MIN_PASSWORD_LENGTH) {
+    return { error: `Use at least ${MIN_PASSWORD_LENGTH} characters.` };
+  }
+
+  const stored = await getAdminUser(username);
+  const currentHash = stored?.passwordHash ?? process.env.ADMIN_PASSWORD_HASH ?? "";
+
+  if (!currentHash || !(await verifyPassword(current, currentHash))) {
+    return { error: "That is not your current password." };
+  }
+
+  try {
+    await setAdminPassword(username, await hashPassword(next));
+  } catch {
+    return { error: "Could not save the new password. Please try again." };
+  }
+
+  return { ok: true };
 }

@@ -96,6 +96,27 @@ export const posts = pgTable(
   ],
 );
 
+/**
+ * The admin account.
+ *
+ * The password lived in an environment variable, which meant changing it was
+ * a redeploy and a 161-character copy-paste. Here it can be changed from the
+ * admin panel itself, the same way an apartment is edited.
+ *
+ * Only the scrypt hash is stored — never the password. The session signing
+ * key stays in the environment, because a secret that signs cookies has no
+ * business being readable from the database it protects.
+ */
+export const adminUsers = pgTable("admin_users", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  username: text("username").notNull().unique(),
+  /** scrypt, stored as "<salt-hex>:<key-hex>". */
+  passwordHash: text("password_hash").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type AdminUserRow = typeof adminUsers.$inferSelect;
 export type ApartmentRow = typeof apartments.$inferSelect;
 export type NewApartmentRow = typeof apartments.$inferInsert;
 export type PostRow = typeof posts.$inferSelect;

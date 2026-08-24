@@ -1,32 +1,27 @@
 import "server-only";
-import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { getAdminUser } from "@/db/queries";
+import { hashPassword, verifyPassword } from "./password";
 
 /**
  * Single-admin authentication.
  *
- * There is no users table: the one account lives in environment variables.
- * The password is stored as a scrypt hash — never in plain text — and the
- * browser only ever holds a signed, HttpOnly session cookie.
+ * The account lives in the admin_users table, so the password can be changed
+ * from the admin panel without a redeploy. Only a scrypt hash is stored —
+ * never the password — and the browser only ever holds a signed, HttpOnly
+ * session cookie.
  *
- * The hash is "<salt-hex>:<key-hex>". Hex on purpose: environment loaders
- * expand "$" inside values, which silently corrupts formats like bcrypt's
- * "$2b$10$..." and leaves you with a login that can never succeed.
+ * SESSION_SECRET stays in the environment. It signs those cookies, so keeping
+ * it out of the database means a leaked database still can't forge a login.
  *
- * Generate a hash with:  npm run admin:hash
+ * Set the first password with:  npm run admin:password
  */
+
+export { hashPassword };
 
 const COOKIE = "yolu_session";
 const MAX_AGE_SECONDS = 60 * 60 * 12; // 12 hours
-const KEY_LENGTH = 64;
-
-const scryptAsync = promisify(scrypt) as (
-  password: string,
-  salt: Buffer,
-  keylen: number,
-) => Promise<Buffer>;
 
 function secret() {
   const value = process.env.SESSION_SECRET;
@@ -39,39 +34,33 @@ function secret() {
   return new TextEncoder().encode(value);
 }
 
-/** Hash a password into the "<salt-hex>:<key-hex>" form used in env. */
-export async function hashPassword(password: string) {
-  const salt = randomBytes(16);
-  const key = await scryptAsync(password, salt, KEY_LENGTH);
-  return `${salt.toString("hex")}:${key.toString("hex")}`;
-}
-
+/**
+ * Checks a login against the admin_users table, falling back to the old
+ * environment variables when no account has been stored yet.
+ *
+ * The fallback is what makes the move painless: a site still configured the
+ * old way keeps working, and the first password set through the admin panel
+ * (or `npm run admin:password`) takes over from then on.
+ */
 export async function verifyCredentials(username: string, password: string) {
+  const stored = await getAdminUser(username).catch(() => undefined);
+
+  if (stored) {
+    return verifyPassword(password, stored.passwordHash);
+  }
+
   const expectedUser = process.env.ADMIN_USERNAME;
-  const stored = process.env.ADMIN_PASSWORD_HASH;
+  const envHash = process.env.ADMIN_PASSWORD_HASH;
 
-  if (!expectedUser || !stored) {
+  if (!expectedUser || !envHash) {
     throw new Error(
-      "ADMIN_USERNAME and ADMIN_PASSWORD_HASH must be set. See README, 'Admin panel setup'.",
+      "No admin account exists yet. Create one with:  npm run admin:password",
     );
   }
 
-  const [saltHex, keyHex] = stored.split(":");
-  if (!saltHex || !keyHex) {
-    throw new Error(
-      "ADMIN_PASSWORD_HASH is malformed — it should look like '<hex>:<hex>'. " +
-        "Regenerate it with: npm run admin:hash",
-    );
-  }
-
-  const expectedKey = Buffer.from(keyHex, "hex");
   // Always run the KDF, even when the username is wrong, so response time
   // doesn't reveal whether the username exists.
-  const actualKey = await scryptAsync(password, Buffer.from(saltHex, "hex"), expectedKey.length);
-
-  const passwordOk =
-    expectedKey.length === actualKey.length && timingSafeEqual(expectedKey, actualKey);
-
+  const passwordOk = await verifyPassword(password, envHash);
   return username === expectedUser && passwordOk;
 }
 

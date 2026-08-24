@@ -40,6 +40,7 @@ export default async function DashboardLayout({
           <nav className="ml-2 hidden items-center gap-1 sm:flex">
             <AdminLink href="/admin/apartments">Apartments</AdminLink>
             <AdminLink href="/admin/blog">Blog</AdminLink>
+            <AdminLink href="/admin/account">Account</AdminLink>
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
@@ -64,6 +65,7 @@ export default async function DashboardLayout({
         <nav className="flex gap-1 border-t border-line/15 px-4 py-2 sm:hidden">
           <AdminLink href="/admin/apartments">Apartments</AdminLink>
           <AdminLink href="/admin/blog">Blog</AdminLink>
+          <AdminLink href="/admin/account">Account</AdminLink>
         </nav>
       </header>
 
