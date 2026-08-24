@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Buildings we host in — DHA Lahore",
   description:
     "Penta Square, Gold Crest, Opus, Goldberg and Aurum — the five DHA Lahore towers where Yolu manages serviced apartments.",
+  alternates: { canonical: "/buildings" },
 };
 
 export default async function BuildingsPage() {

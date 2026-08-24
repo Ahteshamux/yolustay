@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact Yolu — Lahore",
   description: `Message ${site.name} on WhatsApp to book an apartment, a car with driver, or private security in Lahore.`,
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

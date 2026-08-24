@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Guides to staying in Lahore",
   description:
     "Practical guides to DHA Lahore from the people who manage the apartments — costs, neighbourhoods, arrivals, power, and the things nobody tells you.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogPage() {

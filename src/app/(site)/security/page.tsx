@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Private armed security & bouncers in Lahore",
   description:
     "Licensed armed guards, event bouncers and close protection details in Lahore. Trained, vetted personnel with modern equipment — quoted on WhatsApp.",
+  alternates: { canonical: "/security" },
 };
 
 export default function SecurityPage() {

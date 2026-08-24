@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Apartments for rent in Lahore",
   description:
     "Browse serviced studio, one, two and three-bedroom apartments in DHA Lahore. Nightly and monthly rates, daily housekeeping, booked on WhatsApp.",
+  alternates: { canonical: "/apartments" },
 };
 
 export default async function ApartmentsPage() {

@@ -15,10 +15,12 @@ import HeroSearch from "@/components/HeroSearch";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay",
+  // "absolute" stops the layout's "· Yolu Stay" template from being appended
+  // to a title that already ends in the brand name.
+  title: { absolute: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay" },
   description:
     "Book serviced apartments in DHA Lahore — Penta Square, Gold Crest, Opus, Goldberg & Aurum. Nightly & monthly stays from PKR 13,499. Daily housekeeping, backup power & 24/7 security. Book on WhatsApp.",
-  alternates: { canonical: "https://yolustay.com" },
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay",
     description:

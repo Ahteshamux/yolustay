@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Rent a car in Lahore — with driver",
   description:
     "Chauffeured car rental in Lahore: Civic, Corolla, Prado, Land Cruiser, Grand Cabin, Coaster and luxury cars including Rolls-Royce and Bentley. Daily rates with driver.",
+  alternates: { canonical: "/rent-a-car" },
 };
 
 export default function RentACarPage() {
