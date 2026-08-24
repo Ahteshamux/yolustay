@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 type Props = {
-  eyebrow?: string;
   title: string;
   subtitle?: string;
   href?: string;
@@ -10,7 +9,6 @@ type Props = {
 };
 
 export default function SectionHeading({
-  eyebrow,
   title,
   subtitle,
   href,
@@ -26,11 +24,6 @@ export default function SectionHeading({
       }`}
     >
       <div className={centered ? "mx-auto max-w-2xl" : "max-w-2xl"}>
-        {eyebrow && (
-          <p className="mb-2 inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-ink">
-            {eyebrow}
-          </p>
-        )}
         <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
         {subtitle && <p className="mt-2.5 text-sm leading-relaxed text-ink/60 sm:text-base">{subtitle}</p>}
       </div>

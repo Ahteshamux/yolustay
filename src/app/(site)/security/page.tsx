@@ -18,7 +18,6 @@ export default function SecurityPage() {
     <>
       <PageHeader
         dark
-        eyebrow="Security"
         title="Private armed security & bouncers"
         subtitle="We provide top-notch security solutions tailored to your needs, timeline and budget — with highly trained, vetted personnel and state-of-the-art equipment."
       />
