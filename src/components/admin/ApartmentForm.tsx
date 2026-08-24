@@ -14,8 +14,8 @@ export default function ApartmentForm({ apartment }: { apartment?: ApartmentRow 
   const [state, formAction] = useActionState(action, null);
 
   return (
-    <form action={formAction} className="grid gap-5 lg:grid-cols-[1.6fr_1fr] lg:items-start">
-      <div className="grid gap-5">
+    <form action={formAction} className="grid gap-5 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start">
+      <div className="grid min-w-0 gap-5">
         <Card title="The basics">
           <Field label="Name" hint="Shown as the heading, e.g. “Duplex 2 Bed Apartment”.">
             <Text name="name" defaultValue={apartment?.name} required />
@@ -101,7 +101,7 @@ export default function ApartmentForm({ apartment }: { apartment?: ApartmentRow 
       </div>
 
       {/* Sidebar */}
-      <div className="grid gap-5 lg:sticky lg:top-6">
+      <div className="grid min-w-0 gap-5 lg:sticky lg:top-6">
         <Card title="Visibility">
           <Toggle
             name="published"

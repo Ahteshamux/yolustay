@@ -137,9 +137,9 @@ export function Toggle({
         type="checkbox"
         name={name}
         defaultChecked={defaultChecked}
-        className="mt-0.5 h-4 w-4 accent-ink"
+        className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
       />
-      <span>
+      <span className="min-w-0">
         <span className="block text-sm font-semibold">{label}</span>
         {hint && <span className="mt-0.5 block text-xs text-ink/50">{hint}</span>}
       </span>

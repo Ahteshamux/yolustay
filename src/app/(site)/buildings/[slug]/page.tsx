@@ -87,7 +87,7 @@ export default async function BuildingPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="section grid gap-10 py-12 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+      <div className="section grid gap-10 py-12 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start">
         <div>
           <h2 className="text-xl font-bold">About {building.name}</h2>
           <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>

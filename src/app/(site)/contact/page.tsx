@@ -15,12 +15,11 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
         title="One message is all it takes"
         subtitle="We run everything on WhatsApp — availability, photos, prices and confirmation, all in one chat. Usually answered within minutes."
       />
 
-      <div className="section grid gap-6 py-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+      <div className="section grid gap-6 py-12 lg:grid-cols-[1.2fr_minmax(280px,1fr)] lg:items-start">
         <div className="rounded-card border border-line/20 bg-white p-6 shadow-[0_8px_40px_-24px_rgba(0,0,0,0.3)] sm:p-8">
           <h2 className="text-xl font-extrabold">What are you looking for?</h2>
           <p className="mt-2 text-sm text-ink/60">

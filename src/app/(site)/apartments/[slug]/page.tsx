@@ -97,7 +97,7 @@ export default async function ApartmentPage({ params }: Props) {
         </p>
       </div>
 
-      <div className="section grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+      <div className="section grid gap-10 lg:grid-cols-[1.6fr_minmax(300px,1fr)] lg:items-start">
         <div>
           {/* A listing with no photos yet still needs one placeholder frame. */}
           <Gallery

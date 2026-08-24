@@ -12,8 +12,8 @@ export default function PostForm({ post }: { post?: PostRow }) {
   const [state, formAction] = useActionState(action, null);
 
   return (
-    <form action={formAction} className="grid gap-5 lg:grid-cols-[1.7fr_1fr] lg:items-start">
-      <div className="grid gap-5">
+    <form action={formAction} className="grid gap-5 lg:grid-cols-[1.7fr_minmax(280px,1fr)] lg:items-start">
+      <div className="grid min-w-0 gap-5">
         <Card title="The post">
           <Field label="Title">
             <Text name="title" defaultValue={post?.title} required />
@@ -50,7 +50,7 @@ export default function PostForm({ post }: { post?: PostRow }) {
       </div>
 
       {/* Sidebar: publishing state, then the brief to write against. */}
-      <div className="grid gap-5">
+      <div className="grid min-w-0 gap-5">
         <Card title="Publishing">
           <Field
             label="Status"
