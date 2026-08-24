@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { buildings } from "@/data/buildings";
-import WhatsAppButton from "./WhatsAppButton";
 
-export default function Footer() {
+import WhatsAppButton from "./WhatsAppButton";
+import { getCachedBuildings } from "@/db/cached";
+
+export default async function Footer() {
+  const buildings = await getCachedBuildings();
+
   return (
     <footer className="mt-24 bg-ink text-white">
       <div className="section py-14">

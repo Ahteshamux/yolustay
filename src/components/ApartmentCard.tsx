@@ -1,12 +1,16 @@
 import Link from "next/link";
-import { getBuilding } from "@/data/buildings";
-import type { ApartmentRow } from "@/db/schema";
+import type { ApartmentRow, BuildingRow } from "@/db/schema";
 import { bedroomLabel } from "@/lib/format";
 import SmartImage from "./SmartImage";
 
-export default function ApartmentCard({ apartment }: { apartment: ApartmentRow }) {
-  const building = getBuilding(apartment.buildingSlug);
-
+export default function ApartmentCard({
+  apartment,
+  building,
+}: {
+  apartment: ApartmentRow;
+  /** Passed in rather than looked up: this renders inside a client component. */
+  building?: BuildingRow;
+}) {
   return (
     <Link
       href={`/apartments/${apartment.slug}`}

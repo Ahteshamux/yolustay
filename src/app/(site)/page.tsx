@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { getCachedBuildings } from "@/db/cached";
+import type { BuildingRow } from "@/db/schema";
 import ApartmentCard from "@/components/ApartmentCard";
 import SectionHeading from "@/components/SectionHeading";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { buildings } from "@/data/buildings";
 import { cars } from "@/data/cars";
 import { site } from "@/data/site";
-import { getFeaturedApartments, getPublishedApartments } from "@/db/queries";
+import { getFeaturedApartments} from "@/db/queries";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import HeroSearch from "@/components/HeroSearch";
@@ -30,17 +31,19 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const topCars = cars.slice(0, 4);
-  const featured = await getFeaturedApartments();
+  const [featured, buildings] = await Promise.all([
+    getFeaturedApartments(),
+    getCachedBuildings(),
+  ]);
 
   return (
     <>
-      <Hero />
+      <Hero buildings={buildings} />
       <TrustStrip />
 
       {/* Featured apartments */}
       <section className="section py-16 sm:py-20">
         <SectionHeading
-          eyebrow="Apartments"
           title="Handpicked stays in Lahore's best towers"
           subtitle="Every unit is managed by us, cleaned daily and priced per night. No agents, no deposits — confirm on WhatsApp and the keys are ready."
           href="/apartments"
@@ -48,18 +51,21 @@ export default async function HomePage() {
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.slice(0, 6).map((apartment) => (
-            <ApartmentCard key={apartment.slug} apartment={apartment} />
+            <ApartmentCard
+              key={apartment.slug}
+              apartment={apartment}
+              building={buildings.find((b) => b.slug === apartment.buildingSlug)}
+            />
           ))}
         </div>
       </section>
 
-      <BuildingStrip />
+      <BuildingStrip buildings={buildings} />
       <Features />
 
       {/* Rent a car teaser */}
       <section className="section py-16 sm:py-20">
         <SectionHeading
-          eyebrow="Also available"
           title="Rent a car, with a driver"
           subtitle="From a Civic for the week to a Rolls-Royce for the wedding. Every car comes with a vetted driver, fuel and tolls quoted up front."
           href="/rent-a-car"
@@ -100,7 +106,6 @@ export default async function HomePage() {
       {/* FAQ */}
       <section className="section py-16 sm:py-20">
         <SectionHeading
-          eyebrow="Questions"
           title="Everything you need to know"
           align="center"
         />
@@ -121,14 +126,14 @@ export default async function HomePage() {
 
 /* ─────────────────────────────────────────────────────────── */
 
-function Hero() {
+function Hero({ buildings }: { buildings: BuildingRow[] }) {
   return (
     <section className="relative overflow-hidden bg-brand text-ink pt-20 pb-24 sm:pt-24 sm:pb-28 md:pb-32">
       <div className="section relative flex flex-col items-center text-center gap-0">
         
         {/* Eyebrow Subheading */}
         <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-ink/60 mb-3 block lg:whitespace-nowrap">
-          Serviced residences inside Lahore's premium towers
+          Serviced residences inside Lahore&rsquo;s premium towers
         </p>
 
         {/* Main Heading (One Line on desktop) */}
@@ -143,7 +148,7 @@ function Hero() {
 
         {/* Centered Search Bar below subheading */}
         <div className="mt-10 w-full flex justify-center relative z-10">
-          <HeroSearch />
+          <HeroSearch buildings={buildings} />
         </div>
 
       </div>
@@ -175,12 +180,11 @@ function TrustStrip() {
   );
 }
 
-function BuildingStrip() {
+function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
   return (
     <section className="bg-paper-2 py-16 sm:py-20">
       <div className="section">
         <SectionHeading
-          eyebrow="Buildings"
           title="Five addresses, one standard"
           subtitle="Pick the tower that suits your plans — every one of them is inside DHA, minutes from the boulevard."
           href="/buildings"
@@ -231,7 +235,6 @@ function Features() {
   return (
     <section className="section py-16 sm:py-20">
       <SectionHeading
-        eyebrow="What's included"
         title="The things that actually matter on a stay"
         align="center"
       />
@@ -260,9 +263,6 @@ function SecurityTeaser() {
     <section className="bg-ink py-16 text-white sm:py-20">
       <div className="section grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <p className="mb-3 inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-ink">
-            Also available
-          </p>
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             Private armed security &amp; bouncers
           </h2>

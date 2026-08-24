@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
-import { buildings } from "@/data/buildings";
-import { getPublishedApartments, getPublishedPosts } from "@/db/queries";
+import { getPublishedApartments, getPublishedPosts} from "@/db/queries";
 import { site } from "@/data/site";
+import { getCachedBuildings } from "@/db/cached";
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [apartments, posts] = await Promise.all([
+  const [apartments, posts, buildings] = await Promise.all([
     getPublishedApartments(),
     getPublishedPosts(),
+    getCachedBuildings(),
   ]);
 
   const staticRoutes = [

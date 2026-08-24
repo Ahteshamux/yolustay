@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { getCachedBuildings } from "@/db/cached";
 import { Suspense } from "react";
 import ApartmentFilters from "@/components/ApartmentFilters";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import PageHeader from "@/components/PageHeader";
-import { getPublishedApartments } from "@/db/queries";
+import { getPublishedApartments} from "@/db/queries";
 import { site } from "@/data/site";
 
 /** Rebuilt hourly, and immediately whenever an apartment is saved in the admin. */
@@ -17,19 +18,21 @@ export const metadata: Metadata = {
 };
 
 export default async function ApartmentsPage() {
-  const apartments = await getPublishedApartments();
+  const [apartments, buildings] = await Promise.all([
+    getPublishedApartments(),
+    getCachedBuildings(),
+  ]);
 
   return (
     <>
       <PageHeader
-        eyebrow="Apartments"
         title="Find your apartment in Lahore"
         subtitle="Studios to three-bedroom residences across five DHA towers. Filter by building, size or group — then send us your dates on WhatsApp."
       />
 
       <div className="section py-10">
         <Suspense fallback={<div className="h-40" />}>
-          <ApartmentFilters apartments={apartments} />
+          <ApartmentFilters apartments={apartments} buildings={buildings} />
         </Suspense>
       </div>
 

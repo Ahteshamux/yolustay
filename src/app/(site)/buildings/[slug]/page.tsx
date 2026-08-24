@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
+import { getCachedBuildings } from "@/db/cached";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { buildings, getBuilding } from "@/data/buildings";
-import { getApartmentsByBuilding } from "@/db/queries";
+import { getApartmentsByBuilding, getBuildingBySlug} from "@/db/queries";
 import { site } from "@/data/site";
+import { slugsForPrerender } from "@/lib/prerender";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const revalidate = 3600;
 
-export function generateStaticParams() {
-  return buildings.map((b) => ({ slug: b.slug }));
+export async function generateStaticParams() {
+  const rows = await slugsForPrerender("buildings", getCachedBuildings);
+  return rows.map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const building = getBuilding(slug);
+  const building = await getBuildingBySlug(slug);
   if (!building) return {};
 
   return {
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BuildingPage({ params }: Props) {
   const { slug } = await params;
-  const building = getBuilding(slug);
+  const building = await getBuildingBySlug(slug);
   if (!building) notFound();
 
   const units = await getApartmentsByBuilding(building.slug);
@@ -112,7 +114,7 @@ export default async function BuildingPage({ params }: Props) {
         {units.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {units.map((a) => (
-              <ApartmentCard key={a.slug} apartment={a} />
+              <ApartmentCard key={a.slug} apartment={a} building={building} />
             ))}
           </div>
         ) : (

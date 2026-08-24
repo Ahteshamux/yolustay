@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentForm from "@/components/admin/ApartmentForm";
-import { getApartmentById } from "@/db/queries";
+import { getApartmentById} from "@/db/queries";
+import { getCachedBuildings } from "@/db/cached";
 
 export const metadata = { title: "Edit apartment" };
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export default async function EditApartmentPage({ params }: Props) {
   const { id } = await params;
-  const apartment = await getApartmentById(id);
+  const [apartment, buildings] = await Promise.all([getApartmentById(id), getCachedBuildings()]);
   if (!apartment) notFound();
 
   return (
@@ -32,7 +33,7 @@ export default async function EditApartmentPage({ params }: Props) {
         </Link>
       </div>
 
-      <ApartmentForm apartment={apartment} />
+      <ApartmentForm apartment={apartment} buildings={buildings} />
     </>
   );
 }

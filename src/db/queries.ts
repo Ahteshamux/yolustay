@@ -3,10 +3,62 @@ import { db } from "./index";
 import {
   adminUsers,
   apartments,
+  buildings,
   posts,
   type NewApartmentRow,
+  type NewBuildingRow,
   type NewPostRow,
 } from "./schema";
+
+/* ── Buildings ────────────────────────────────────────────────────── */
+
+export async function getBuildings() {
+  if (!process.env.DATABASE_URL) return [];
+  return db.select().from(buildings).orderBy(asc(buildings.sortOrder), asc(buildings.name));
+}
+
+export async function getBuildingBySlug(slug: string) {
+  if (!process.env.DATABASE_URL) return undefined;
+  const [row] = await db.select().from(buildings).where(eq(buildings.slug, slug)).limit(1);
+  return row;
+}
+
+export async function getBuildingById(id: string) {
+  if (!process.env.DATABASE_URL) return undefined;
+  const [row] = await db.select().from(buildings).where(eq(buildings.id, id)).limit(1);
+  return row;
+}
+
+export async function createBuilding(values: NewBuildingRow) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
+  const [row] = await db.insert(buildings).values(values).returning();
+  return row;
+}
+
+export async function updateBuilding(id: string, values: Partial<NewBuildingRow>) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
+  const [row] = await db
+    .update(buildings)
+    .set({ ...values, updatedAt: new Date() })
+    .where(eq(buildings.id, id))
+    .returning();
+  return row;
+}
+
+export async function deleteBuilding(id: string) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
+  await db.delete(buildings).where(eq(buildings.id, id));
+}
+
+/** How many apartments point at a building — a delete guard, and admin info. */
+export async function countApartmentsInBuilding(slug: string) {
+  if (!process.env.DATABASE_URL) return 0;
+  const rows = await db
+    .select({ id: apartments.id })
+    .from(apartments)
+    .where(eq(apartments.buildingSlug, slug));
+  return rows.length;
+}
 
 /* ── Apartments: public reads ─────────────────────────────────────── */
 

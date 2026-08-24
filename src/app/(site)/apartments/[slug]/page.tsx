@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getCachedBuildings } from "@/db/cached";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
@@ -6,8 +7,10 @@ import Gallery from "@/components/Gallery";
 import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { getBuilding } from "@/data/buildings";
-import { getApartmentBySlug, getPublishedApartments } from "@/db/queries";
+import {
+  getApartmentBySlug,
+  getBuildingBySlug,
+  getPublishedApartments} from "@/db/queries";
 import { bedroomLabel } from "@/lib/format";
 import { slugsForPrerender } from "@/lib/prerender";
 import { site } from "@/data/site";
@@ -30,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const apartment = await getApartmentBySlug(slug);
   if (!apartment) return {};
-  const building = getBuilding(apartment.buildingSlug);
+  const building = await getBuildingBySlug(apartment.buildingSlug);
 
   return {
     title: `${apartment.name} at ${building?.name}, ${building?.area}`,
@@ -49,8 +52,11 @@ export default async function ApartmentPage({ params }: Props) {
   const apartment = await getApartmentBySlug(slug);
   if (!apartment) notFound();
 
-  const building = getBuilding(apartment.buildingSlug);
-  const apartments = await getPublishedApartments();
+  const [building, apartments, buildings] = await Promise.all([
+    getBuildingBySlug(apartment.buildingSlug),
+    getPublishedApartments(),
+    getCachedBuildings(),
+  ]);
 
   const bookingMessage =
     `Hi ${site.name}! I'd like to book the "${apartment.name}" at ${building?.name}, ` +
@@ -223,7 +229,11 @@ export default async function ApartmentPage({ params }: Props) {
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {similar.map((a) => (
-            <ApartmentCard key={a.slug} apartment={a} />
+            <ApartmentCard
+              key={a.slug}
+              apartment={a}
+              building={buildings.find((b) => b.slug === a.buildingSlug)}
+            />
           ))}
         </div>
       </section>

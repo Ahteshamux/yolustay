@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { buildings } from "@/data/buildings";
+import type { BuildingRow } from "@/db/schema";
 
-export default function HeroSearch() {
+export default function HeroSearch({ buildings }: { buildings: BuildingRow[] }) {
   const router = useRouter();
   const [building, setBuilding] = useState("all");
   const [checkIn, setCheckIn] = useState("");

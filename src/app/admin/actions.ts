@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { BUILDINGS_TAG } from "@/db/cached";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAuthenticated } from "@/lib/auth";
@@ -8,6 +9,10 @@ import { hashPassword, verifyPassword, MIN_PASSWORD_LENGTH } from "@/lib/passwor
 import {
   getAdminUser,
   setAdminPassword,
+  countApartmentsInBuilding,
+  createBuilding,
+  deleteBuilding,
+  updateBuilding,
   createApartment,
   createPost,
   deleteApartment,
@@ -44,6 +49,91 @@ function lines(value: FormDataEntryValue | null) {
     .split("\n")
     .map((s) => s.trim())
     .filter(Boolean);
+}
+
+/* ── Buildings ────────────────────────────────────────────────────── */
+
+const buildingSchema = z.object({
+  slug: z.string().min(1, "Web address is required").max(80),
+  name: z.string().min(1, "Name is required").max(120),
+  area: z.string().max(120),
+  city: z.string().max(80),
+  blurb: z.string().max(300),
+  about: z.string().max(4000),
+  nearby: z.array(z.string().max(200)).max(20),
+  image: z.string().max(500),
+  sortOrder: z.coerce.number().int().min(0).max(9999),
+});
+
+export async function saveBuildingAction(
+  id: string | null,
+  _prev: { error?: string } | null,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  await requireAdmin();
+
+  const name = String(formData.get("name") ?? "");
+  const rawSlug = String(formData.get("slug") ?? "").trim();
+
+  const parsed = buildingSchema.safeParse({
+    slug: rawSlug ? slugify(rawSlug) : slugify(name),
+    name,
+    area: String(formData.get("area") ?? ""),
+    city: String(formData.get("city") ?? "") || "Lahore",
+    blurb: String(formData.get("blurb") ?? ""),
+    about: String(formData.get("about") ?? ""),
+    nearby: lines(formData.get("nearby")),
+    // One photo, but the uploader submits a line per image.
+    image: lines(formData.get("image"))[0] ?? "",
+    sortOrder: formData.get("sortOrder") || 0,
+  });
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+
+  try {
+    if (id) {
+      await updateBuilding(id, parsed.data);
+    } else {
+      await createBuilding(parsed.data);
+    }
+  } catch (error) {
+    const message = String(error);
+    if (message.includes("buildings_slug_unique") || message.includes("duplicate key")) {
+      return { error: `The web address "${parsed.data.slug}" is already used by another building.` };
+    }
+    return { error: "Could not save. Please try again." };
+  }
+
+  updateTag(BUILDINGS_TAG);
+  revalidatePath("/");
+  revalidatePath("/buildings");
+  revalidatePath(`/buildings/${parsed.data.slug}`);
+  revalidatePath("/apartments");
+  revalidatePath("/sitemap.xml");
+  redirect("/admin/buildings?saved=1");
+}
+
+export async function deleteBuildingAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "");
+  const slug = String(formData.get("slug") ?? "");
+  if (!id) return;
+
+  // Deleting a building its apartments still point at would leave those
+  // listings with a blank tower, area and breadcrumb.
+  if (await countApartmentsInBuilding(slug)) {
+    redirect("/admin/buildings?inuse=1");
+  }
+
+  await deleteBuilding(id);
+  updateTag(BUILDINGS_TAG);
+  revalidatePath("/");
+  revalidatePath("/buildings");
+  revalidatePath("/sitemap.xml");
+  redirect("/admin/buildings?deleted=1");
 }
 
 /* ── Apartments ───────────────────────────────────────────────────── */

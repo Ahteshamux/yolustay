@@ -4,12 +4,17 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { saveApartmentAction } from "@/app/admin/actions";
-import { buildings } from "@/data/buildings";
-import type { ApartmentRow } from "@/db/schema";
+import type { ApartmentRow, BuildingRow } from "@/db/schema";
 import { Area, Card, Field, Num, Select, Text, Toggle } from "./Fields";
 import ImageUploader from "./ImageUploader";
 
-export default function ApartmentForm({ apartment }: { apartment?: ApartmentRow }) {
+export default function ApartmentForm({
+  apartment,
+  buildings,
+}: {
+  apartment?: ApartmentRow;
+  buildings: BuildingRow[];
+}) {
   const action = saveApartmentAction.bind(null, apartment?.id ?? null);
   const [state, formAction] = useActionState(action, null);
 
@@ -39,7 +44,7 @@ export default function ApartmentForm({ apartment }: { apartment?: ApartmentRow 
           <Field label="Building">
             <Select
               name="buildingSlug"
-              defaultValue={apartment?.buildingSlug ?? buildings[0].slug}
+              defaultValue={apartment?.buildingSlug ?? buildings[0]?.slug}
               options={buildings.map((b) => ({
                 value: b.slug,
                 label: `${b.name} — ${b.area}`,

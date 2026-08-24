@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { getCachedBuildings } from "@/db/cached";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
-import { buildings } from "@/data/buildings";
-import { getPublishedApartments } from "@/db/queries";
+import { getPublishedApartments} from "@/db/queries";
 import { site } from "@/data/site";
 
 export const revalidate = 3600;
@@ -17,12 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default async function BuildingsPage() {
-  const all = await getPublishedApartments();
+  const [all, buildings] = await Promise.all([getPublishedApartments(), getCachedBuildings()]);
 
   return (
     <>
       <PageHeader
-        eyebrow="Buildings"
         title="Five towers. One standard of service."
         subtitle="We manage apartments inside Lahore's most recognisable DHA addresses. Pick a building to see everything available in it."
       />

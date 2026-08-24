@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState } from "react";
 import ApartmentCard from "./ApartmentCard";
-import { buildings } from "@/data/buildings";
-import type { ApartmentRow } from "@/db/schema";
+import type { ApartmentRow, BuildingRow } from "@/db/schema";
 
 const BEDROOM_OPTIONS = [
   { value: "all", label: "Any size" },
@@ -20,7 +19,13 @@ const SORT_OPTIONS = [
   { value: "size", label: "Largest first" },
 ];
 
-export default function ApartmentFilters({ apartments }: { apartments: ApartmentRow[] }) {
+export default function ApartmentFilters({
+  apartments,
+  buildings,
+}: {
+  apartments: ApartmentRow[];
+  buildings: BuildingRow[];
+}) {
   const [building, setBuilding] = useState("all");
   const [bedrooms, setBedrooms] = useState("all");
   const [guests, setGuests] = useState("all");
@@ -37,9 +42,15 @@ export default function ApartmentFilters({ apartments }: { apartments: Apartment
       bedrooms: params.get("bedrooms"),
       guests: params.get("guests"),
     };
-    if (applied.building) setBuilding(applied.building);
-    if (applied.bedrooms) setBedrooms(applied.bedrooms);
-    if (applied.guests) setGuests(applied.guests);
+    // Arriving without filters is the common case, and it needs no update at
+    // all — the state already holds these defaults.
+    if (!applied.building && !applied.bedrooms && !applied.guests) return;
+
+    startTransition(() => {
+      if (applied.building) setBuilding(applied.building);
+      if (applied.bedrooms) setBedrooms(applied.bedrooms);
+      if (applied.guests) setGuests(applied.guests);
+    });
   }, []);
 
   const results = useMemo(() => {
@@ -129,7 +140,11 @@ export default function ApartmentFilters({ apartments }: { apartments: Apartment
       {results.length > 0 ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((apartment) => (
-            <ApartmentCard key={apartment.slug} apartment={apartment} />
+            <ApartmentCard
+              key={apartment.slug}
+              apartment={apartment}
+              building={buildings.find((b) => b.slug === apartment.buildingSlug)}
+            />
           ))}
         </div>
       ) : (

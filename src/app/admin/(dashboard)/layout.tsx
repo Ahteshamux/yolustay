@@ -38,7 +38,9 @@ export default async function DashboardLayout({
           </Link>
 
           <nav className="ml-2 hidden items-center gap-1 sm:flex">
-            <AdminLink href="/admin/apartments">Apartments</AdminLink>
+            <AdminLink href="/admin/buildings">Buildings</AdminLink>
+            <AdminLink href="/admin/buildings">Buildings</AdminLink>
+          <AdminLink href="/admin/apartments">Apartments</AdminLink>
             <AdminLink href="/admin/blog">Blog</AdminLink>
             <AdminLink href="/admin/account">Account</AdminLink>
           </nav>

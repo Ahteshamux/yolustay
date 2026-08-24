@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getAllApartments } from "@/db/queries";
-import { getBuilding } from "@/data/buildings";
+import { getAllApartments} from "@/db/queries";
 import { deleteApartmentAction } from "@/app/admin/actions";
 import DeleteButton from "@/components/admin/DeleteButton";
 import Notice from "@/components/admin/Notice";
+import { getCachedBuildings } from "@/db/cached";
 
 export const metadata = { title: "Apartments" };
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ type Props = { searchParams: Promise<{ saved?: string; deleted?: string }> };
 
 export default async function AdminApartmentsPage({ searchParams }: Props) {
   const { saved, deleted } = await searchParams;
-  const rows = await getAllApartments();
+  const [rows, buildings] = await Promise.all([getAllApartments(), getCachedBuildings()]);
 
   return (
     <>
@@ -68,7 +68,7 @@ export default async function AdminApartmentsPage({ searchParams }: Props) {
                       <span className="mt-0.5 block text-xs text-ink/45">/{row.slug}</span>
                     </td>
                     <td className="px-4 py-3 text-ink/70">
-                      {getBuilding(row.buildingSlug)?.name ?? row.buildingSlug}
+                      {buildings.find((b) => b.slug === row.buildingSlug)?.name ?? row.buildingSlug}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums text-ink/70">
                       {row.pricePkr.toLocaleString()}

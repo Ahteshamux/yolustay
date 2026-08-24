@@ -11,10 +11,44 @@ import {
 } from "drizzle-orm/pg-core";
 
 /**
- * Only the things you add often live in the database: apartments and blog
- * posts. Buildings, cars and security services stay in src/data/*.ts because
- * they change once or twice a year and are easier to edit as code.
+ * Everything editable from the admin lives here: buildings, apartments and
+ * blog posts. Cars and security services stay in src/data/*.ts — they change
+ * once or twice a year and are easier to edit as code.
  */
+
+/**
+ * The towers we host in. Kept in the database rather than a code file so the
+ * photo and copy can be changed from the admin, the same as an apartment.
+ *
+ * Apartments point here by slug rather than by id: the slug is what appears
+ * in the URL, and matching on it keeps the two editable independently.
+ */
+export const buildings = pgTable("buildings", {
+  id: uuid("id").primaryKey().defaultRandom(),
+
+  /** URL segment — /buildings/<slug>. Must be unique. */
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+
+  /** e.g. "DHA Phase 5", "Gulberg". */
+  area: text("area").notNull().default(""),
+  city: text("city").notNull().default("Lahore"),
+
+  /** One-line pitch shown on cards. */
+  blurb: text("blurb").notNull().default(""),
+  /** Longer copy for the building page. */
+  about: text("about").notNull().default(""),
+  /** Things within reach — sells the location. */
+  nearby: jsonb("nearby").$type<string[]>().notNull().default([]),
+
+  image: text("image").notNull().default(""),
+
+  /** Lower numbers sort first. */
+  sortOrder: integer("sort_order").notNull().default(0),
+
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 export const apartments = pgTable("apartments", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -23,7 +57,7 @@ export const apartments = pgTable("apartments", {
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
 
-  /** Matches a slug in src/data/buildings.ts. */
+  /** Matches a slug in the buildings table. */
   buildingSlug: text("building_slug").notNull(),
 
   bedrooms: integer("bedrooms").notNull().default(0),
@@ -117,6 +151,8 @@ export const adminUsers = pgTable("admin_users", {
 });
 
 export type AdminUserRow = typeof adminUsers.$inferSelect;
+export type BuildingRow = typeof buildings.$inferSelect;
+export type NewBuildingRow = typeof buildings.$inferInsert;
 export type ApartmentRow = typeof apartments.$inferSelect;
 export type NewApartmentRow = typeof apartments.$inferInsert;
 export type PostRow = typeof posts.$inferSelect;
