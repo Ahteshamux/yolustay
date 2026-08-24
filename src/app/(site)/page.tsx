@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { getCachedBuildings } from "@/db/cached";
+import { getCachedBuildings, getCachedCars, getCachedSecurityPhotos } from "@/db/cached";
 import type { BuildingRow } from "@/db/schema";
 import ApartmentCard from "@/components/ApartmentCard";
 import SectionHeading from "@/components/SectionHeading";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { cars } from "@/data/cars";
 import { site } from "@/data/site";
 import { getFeaturedApartments} from "@/db/queries";
 import Link from "next/link";
@@ -41,11 +40,13 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const topCars = cars.slice(0, 4);
-  const [featured, buildings] = await Promise.all([
+  const [featured, buildings, cars, securityPhotos] = await Promise.all([
     getFeaturedApartments(),
     getCachedBuildings(),
+    getCachedCars(),
+    getCachedSecurityPhotos(),
   ]);
+  const topCars = cars.slice(0, 4);
 
   return (
     <>
@@ -112,7 +113,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <SecurityTeaser />
+      <SecurityTeaser photos={securityPhotos} />
 
       {/* FAQ */}
       <section className="section py-16 sm:py-20">
@@ -269,7 +270,7 @@ function Features() {
   );
 }
 
-function SecurityTeaser() {
+function SecurityTeaser({ photos }: { photos: Record<string, string> }) {
   return (
     <section className="bg-ink py-16 text-white sm:py-20">
       <div className="section grid items-center gap-10 lg:grid-cols-2">
@@ -297,14 +298,24 @@ function SecurityTeaser() {
 
         <div className="grid grid-cols-2 gap-3">
           <div className="relative col-span-1 aspect-square overflow-hidden rounded-card bg-ink-2">
-            <SmartImage src="/images/security/armed-guards.jpg" alt="Armed guards" label="Guards" sizes="45vw" />
+            <SmartImage
+              src={photos["armed-guards"] || "/images/security/armed-guards.jpg"}
+              alt="Armed guards"
+              label="Guards"
+              sizes="45vw"
+            />
           </div>
           <div className="relative col-span-1 aspect-square overflow-hidden rounded-card bg-ink-2">
-            <SmartImage src="/images/security/bouncers.jpg" alt="Event bouncers" label="Bouncers" sizes="45vw" />
+            <SmartImage
+              src={photos["event-bouncers"] || "/images/security/bouncers.jpg"}
+              alt="Event bouncers"
+              label="Bouncers"
+              sizes="45vw"
+            />
           </div>
           <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-card bg-ink-2">
             <SmartImage
-              src="/images/security/close-protection.jpg"
+              src={photos["close-protection"] || "/images/security/close-protection.jpg"}
               alt="Security team"
               label="Security team"
               sizes="90vw"

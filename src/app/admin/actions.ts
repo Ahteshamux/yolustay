@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { BUILDINGS_TAG } from "@/db/cached";
+import { BUILDINGS_TAG, CARS_TAG, SECURITY_TAG } from "@/db/cached";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAuthenticated } from "@/lib/auth";
@@ -10,6 +10,10 @@ import {
   getAdminUser,
   setAdminPassword,
   createBuilding,
+  createCar,
+  deleteCar,
+  updateCar,
+  setSecurityPhoto,
   deleteBuilding,
   updateBuilding,
   createApartment,
@@ -364,5 +368,114 @@ export async function changePasswordAction(
     return { error: "Could not save the new password. Please try again." };
   }
 
+  return { ok: true };
+}
+
+/* ── Cars ─────────────────────────────────────────────────────────── */
+
+const CAR_CATEGORIES = ["Sedan", "SUV", "Van", "Luxury"] as const;
+
+const carSchema = z.object({
+  slug: z.string().min(1, "Web address is required").max(80),
+  name: z.string().min(1, "Name is required").max(120),
+  category: z.enum(CAR_CATEGORIES),
+  pricePkr: z.coerce.number().int().min(0).max(100_000_000),
+  priceUsd: z.coerce.number().int().min(0).max(1_000_000),
+  seats: z.coerce.number().int().min(1).max(60),
+  modelYears: z.string().max(60),
+  withDriver: z.boolean(),
+  image: z.string().max(500),
+  published: z.boolean(),
+  sortOrder: z.coerce.number().int().min(0).max(9999),
+});
+
+export async function saveCarAction(
+  id: string | null,
+  _prev: { error?: string } | null,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  await requireAdmin();
+
+  const name = String(formData.get("name") ?? "");
+  const rawSlug = String(formData.get("slug") ?? "").trim();
+  const rawCategory = String(formData.get("category") ?? "Sedan");
+
+  const parsed = carSchema.safeParse({
+    slug: rawSlug ? slugify(rawSlug) : slugify(name),
+    name,
+    category: (CAR_CATEGORIES as readonly string[]).includes(rawCategory) ? rawCategory : "Sedan",
+    pricePkr: formData.get("pricePkr"),
+    priceUsd: formData.get("priceUsd"),
+    seats: formData.get("seats"),
+    modelYears: String(formData.get("modelYears") ?? ""),
+    withDriver: formData.get("withDriver") === "on",
+    // One photo, but the uploader submits a line per image.
+    image: lines(formData.get("image"))[0] ?? "",
+    published: formData.get("published") === "on",
+    sortOrder: formData.get("sortOrder") || 0,
+  });
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+
+  try {
+    if (id) {
+      await updateCar(id, parsed.data);
+    } else {
+      await createCar(parsed.data);
+    }
+  } catch (error) {
+    const message = String(error);
+    if (message.includes("cars_slug_unique") || message.includes("duplicate key")) {
+      return { error: `The web address "${parsed.data.slug}" is already used by another car.` };
+    }
+    return { error: "Could not save. Please try again." };
+  }
+
+  updateTag(CARS_TAG);
+  revalidatePath("/");
+  revalidatePath("/rent-a-car");
+  redirect("/admin/cars?saved=1");
+}
+
+export async function deleteCarAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  await deleteCar(id);
+  updateTag(CARS_TAG);
+  revalidatePath("/");
+  revalidatePath("/rent-a-car");
+  redirect("/admin/cars?deleted=1");
+}
+
+/* ── Security photos ──────────────────────────────────────────────── */
+
+/**
+ * Only the photography is editable — the service names, descriptions and
+ * bullet points stay in src/data/security.ts.
+ */
+export async function saveSecurityPhotosAction(
+  _prev: { error?: string; ok?: boolean } | null,
+  formData: FormData,
+): Promise<{ error?: string; ok?: boolean }> {
+  await requireAdmin();
+
+  const slugs = formData.getAll("slug").map(String);
+
+  try {
+    for (const slug of slugs) {
+      await setSecurityPhoto(slug, lines(formData.get(`image-${slug}`))[0] ?? "");
+    }
+  } catch {
+    return { error: "Could not save the photos. Please try again." };
+  }
+
+  updateTag(SECURITY_TAG);
+  revalidatePath("/");
+  revalidatePath("/security");
   return { ok: true };
 }

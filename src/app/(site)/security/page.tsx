@@ -4,6 +4,7 @@ import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { securityServices } from "@/data/security";
+import { getCachedSecurityPhotos } from "@/db/cached";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -13,7 +14,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/security" },
 };
 
-export default function SecurityPage() {
+export const revalidate = 60;
+
+export default async function SecurityPage() {
+  const photos = await getCachedSecurityPhotos();
+
   return (
     <>
       <PageHeader
@@ -32,7 +37,7 @@ export default function SecurityPage() {
           >
             <div className="relative aspect-[16/10] bg-ink-2 lg:aspect-auto lg:min-h-[280px]">
               <SmartImage
-                src={service.image}
+                src={photos[service.slug] || service.image}
                 alt={service.name}
                 label={service.name}
                 sizes="(max-width: 1024px) 100vw, 50vw"

@@ -25,12 +25,13 @@ function createClient() {
     );
   }
 
-  // A build runs several workers against one connection-limited database, so
-  // each worker takes a single connection. A long-lived server is the opposite:
-  // with max=1, one stalled query blocks every other request behind it, with no
-  // way out but a restart. Give the server room to route around a bad socket.
+  // With one connection, a single stalled query blocks every request behind
+  // it, with no way out but a restart — and during a build, where several
+  // workers each render pages making a handful of queries, they simply queue
+  // until the page times out. A few each, still well inside the database's
+  // limit with every worker running.
   const isBuild = process.env.NEXT_PHASE === "phase-production-build";
-  const max = Number(process.env.PG_MAX) || (isBuild ? 1 : 5);
+  const max = Number(process.env.PG_MAX) || (isBuild ? 3 : 5);
 
   return postgres(url, {
     max,

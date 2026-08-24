@@ -4,6 +4,7 @@ import StickyWhatsApp from "@/components/StickyWhatsApp";
 import CarGrid from "@/components/CarGrid";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
+import { getCachedCars } from "@/db/cached";
 
 export const metadata: Metadata = {
   title: "Rent a car in Lahore — with driver",
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/rent-a-car" },
 };
 
-export default function RentACarPage() {
+export const revalidate = 60;
+
+export default async function RentACarPage() {
+  const cars = await getCachedCars();
+
   return (
     <>
       <PageHeader
@@ -21,7 +26,7 @@ export default function RentACarPage() {
       />
 
       <div className="section py-10">
-        <CarGrid />
+        <CarGrid cars={cars} />
       </div>
 
       <section className="section pb-10">

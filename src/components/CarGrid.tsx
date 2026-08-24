@@ -3,10 +3,11 @@
 import { useState } from "react";
 import SmartImage from "./SmartImage";
 import WhatsAppButton from "./WhatsAppButton";
-import { carCategories, cars } from "@/data/cars";
+import { carCategories } from "@/data/cars";
+import type { CarRow } from "@/db/schema";
 import { site } from "@/data/site";
 
-export default function CarGrid() {
+export default function CarGrid({ cars }: { cars: CarRow[] }) {
   const [category, setCategory] = useState<string>("All");
 
   const visible = category === "All" ? cars : cars.filter((c) => c.category === category);

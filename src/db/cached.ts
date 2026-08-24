@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { getBuildings } from "./queries";
+import { getBuildings, getPublishedCars, getSecurityPhotos } from "./queries";
 
 /**
  * Cached reads for pages.
@@ -18,5 +18,19 @@ export const BUILDINGS_TAG = "buildings";
 
 export const getCachedBuildings = unstable_cache(getBuildings, ["buildings"], {
   tags: [BUILDINGS_TAG],
+  revalidate: 3600,
+});
+
+export const CARS_TAG = "cars";
+
+export const getCachedCars = unstable_cache(getPublishedCars, ["cars"], {
+  tags: [CARS_TAG],
+  revalidate: 3600,
+});
+
+export const SECURITY_TAG = "security-photos";
+
+export const getCachedSecurityPhotos = unstable_cache(getSecurityPhotos, ["security-photos"], {
+  tags: [SECURITY_TAG],
   revalidate: 3600,
 });

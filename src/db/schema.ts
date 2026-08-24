@@ -141,6 +141,39 @@ export const posts = pgTable(
  * key stays in the environment, because a secret that signs cookies has no
  * business being readable from the database it protects.
  */
+/** The chauffeured fleet, managed from the admin like everything else. */
+export const cars = pgTable("cars", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  /** Sedan, SUV, Van or Luxury — drives the filter on /rent-a-car. */
+  category: text("category").notNull().default("Sedan"),
+  pricePkr: integer("price_pkr").notNull().default(0),
+  priceUsd: integer("price_usd").notNull().default(0),
+  seats: integer("seats").notNull().default(4),
+  /** Free text, e.g. "2022 / 2025". */
+  modelYears: text("model_years").notNull().default(""),
+  withDriver: boolean("with_driver").notNull().default(true),
+  image: text("image").notNull().default(""),
+  published: boolean("published").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * Photos for the security services.
+ *
+ * The services themselves — names, descriptions, the bullet points — stay in
+ * src/data/security.ts, because only the photography needed changing. A row
+ * here overrides the photo for one service; no row means the coded default.
+ */
+export const securityPhotos = pgTable("security_photos", {
+  slug: text("slug").primaryKey(),
+  image: text("image").notNull().default(""),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const adminUsers = pgTable("admin_users", {
   id: uuid("id").primaryKey().defaultRandom(),
   username: text("username").notNull().unique(),
@@ -151,6 +184,9 @@ export const adminUsers = pgTable("admin_users", {
 });
 
 export type AdminUserRow = typeof adminUsers.$inferSelect;
+export type CarRow = typeof cars.$inferSelect;
+export type NewCarRow = typeof cars.$inferInsert;
+export type SecurityPhotoRow = typeof securityPhotos.$inferSelect;
 export type BuildingRow = typeof buildings.$inferSelect;
 export type NewBuildingRow = typeof buildings.$inferInsert;
 export type ApartmentRow = typeof apartments.$inferSelect;

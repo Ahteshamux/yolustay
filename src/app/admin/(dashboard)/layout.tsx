@@ -41,7 +41,11 @@ export default async function DashboardLayout({
             <AdminLink href="/admin/buildings">Buildings</AdminLink>
             <AdminLink href="/admin/buildings">Buildings</AdminLink>
           <AdminLink href="/admin/apartments">Apartments</AdminLink>
-            <AdminLink href="/admin/blog">Blog</AdminLink>
+            <AdminLink href="/admin/cars">Cars</AdminLink>
+            <AdminLink href="/admin/security">Security</AdminLink>
+            <AdminLink href="/admin/cars">Cars</AdminLink>
+          <AdminLink href="/admin/security">Security</AdminLink>
+          <AdminLink href="/admin/blog">Blog</AdminLink>
             <AdminLink href="/admin/account">Account</AdminLink>
           </nav>
 
