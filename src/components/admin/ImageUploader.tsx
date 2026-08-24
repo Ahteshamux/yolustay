@@ -65,7 +65,7 @@ export default function ImageUploader({
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
         {label}
       </span>
@@ -102,11 +102,11 @@ export default function ImageUploader({
       )}
 
       {urls.length > 0 && (
-        <ul className="mt-3 grid gap-2">
+        <ul className="mt-3 grid min-w-0 gap-2">
           {urls.map((url, i) => (
             <li
               key={`${url}-${i}`}
-              className="flex items-center gap-3 rounded-xl border border-line/20 bg-white p-2"
+              className="flex min-w-0 items-center gap-3 rounded-xl border border-line/20 bg-white p-2"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -114,7 +114,12 @@ export default function ImageUploader({
                 alt=""
                 className="h-12 w-16 shrink-0 rounded-lg bg-paper-2 object-cover"
               />
-              <span className="min-w-0 flex-1 truncate text-xs text-ink/60">{url}</span>
+              <span
+                className="min-w-0 flex-1 truncate text-xs text-ink/60"
+                title={url}
+              >
+                {fileName(url)}
+              </span>
               {i === 0 && (
                 <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase">
                   Cover
@@ -141,6 +146,15 @@ export default function ImageUploader({
       )}
     </div>
   );
+}
+
+/** "…/2026/c16126c7-6d13-476d.jpg" → "c16126c7-6d13-476d.jpg" */
+function fileName(url: string) {
+  try {
+    return decodeURIComponent(url.split("?")[0].split("/").pop() || url);
+  } catch {
+    return url;
+  }
 }
 
 function IconButton({

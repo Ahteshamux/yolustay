@@ -160,7 +160,7 @@ export function Card({
     <section className="rounded-card border border-line/15 bg-white p-5 sm:p-6">
       <h2 className="text-base font-bold">{title}</h2>
       {description && <p className="mt-1 text-sm text-ink/55">{description}</p>}
-      <div className="mt-5 grid gap-4">{children}</div>
+      <div className="mt-5 grid min-w-0 gap-4 [&>*]:min-w-0">{children}</div>
     </section>
   );
 }
