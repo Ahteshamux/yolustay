@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import ApartmentCard from "./ApartmentCard";
 import { buildings } from "@/data/buildings";
 import type { ApartmentRow } from "@/db/schema";
@@ -22,12 +21,26 @@ const SORT_OPTIONS = [
 ];
 
 export default function ApartmentFilters({ apartments }: { apartments: ApartmentRow[] }) {
-  const params = useSearchParams();
+  const [building, setBuilding] = useState("all");
+  const [bedrooms, setBedrooms] = useState("all");
+  const [guests, setGuests] = useState("all");
+  const [sort, setSort] = useState("featured");
 
-  const [building, setBuilding] = useState<string>(params.get("building") ?? "all");
-  const [bedrooms, setBedrooms] = useState<string>(params.get("bedrooms") ?? "all");
-  const [guests, setGuests] = useState<string>(params.get("guests") ?? "all");
-  const [sort, setSort] = useState<string>("featured");
+  // Reading the URL after mount rather than during render is deliberate.
+  // useSearchParams() opts this component out of server rendering, which sent
+  // search engines a page with the heading and nothing beneath it, and made
+  // every visitor wait for JavaScript before a single apartment appeared.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const applied = {
+      building: params.get("building"),
+      bedrooms: params.get("bedrooms"),
+      guests: params.get("guests"),
+    };
+    if (applied.building) setBuilding(applied.building);
+    if (applied.bedrooms) setBedrooms(applied.bedrooms);
+    if (applied.guests) setGuests(applied.guests);
+  }, []);
 
   const results = useMemo(() => {
     const filtered = apartments.filter((a) => {
@@ -79,6 +92,7 @@ export default function ApartmentFilters({ apartments }: { apartments: Apartment
           onChange={setGuests}
           options={[
             { value: "all", label: "Any" },
+            { value: "1", label: "1+" },
             { value: "2", label: "2+" },
             { value: "4", label: "4+" },
             { value: "6", label: "6+" },
