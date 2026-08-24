@@ -13,7 +13,18 @@ import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import HeroSearch from "@/components/HeroSearch";
 
-export const revalidate = 3600;
+/**
+ * Sixty seconds, not an hour.
+ *
+ * This number becomes the s-maxage the CDN in front of the site obeys, and
+ * that cache is not purged when a page is revalidated: an apartment deleted
+ * in the admin stayed on the live home page until the hour was up, which
+ * reads as the delete having failed.
+ *
+ * Stale-while-revalidate means visitors are still served instantly from the
+ * cache while the new copy is fetched behind them.
+ */
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   // "absolute" stops the layout's "· Yolu Stay" template from being appended

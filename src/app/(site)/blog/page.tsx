@@ -6,7 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { getPublishedPosts } from "@/db/queries";
 import { site } from "@/data/site";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Guides to staying in Lahore",
@@ -21,7 +21,6 @@ export default async function BlogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Blog"
         title="Guides to staying in Lahore"
         subtitle="Written by the people who actually run the buildings — what things cost, which phase to pick, and what to expect when you land."
       />

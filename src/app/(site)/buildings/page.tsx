@@ -7,7 +7,7 @@ import StickyWhatsApp from "@/components/StickyWhatsApp";
 import { getPublishedApartments} from "@/db/queries";
 import { site } from "@/data/site";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Buildings we host in — DHA Lahore",

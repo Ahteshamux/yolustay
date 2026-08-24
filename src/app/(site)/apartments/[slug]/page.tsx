@@ -17,7 +17,7 @@ import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 /**
  * Pre-renders the apartments that exist at build time. Anything added later

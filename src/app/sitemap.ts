@@ -3,7 +3,7 @@ import { getPublishedApartments, getPublishedPosts} from "@/db/queries";
 import { site } from "@/data/site";
 import { getCachedBuildings } from "@/db/cached";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [apartments, posts, buildings] = await Promise.all([

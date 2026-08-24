@@ -8,7 +8,7 @@ import { getPublishedApartments} from "@/db/queries";
 import { site } from "@/data/site";
 
 /** Rebuilt hourly, and immediately whenever an apartment is saved in the admin. */
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Apartments for rent in Lahore",
