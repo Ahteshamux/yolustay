@@ -384,7 +384,7 @@ export const apartments: Apartment[] = [
   {
     slug: "aurum-boutique-studio",
     name: "Boutique Studio",
-    buildingSlug: "aurum",
+    buildingSlug: "zameen-aurum",
     bedrooms: 0,
     bathrooms: 1,
     guests: 2,
@@ -403,7 +403,7 @@ export const apartments: Apartment[] = [
   {
     slug: "aurum-terrace-2-bed",
     name: "Terrace 2 Bed",
-    buildingSlug: "aurum",
+    buildingSlug: "zameen-aurum",
     bedrooms: 2,
     bathrooms: 2,
     guests: 4,
