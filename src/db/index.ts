@@ -10,6 +10,12 @@ const globalForDb = globalThis as unknown as {
   __yoluSql?: ReturnType<typeof postgres>;
 };
 
+/** Seconds. Env overrides exist so a constrained host can dial these down. */
+function seconds(name: string, fallback: number) {
+  const value = Number(process.env[name]);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
 function createClient() {
   const url = process.env.DATABASE_URL;
   if (!url) {
@@ -18,11 +24,29 @@ function createClient() {
         "Postgres connection string — see README, 'Admin panel setup'.",
     );
   }
-  // Serverless platforms open many short-lived connections; keep the pool small.
-  // PG_IDLE_TIMEOUT (seconds) releases idle connections, which matters when
-  // several build workers share a connection-limited database.
-  const idleTimeout = Number(process.env.PG_IDLE_TIMEOUT) || undefined;
-  return postgres(url, { max: 1, prepare: false, idle_timeout: idleTimeout });
+
+  // A build runs several workers against one connection-limited database, so
+  // each worker takes a single connection. A long-lived server is the opposite:
+  // with max=1, one stalled query blocks every other request behind it, with no
+  // way out but a restart. Give the server room to route around a bad socket.
+  const isBuild = process.env.NEXT_PHASE === "phase-production-build";
+  const max = Number(process.env.PG_MAX) || (isBuild ? 1 : 5);
+
+  return postgres(url, {
+    max,
+    // Required by Supabase's transaction pooler (port 6543).
+    prepare: false,
+    // Without these a connection that dies quietly — pooler timeout, NAT drop,
+    // flaky link — is never noticed, and every later query waits on it forever.
+    connect_timeout: seconds("PG_CONNECT_TIMEOUT", 10),
+    idle_timeout: seconds("PG_IDLE_TIMEOUT", 30),
+    max_lifetime: seconds("PG_MAX_LIFETIME", 60 * 30),
+    connection: {
+      // Server-side backstop: a page that hangs is worse than a page that
+      // fails, because nothing upstream ever gets to show an error.
+      statement_timeout: seconds("PG_STATEMENT_TIMEOUT", 15) * 1000,
+    },
+  });
 }
 
 let instance: ReturnType<typeof drizzle<typeof schema>> | undefined;
