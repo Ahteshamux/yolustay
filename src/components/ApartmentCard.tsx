@@ -39,7 +39,7 @@ export default function ApartmentCard({
 
       <div className="flex flex-1 flex-col p-4">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
-          {building?.name} · {building?.area}
+          {building ? `${building.name} · ${building.area}` : "Lahore"}
         </p>
         <h3 className="mt-1.5 text-base font-bold leading-snug">{apartment.name}</h3>
         <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink/60">

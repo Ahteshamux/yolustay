@@ -9,7 +9,6 @@ import { hashPassword, verifyPassword, MIN_PASSWORD_LENGTH } from "@/lib/passwor
 import {
   getAdminUser,
   setAdminPassword,
-  countApartmentsInBuilding,
   createBuilding,
   deleteBuilding,
   updateBuilding,
@@ -121,12 +120,6 @@ export async function deleteBuildingAction(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const slug = String(formData.get("slug") ?? "");
   if (!id) return;
-
-  // Deleting a building its apartments still point at would leave those
-  // listings with a blank tower, area and breadcrumb.
-  if (await countApartmentsInBuilding(slug)) {
-    redirect("/admin/buildings?inuse=1");
-  }
 
   await deleteBuilding(id);
   updateTag(BUILDINGS_TAG);

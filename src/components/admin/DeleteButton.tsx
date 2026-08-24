@@ -14,11 +14,11 @@ import { useFormStatus } from "react-dom";
  */
 export default function DeleteButton({
   name,
-  blockedReason,
+  warning,
 }: {
   name: string;
-  /** When set, deletion is refused and this explains why. */
-  blockedReason?: string;
+  /** Shown once armed, when deleting has a consequence worth stating. */
+  warning?: string;
 }) {
   const { pending } = useFormStatus();
   const [armed, setArmed] = useState(false);
@@ -28,23 +28,12 @@ export default function DeleteButton({
     if (timer.current) clearTimeout(timer.current);
   }, []);
 
-  if (blockedReason) {
-    return (
-      <span
-        title={blockedReason}
-        className="cursor-not-allowed rounded-lg border border-line/25 px-2.5 py-1.5 text-xs
-                   font-semibold text-ink/35"
-      >
-        Delete
-      </span>
-    );
-  }
-
   return (
     <button
       type="submit"
       disabled={pending}
       aria-label={armed ? `Confirm deleting ${name}` : `Delete ${name}`}
+      title={armed ? warning : undefined}
       onClick={(event) => {
         if (armed) return; // second click submits
         event.preventDefault();
@@ -59,7 +48,7 @@ export default function DeleteButton({
                       : "border-red-200 text-red-700 hover:border-red-400 hover:bg-red-50"
                   }`}
     >
-      {pending ? "Deleting…" : armed ? "Tap to confirm" : "Delete"}
+      {pending ? "Deleting…" : armed ? (warning ? "Delete anyway?" : "Tap to confirm") : "Delete"}
     </button>
   );
 }

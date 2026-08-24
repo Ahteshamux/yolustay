@@ -36,11 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const building = await getBuildingBySlug(apartment.buildingSlug);
 
   return {
-    title: `${apartment.name} at ${building?.name}, ${building?.area}`,
+    title: building
+      ? `${apartment.name} at ${building.name}, ${building.area}`
+      : `${apartment.name} — serviced apartment in Lahore`,
     description: apartment.summary,
     alternates: { canonical: `/apartments/${apartment.slug}` },
     openGraph: {
-      title: `${apartment.name} — ${building?.name}, Lahore`,
+      title: building ? `${apartment.name} — ${building.name}, Lahore` : `${apartment.name} — Lahore`,
       description: apartment.summary,
       images: apartment.images.slice(0, 1),
     },
@@ -59,8 +61,9 @@ export default async function ApartmentPage({ params }: Props) {
   ]);
 
   const bookingMessage =
-    `Hi ${site.name}! I'd like to book the "${apartment.name}" at ${building?.name}, ` +
-    `${building?.area} (PKR ${apartment.pricePkr.toLocaleString()}/night).\n` +
+    `Hi ${site.name}! I'd like to book the "${apartment.name}"` +
+    (building ? ` at ${building.name}, ${building.area}` : "") +
+    ` (PKR ${apartment.pricePkr.toLocaleString()}/night).\n` +
     `Check-in: \nCheck-out: \nGuests: `;
 
   // Same building first, then anything else with a similar layout.
@@ -83,8 +86,12 @@ export default async function ApartmentPage({ params }: Props) {
           <Sep />
           <Crumb href="/apartments">Apartments</Crumb>
           <Sep />
-          <Crumb href={`/buildings/${building?.slug}`}>{building?.name}</Crumb>
-          <Sep />
+          {building && (
+            <>
+              <Crumb href={`/buildings/${building.slug}`}>{building.name}</Crumb>
+              <Sep />
+            </>
+          )}
           <li aria-current="page" className="font-medium text-ink">
             {apartment.name}
           </li>
@@ -93,7 +100,7 @@ export default async function ApartmentPage({ params }: Props) {
 
       <div className="section pb-8 pt-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
-          {building?.name} · {building?.area}, {building?.city}
+          {building ? `${building.name} · ${building.area}, ${building.city}` : "Lahore"}
         </p>
         <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
           {apartment.name}
@@ -203,7 +210,7 @@ export default async function ApartmentPage({ params }: Props) {
             </a>
 
             <WhatsAppButton
-              message={`Hi ${site.name}! Is the "${apartment.name}" at ${building?.name} available? I'd like to ask a few questions first.`}
+              message={`Hi ${site.name}! Is the "${apartment.name}"${building ? ` at ${building.name}` : ""} available? I'd like to ask a few questions first.`}
               variant="outline"
               className="mt-2.5 w-full"
             >
@@ -266,7 +273,7 @@ export default async function ApartmentPage({ params }: Props) {
               addressLocality: "Lahore",
               addressRegion: "Punjab",
               addressCountry: "PK",
-              streetAddress: `${building?.name}, ${building?.area}`,
+              streetAddress: building ? `${building.name}, ${building.area}` : undefined,
             },
           }),
         }}

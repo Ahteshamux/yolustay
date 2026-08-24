@@ -9,11 +9,11 @@ export const metadata = { title: "Buildings" };
 export const dynamic = "force-dynamic";
 
 type Props = {
-  searchParams: Promise<{ saved?: string; deleted?: string; inuse?: string }>;
+  searchParams: Promise<{ saved?: string; deleted?: string }>;
 };
 
 export default async function AdminBuildingsPage({ searchParams }: Props) {
-  const { saved, deleted, inuse } = await searchParams;
+  const { saved, deleted } = await searchParams;
   const [rows, apartments] = await Promise.all([getCachedBuildings(), getAllApartments()]);
 
   const unitCount = (slug: string) =>
@@ -35,16 +35,6 @@ export default async function AdminBuildingsPage({ searchParams }: Props) {
 
       {saved && <Notice>Building saved. The site has been updated.</Notice>}
       {deleted && <Notice>Building deleted.</Notice>}
-      {inuse && (
-        <p
-          role="alert"
-          className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-        >
-          That building still has apartments in it. Move or delete those first, so no
-          listing is left without a building.
-        </p>
-      )}
-
       {rows.length === 0 ? (
         <div className="rounded-card border border-dashed border-line/30 bg-white py-16 text-center">
           <p className="font-semibold">No buildings yet</p>
@@ -112,9 +102,9 @@ export default async function AdminBuildingsPage({ searchParams }: Props) {
                             <input type="hidden" name="slug" value={row.slug} />
                             <DeleteButton
                               name={row.name}
-                              blockedReason={
+                              warning={
                                 units
-                                  ? `Move or delete its ${units} apartment${units === 1 ? "" : "s"} first — they would be left without a building.`
+                                  ? `${units} apartment${units === 1 ? "" : "s"} in this building will be left without one.`
                                   : undefined
                               }
                             />
