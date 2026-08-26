@@ -25,6 +25,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             description: site.description,
             url: site.url,
             telephone: `+${site.whatsapp}`,
+            email: site.email,
+            image: `${site.url}/og-image.jpg`,
+            priceRange: "PKR 13,499 – 45,000 / night",
             address: {
               "@type": "PostalAddress",
               addressLocality: "Lahore",
@@ -32,7 +35,33 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               addressCountry: "PK",
               streetAddress: site.address,
             },
-            areaServed: "Lahore",
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: 31.4697,
+              longitude: 74.3762,
+            },
+            openingHoursSpecification: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "00:00",
+              closes: "23:59",
+            },
+            areaServed: {
+              "@type": "City",
+              name: "Lahore",
+            },
+            sameAs: [
+              site.socials.instagram,
+              site.socials.facebook,
+            ].filter((url) => url && !url.endsWith(".com/")),
           }),
         }}
       />

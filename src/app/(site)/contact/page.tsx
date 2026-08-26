@@ -95,7 +95,7 @@ export default function ContactPage() {
           </InfoCard>
 
           <div className="rounded-card bg-ink p-6 text-white">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-brand">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-on-dark">
               Corporate &amp; long stays
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/65">

@@ -27,7 +27,7 @@ export default function ApartmentCard({
           className="transition duration-500 group-hover:scale-105"
         />
         {apartment.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink">
+          <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
             {apartment.badge}
           </span>
         )}

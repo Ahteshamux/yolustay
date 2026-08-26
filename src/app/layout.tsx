@@ -34,6 +34,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — Luxury Serviced Apartments in Lahore`,
     description: site.description,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — Luxury Serviced Apartments in Lahore`,
+      },
+    ],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },

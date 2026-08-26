@@ -60,7 +60,7 @@ export default async function BuildingsPage() {
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-ink">
+                  <span className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white">
                     {count} {count === 1 ? "apartment" : "apartments"}
                   </span>
                   {count > 0 && (

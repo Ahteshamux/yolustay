@@ -137,7 +137,7 @@ export default async function ApartmentPage({ params }: Props) {
               {apartment.amenities.map((a) => (
                 <li key={a} className="flex items-center gap-2.5 text-sm text-ink/75">
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand">
-                    <svg viewBox="0 0 24 24" className="h-3 w-3 text-ink" fill="none" stroke="currentColor" strokeWidth="3.5">
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="3.5">
                       <path d="m5 13 4 4L19 7" />
                     </svg>
                   </span>
@@ -275,6 +275,50 @@ export default async function ApartmentPage({ params }: Props) {
               addressCountry: "PK",
               streetAddress: building ? `${building.name}, ${building.area}` : undefined,
             },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: site.url,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Apartments",
+                item: `${site.url}/apartments`,
+              },
+              ...(building
+                ? [
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      name: building.name,
+                      item: `${site.url}/buildings/${building.slug}`,
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 4,
+                      name: apartment.name,
+                    },
+                  ]
+                : [
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      name: apartment.name,
+                    },
+                  ]),
+            ],
           }),
         }}
       />

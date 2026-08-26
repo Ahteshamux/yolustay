@@ -88,8 +88,8 @@ export default async function BlogPostPage({ params }: Props) {
         />
 
         <aside className="mt-12 rounded-card bg-brand p-6 sm:p-8">
-          <h2 className="text-xl font-extrabold text-ink">Staying in Lahore?</h2>
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/70">
+          <h2 className="text-xl font-extrabold text-white">Staying in Lahore?</h2>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/80">
             We manage serviced apartments across five DHA towers. Send us your
             dates and we&rsquo;ll come back with what&rsquo;s free and what it costs.
           </p>
@@ -150,9 +150,38 @@ export default async function BlogPostPage({ params }: Props) {
             datePublished: post.publishedAt
               ? new Date(post.publishedAt).toISOString()
               : undefined,
+            dateModified: new Date(post.updatedAt).toISOString(),
             author: { "@type": "Organization", name: site.name },
             publisher: { "@type": "Organization", name: site.name },
             mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: site.url,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Blog",
+                item: `${site.url}/blog`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: post.title,
+              },
+            ],
           }),
         }}
       />

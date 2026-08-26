@@ -56,14 +56,14 @@ export default async function BuildingPage({ params }: Props) {
 
         <div className="section relative py-16 sm:py-24">
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-white/50">
-            <Link href="/" className="hover:text-brand">Home</Link>
+            <Link href="/" className="hover:text-brand-on-dark">Home</Link>
             <span aria-hidden>/</span>
-            <Link href="/buildings" className="hover:text-brand">Buildings</Link>
+            <Link href="/buildings" className="hover:text-brand-on-dark">Buildings</Link>
             <span aria-hidden>/</span>
             <span className="text-white/80">{building.name}</span>
           </nav>
 
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-on-dark">
             {building.area}, {building.city}
           </p>
           <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
@@ -82,7 +82,7 @@ export default async function BuildingPage({ params }: Props) {
             {units.length > 0 && (
               <span className="rounded-full border border-white/20 px-4 py-2.5 text-sm">
                 {units.length} {units.length === 1 ? "apartment" : "apartments"} · from{" "}
-                <strong className="text-brand">PKR {from.toLocaleString()}</strong> / night
+                <strong className="text-brand-on-dark">PKR {from.toLocaleString()}</strong> / night
               </span>
             )}
           </div>
@@ -132,6 +132,35 @@ export default async function BuildingPage({ params }: Props) {
         label={building.name}
         sublabel={units.length ? `From PKR ${from.toLocaleString()} / night` : undefined}
         cta="Enquire"
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: site.url,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Buildings",
+                item: `${site.url}/buildings`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: building.name,
+              },
+            ],
+          }),
+        }}
       />
     </>
   );

@@ -2,9 +2,15 @@
 
 @theme {
   /* Brand */
-  --color-brand: #fdfe01;
-  --color-brand-dim: #e4e501;
-  --color-brand-soft: #fbfcd4;
+  --color-brand: #df0001;
+  /* Button hover. */
+  --color-brand-dim: #c40001;
+  /* Light tint for soft backgrounds. */
+  --color-brand-soft: #fde7e7;
+  /* The brand red is mid-dark: as small text on the near-black surfaces it
+     only reaches 3.9:1, under the 4.5:1 needed to stay readable. This lighter
+     red reads as the same colour and clears it at 5.1:1. */
+  --color-brand-on-dark: #f03b3b;
 
   /* Neutrals — near-black surface family */
   --color-ink: #0b0b0c;
@@ -37,10 +43,10 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Yellow is only ever a surface, never text on white. */
+/* The brand red carries white text, never dark. */
 @utility btn-brand {
   @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3
-         text-sm font-semibold text-ink transition
+         text-sm font-semibold text-white transition
          hover:bg-brand-dim active:scale-[0.98]
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
 }

@@ -65,7 +65,7 @@ export default async function Footer() {
                 href={`https://wa.me/${site.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand"
+                className="hover:text-brand-on-dark"
               >
                 {site.whatsappDisplay}
               </a>
@@ -74,7 +74,7 @@ export default async function Footer() {
               <span className="mb-1 block text-white">Call Direct</span>
               <a
                 href="tel:+923023142826"
-                className="hover:text-brand font-semibold"
+                className="hover:text-brand-on-dark font-semibold"
               >
                 +92 302 3142826
               </a>
@@ -99,7 +99,7 @@ export default async function Footer() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-sm font-semibold uppercase tracking-widest text-brand">{title}</h3>
+      <h3 className="text-sm font-semibold uppercase tracking-widest text-brand-on-dark">{title}</h3>
       <ul className="mt-4 space-y-2.5">{children}</ul>
     </div>
   );
@@ -108,7 +108,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-sm text-white/60 transition hover:text-brand">
+      <Link href={href} className="text-sm text-white/60 transition hover:text-brand-on-dark">
         {children}
       </Link>
     </li>

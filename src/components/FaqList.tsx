@@ -37,7 +37,7 @@ export default function FaqList() {
           <details key={faq.q} className="group py-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold [&::-webkit-details-marker]:hidden">
               {faq.q}
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line/25 transition group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-brand">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line/25 transition group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-brand-on-dark">
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M12 5v14M5 12h14" />
                 </svg>

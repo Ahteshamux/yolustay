@@ -151,7 +151,7 @@ export default function HeroSearch({ buildings }: { buildings: BuildingRow[] }) 
         <div className="px-2 py-1 lg:pl-4">
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-bold text-ink transition hover:bg-brand/90 hover:scale-[1.02] active:scale-[0.98] lg:rounded-full lg:py-4"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand/90 hover:scale-[1.02] active:scale-[0.98] lg:rounded-full lg:py-4"
           >
             <svg
               viewBox="0 0 24 24"

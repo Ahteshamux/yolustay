@@ -140,11 +140,11 @@ export default async function HomePage() {
 
 function Hero({ buildings }: { buildings: BuildingRow[] }) {
   return (
-    <section className="relative overflow-hidden bg-brand text-ink pt-20 pb-24 sm:pt-24 sm:pb-28 md:pb-32">
+    <section className="relative overflow-hidden bg-brand text-white pt-20 pb-24 sm:pt-24 sm:pb-28 md:pb-32">
       <div className="section relative flex flex-col items-center text-center gap-0">
         
         {/* Eyebrow Subheading */}
-        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-ink/60 mb-3 block lg:whitespace-nowrap">
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-white/70 mb-3 block lg:whitespace-nowrap">
           Serviced residences inside Lahore&rsquo;s premium towers
         </p>
 
@@ -154,7 +154,7 @@ function Hero({ buildings }: { buildings: BuildingRow[] }) {
         </h1>
 
         {/* Subheading (One Line on desktop) */}
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink/75 sm:text-base font-semibold lg:whitespace-nowrap">
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/85 sm:text-base font-semibold lg:whitespace-nowrap">
           Daily housekeeping, backup power, and 24/7 security. Booked instantly over WhatsApp.
         </p>
 
@@ -178,7 +178,7 @@ function TrustStrip() {
   ];
   return (
     <div className="border-y border-line/15 bg-brand">
-      <div className="section flex gap-6 overflow-x-auto py-3 text-sm font-semibold text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="section flex gap-6 overflow-x-auto py-3 text-sm font-semibold text-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((item) => (
           <span key={item} className="flex shrink-0 items-center gap-2 whitespace-nowrap">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -220,7 +220,7 @@ function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-on-dark">
                   {building.area}
                 </p>
                 <h3 className="mt-1 text-lg font-bold">{building.name}</h3>
@@ -256,13 +256,17 @@ function Features() {
             key={feature.title}
             className="group rounded-card border border-line/15 bg-white p-5 transition-all duration-300 hover:border-brand hover:bg-brand"
           >
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-colors duration-300 group-hover:text-brand">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-colors duration-300 group-hover:text-brand-on-dark">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="m5 13 4 4L19 7" />
               </svg>
             </div>
-            <h3 className="mt-4 text-base font-bold text-ink">{feature.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink/65">{feature.body}</p>
+            <h3 className="mt-4 text-base font-bold text-ink transition-colors duration-300 group-hover:text-white">
+              {feature.title}
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink/65 transition-colors duration-300 group-hover:text-white/85">
+              {feature.body}
+            </p>
           </div>
         ))}
       </div>
@@ -331,10 +335,10 @@ function FinalCta() {
   return (
     <section className="section pb-4 pt-16 sm:pt-20">
       <div className="rounded-card bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
-        <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
+        <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
           Tell us your dates. We’ll send you what’s free tonight.
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink/70 sm:text-base">
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
           No forms, no sign-ups, no waiting on email. One WhatsApp message and
           we’ll come back with photos, prices and availability.
         </p>

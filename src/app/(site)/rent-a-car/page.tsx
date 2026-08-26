@@ -68,6 +68,29 @@ export default async function RentACarPage() {
         message={`Hi ${site.name}! I'd like to rent a car with a driver in Lahore.`}
         cta="Get a quote"
       />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Chauffeured Car Rental in Lahore",
+            description:
+              "Chauffeured car rental in Lahore: sedans, SUVs, vans and luxury cars with vetted drivers. Daily rates include driver, fuel and tolls quoted separately.",
+            provider: {
+              "@type": "LodgingBusiness",
+              name: site.name,
+              url: site.url,
+            },
+            areaServed: {
+              "@type": "City",
+              name: "Lahore",
+            },
+            serviceType: "Car Rental with Driver",
+          }),
+        }}
+      />
     </>
   );
 }

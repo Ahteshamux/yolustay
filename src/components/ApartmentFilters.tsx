@@ -175,7 +175,7 @@ function Pill({
       aria-pressed={active}
       className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
         active
-          ? "border-brand bg-brand text-ink"
+          ? "border-brand bg-brand text-white"
           : "border-line/25 bg-white text-ink/70 hover:border-ink hover:text-ink"
       }`}
     >

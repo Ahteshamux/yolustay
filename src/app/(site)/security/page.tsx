@@ -52,7 +52,7 @@ export default async function SecurityPage() {
                 {service.points.map((p) => (
                   <li key={p} className="flex items-start gap-2.5 text-sm text-ink/75">
                     <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand">
-                      <svg viewBox="0 0 24 24" className="h-3 w-3 text-ink" fill="none" stroke="currentColor" strokeWidth="3.5">
+                      <svg viewBox="0 0 24 24" className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="3.5">
                         <path d="m5 13 4 4L19 7" />
                       </svg>
                     </span>
@@ -74,10 +74,10 @@ export default async function SecurityPage() {
 
       <section className="section pb-4">
         <div className="rounded-card bg-brand px-6 py-12 text-center sm:px-12">
-          <h2 className="mx-auto max-w-2xl text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+          <h2 className="mx-auto max-w-2xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             Not sure how many guards you need?
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-ink/70">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/80">
             Tell us the venue, the date and the guest count. We’ll recommend a
             detail and quote it in the same message.
           </p>
@@ -94,6 +94,29 @@ export default async function SecurityPage() {
       <StickyWhatsApp
         message={`Hi ${site.name}! I'd like a quote for security services in Lahore.`}
         cta="Request a quote"
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Private Armed Security & Bouncers in Lahore",
+            description:
+              "Licensed armed guards, event bouncers and close protection details in Lahore. Trained, vetted personnel with modern equipment.",
+            provider: {
+              "@type": "LodgingBusiness",
+              name: site.name,
+              url: site.url,
+            },
+            areaServed: {
+              "@type": "City",
+              name: "Lahore",
+            },
+            serviceType: "Security Guard Service",
+          }),
+        }}
       />
     </>
   );

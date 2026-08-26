@@ -133,7 +133,7 @@ function Pill({ children, tone }: { children: React.ReactNode; tone: "live" | "o
   const styles = {
     live: "bg-green-100 text-green-900",
     off: "bg-paper-2 text-ink/50",
-    brand: "bg-brand text-ink",
+    brand: "bg-brand text-white",
   }[tone];
   return (
     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${styles}`}>
