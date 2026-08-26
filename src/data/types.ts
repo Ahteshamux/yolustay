@@ -30,7 +30,7 @@ export type Apartment = {
   amenities: string[];
   images: string[];
   featured?: boolean;
-  /** Shows a yellow ribbon on the card. */
+  /** Shows a brand-red ribbon on the card. */
   badge?: string;
 };
 

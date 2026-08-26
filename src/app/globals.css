@@ -5,7 +5,8 @@
   --color-brand: #df0001;
   /* Button hover. */
   --color-brand-dim: #c40001;
-  /* Light tint for soft backgrounds. */
+  /* Light tint for soft backgrounds. Unused so far, kept as the pair to the
+     brand for when a faint red panel is wanted. */
   --color-brand-soft: #fde7e7;
   /* The brand red is mid-dark: as small text on the near-black surfaces it
      only reaches 3.9:1, under the 4.5:1 needed to stay readable. This lighter

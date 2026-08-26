@@ -25,7 +25,7 @@ export default function HeroSearch({ buildings }: { buildings: BuildingRow[] }) 
   return (
     <form
       onSubmit={handleSearch}
-      className="w-full max-w-4xl rounded-2xl bg-white p-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] border border-line/10 text-ink lg:rounded-full"
+      className="w-full max-w-4xl rounded-2xl bg-white p-3 shadow-[0_10px_36px_-16px_rgba(0,0,0,0.35)] border border-line/20 text-ink lg:rounded-full"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-0 lg:divide-x lg:divide-line/20">
         

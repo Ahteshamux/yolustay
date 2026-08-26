@@ -140,21 +140,21 @@ export default async function HomePage() {
 
 function Hero({ buildings }: { buildings: BuildingRow[] }) {
   return (
-    <section className="relative overflow-hidden bg-brand text-white pt-20 pb-24 sm:pt-24 sm:pb-28 md:pb-32">
+    <section className="relative overflow-hidden bg-paper pt-16 pb-16 sm:pt-20 sm:pb-20 md:pb-24">
       <div className="section relative flex flex-col items-center text-center gap-0">
-        
+
         {/* Eyebrow Subheading */}
-        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-white/70 mb-3 block lg:whitespace-nowrap">
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand mb-3 block lg:whitespace-nowrap">
           Serviced residences inside Lahore&rsquo;s premium towers
         </p>
 
         {/* Main Heading (One Line on desktop) */}
-        <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl lg:whitespace-nowrap">
+        <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl lg:whitespace-nowrap">
           Luxury apartments in Lahore.
         </h1>
 
         {/* Subheading (One Line on desktop) */}
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/85 sm:text-base font-semibold lg:whitespace-nowrap">
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink/65 sm:text-base font-medium lg:whitespace-nowrap">
           Daily housekeeping, backup power, and 24/7 security. Booked instantly over WhatsApp.
         </p>
 
@@ -177,11 +177,11 @@ function TrustStrip() {
     "Airport pickup available",
   ];
   return (
-    <div className="border-y border-line/15 bg-brand">
+    <div className="bg-brand">
       <div className="section flex gap-6 overflow-x-auto py-3 text-sm font-semibold text-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((item) => (
           <span key={item} className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="m5 13 4 4L19 7" />
             </svg>
             {item}

@@ -77,7 +77,7 @@ export const apartments = pgTable("apartments", {
 
   /** Shows on the home page. */
   featured: boolean("featured").notNull().default(false),
-  /** Optional yellow ribbon, e.g. "Most booked". */
+  /** Optional brand-red ribbon, e.g. "Most booked". */
   badge: text("badge"),
 
   /** Unpublish to hide a unit without deleting it. */
@@ -130,17 +130,6 @@ export const posts = pgTable(
   ],
 );
 
-/**
- * The admin account.
- *
- * The password lived in an environment variable, which meant changing it was
- * a redeploy and a 161-character copy-paste. Here it can be changed from the
- * admin panel itself, the same way an apartment is edited.
- *
- * Only the scrypt hash is stored — never the password. The session signing
- * key stays in the environment, because a secret that signs cookies has no
- * business being readable from the database it protects.
- */
 /** The chauffeured fleet, managed from the admin like everything else. */
 export const cars = pgTable("cars", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -174,6 +163,17 @@ export const securityPhotos = pgTable("security_photos", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * The admin account.
+ *
+ * The password lived in an environment variable, which meant changing it was
+ * a redeploy and a 161-character copy-paste. Here it can be changed from the
+ * admin panel itself, the same way an apartment is edited.
+ *
+ * Only the scrypt hash is stored — never the password. The session signing
+ * key stays in the environment, because a secret that signs cookies has no
+ * business being readable from the database it protects.
+ */
 export const adminUsers = pgTable("admin_users", {
   id: uuid("id").primaryKey().defaultRandom(),
   username: text("username").notNull().unique(),

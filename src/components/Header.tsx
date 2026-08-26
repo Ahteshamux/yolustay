@@ -47,7 +47,8 @@ export default function Header() {
       <header className="sticky top-0 z-50 border-b border-line/15 bg-white/85 backdrop-blur-md">
         <div className="section flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
-            <img src="/Logo.svg" alt={site.name} className="h-10 w-auto" />
+            {/* 34px — 15% down from 40. No utility lands on it exactly. */}
+            <img src="/Logo.svg" alt={site.name} className="h-[34px] w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">

@@ -120,7 +120,7 @@ export default function ApartmentForm({
             hint="Featured apartments appear in the home page grid."
             defaultChecked={apartment?.featured ?? false}
           />
-          <Field label="Badge" hint="Optional yellow ribbon, e.g. “Most booked”.">
+          <Field label="Badge" hint="Optional red ribbon, e.g. “Most booked”.">
             <Text name="badge" defaultValue={apartment?.badge} placeholder="Most booked" />
           </Field>
           <Field label="Sort order" hint="Lower numbers appear first.">

@@ -44,7 +44,7 @@ export default function DeleteButton({
       className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition
                   disabled:opacity-50 ${
                     armed
-                      ? "border-red-600 bg-red-600 text-white hover:bg-red-700"
+                      ? "border-red-900 bg-red-900 text-white hover:bg-red-950"
                       : "border-red-200 text-red-700 hover:border-red-400 hover:bg-red-50"
                   }`}
     >
