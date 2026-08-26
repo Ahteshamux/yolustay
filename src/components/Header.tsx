@@ -104,10 +104,9 @@ export default function Header() {
       {/* Mobile drawer */}
       {open && (
         <div
-          // The z-index is set here rather than as a class: an arbitrary
-          // Tailwind value produced no CSS at all in the build, leaving the
-          // drawer with no stacking order, so the page showed through it.
-          // 45 sits above the sticky WhatsApp bar (40) and below the header (50).
+          // 45 sits above the sticky WhatsApp bar (40) and below the header
+          // (50), so the close button stays reachable. Set as a style because
+          // there is no z-45 utility and the value matters to the layering.
           style={{ zIndex: 45 }}
           className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain bg-white md:hidden"
         >
