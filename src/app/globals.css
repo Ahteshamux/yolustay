@@ -23,6 +23,10 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Nothing should be able to push the page sideways on a phone. "clip"
+     rather than "hidden" because hidden breaks position: sticky, and the
+     header depends on it. */
+  overflow-x: clip;
 }
 
 body {
