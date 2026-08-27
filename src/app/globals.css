@@ -89,3 +89,43 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Marquee for the strip of guarantees under the hero.
+ *
+ * The track holds the list twice and slides exactly half its width, so the
+ * moment the first copy leaves the screen the second is sitting where it
+ * started and the loop has no seam.
+ */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+/* Let people stop it to read a line. */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The blanket rule above collapses every animation to 0.01ms, which for an
+     infinite loop means it thrashes rather than stops. Hold it still and let
+     the strip scroll by hand instead. */
+  .marquee-track {
+    animation: none !important;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+}
