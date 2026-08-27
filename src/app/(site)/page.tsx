@@ -176,38 +176,17 @@ function TrustStrip() {
     "Backup power in every unit",
     "Airport pickup available",
   ];
-
-  // The list is rendered twice: the first copy is what people read, the second
-  // is what fills the gap as the first slides off, so the loop never shows a
-  // seam. Only the first is exposed to a screen reader.
-  const row = (hidden?: boolean) => (
-    <ul
-      className="flex shrink-0 items-center gap-6 pr-6 sm:gap-10 sm:pr-10"
-      aria-hidden={hidden || undefined}
-    >
-      {items.map((item) => (
-        <li key={item} className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            aria-hidden
-          >
-            <path d="m5 13 4 4L19 7" />
-          </svg>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-
   return (
-    <div className="marquee bg-brand py-3 text-sm font-semibold text-white">
-      <div className="marquee-track">
-        {row()}
-        {row(true)}
+    <div className="bg-brand">
+      <div className="section flex gap-6 overflow-x-auto py-3 text-sm font-semibold text-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {items.map((item) => (
+          <span key={item} className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
+              <path d="m5 13 4 4L19 7" />
+            </svg>
+            {item}
+          </span>
+        ))}
       </div>
     </div>
   );

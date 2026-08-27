@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
 import { bedroomLabel } from "@/lib/format";
-import SmartImage from "./SmartImage";
+import CardGallery from "./CardGallery";
 
 export default function ApartmentCard({
   apartment,
@@ -14,17 +14,17 @@ export default function ApartmentCard({
   return (
     <Link
       href={`/apartments/${apartment.slug}`}
+      draggable={false}
       className="group flex flex-col overflow-hidden rounded-card border border-line/15 bg-white transition
                  hover:-translate-y-0.5 hover:border-line/30 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.18)]
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-ink-2">
-        <SmartImage
-          src={apartment.images[0] ?? ""}
+        <CardGallery
+          images={apartment.images}
           alt={`${apartment.name} at ${building?.name ?? "Yolu"}`}
           label={apartment.name}
           sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw"
-          className="transition duration-500 group-hover:scale-105"
         />
         {apartment.badge && (
           <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">

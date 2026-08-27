@@ -41,6 +41,7 @@ export default function SmartImage({
         fill
         sizes={sizes}
         priority={priority}
+        draggable={false}
         className={`object-cover ${className}`}
       />
     );

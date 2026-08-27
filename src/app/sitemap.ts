@@ -11,9 +11,15 @@ export const revalidate = 60;
  * Passing a Date produces a full timestamp down to the millisecond
  * ("2026-08-24T16:10:00.195Z"). Search engines only care which day a page
  * changed, and the fussier parsers reject the fractional seconds outright.
+ *
+ * A string is accepted as well as a Date because the buildings are read
+ * through the Next cache, which stores its entries as JSON: on a miss the
+ * rows arrive with real Dates, on a hit the same field comes back a string.
+ * Taking only the Date threw on every cache hit and returned no sitemap at
+ * all — the one page whose whole job is to be read by a machine.
  */
-function day(date: Date) {
-  return date.toISOString().slice(0, 10);
+function day(date: Date | string) {
+  return new Date(date).toISOString().slice(0, 10);
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
