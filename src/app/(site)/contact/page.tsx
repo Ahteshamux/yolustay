@@ -16,7 +16,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="One message is all it takes"
-        subtitle="We run everything on WhatsApp — availability, photos, prices and confirmation, all in one chat. Usually answered within minutes."
+        subtitle="We run everything on WhatsApp — availability, photos, prices and confirmation, all in one chat. Usually answered within minutes"
       />
 
       <div className="section grid gap-6 py-12 lg:grid-cols-[1.2fr_minmax(280px,1fr)] lg:items-start">

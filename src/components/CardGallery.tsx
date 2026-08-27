@@ -1,22 +1,24 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import SmartImage from "./SmartImage";
 
 /**
  * Swipeable photos inside a listing card.
  *
- * The card is a link, so every control here has to stop the click reaching it —
- * otherwise paging through photos would navigate away instead. Dragging is
- * caught the same way: a swipe that ends past the threshold changes the photo
- * and never counts as a tap on the card.
+ * This is a scroll container with snap points, not a JavaScript gesture. The
+ * browser already knows how to fling a row of images with a finger, and doing
+ * it natively sidesteps the thing that kept breaking: the card is a link, so a
+ * drag implemented in script fought the browser's own drag-a-link behaviour
+ * and the swipe went nowhere. A scroll is not a click, so nothing has to be
+ * intercepted and nothing navigates by accident.
+ *
+ * The arrows scroll the same container, and only have to swallow their own
+ * click so it does not reach the link around them.
  */
 
-/** A card is a preview, not the gallery. The rest are on the apartment page. */
+/** A card is a preview. The rest of the photos are on the apartment page. */
 const MAX = 5;
-/** How far a drag must travel before it counts as a swipe. */
-const SWIPE = 60;
 
 export default function CardGallery({
   images,
@@ -30,84 +32,65 @@ export default function CardGallery({
   sizes?: string;
 }) {
   const photos = images.length ? images.slice(0, MAX) : [""];
-  // How far the last gesture travelled, so a swipe is not mistaken for a tap.
-  const dragged = useRef(0);
-  const [[index, direction], setState] = useState<[number, number]>([0, 0]);
+  const scroller = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
   const many = photos.length > 1;
 
-  const go = (step: 1 | -1) =>
-    setState(([current]) => [(current + step + photos.length) % photos.length, step]);
-
-  // Buttons inside a link: without this, every tap follows the href.
-  const intercept = (fn: () => void) => (event: React.MouseEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-    fn();
-  };
-
   return (
-    <div
-      className="group/gallery relative h-full w-full overflow-hidden bg-ink-2"
-      // An anchor is natively draggable, so a swipe inside the card started a
-      // browser link-drag and the gesture never reached the carousel.
-      draggable={false}
-      onDragStart={(event) => event.preventDefault()}
-    >
-      <AnimatePresence initial={false} custom={direction}>
-        <motion.div
-          key={index}
-          custom={direction}
-          className="absolute inset-0"
-          // Vertical page scrolling must still work through the photo.
-          style={{ touchAction: "pan-y" }}
-          initial={{ x: direction === 0 ? 0 : direction > 0 ? "100%" : "-100%" }}
-          animate={{ x: 0 }}
-          exit={{ x: direction > 0 ? "-100%" : "100%" }}
-          transition={{ type: "spring", stiffness: 300, damping: 34 }}
-          drag={many ? "x" : false}
-          dragMomentum={false}
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.18}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -SWIPE) go(1);
-            else if (info.offset.x > SWIPE) go(-1);
-          }}
-          // Every press starts the measurement again. Without this a plain tap
-          // still carries the distance of the last swipe, and the first tap
-          // after paging through photos would be swallowed instead of opening
-          // the apartment.
-          onPointerDown={() => {
-            dragged.current = 0;
-          }}
-          onDrag={(_, info) => {
-            dragged.current = info.offset.x;
-          }}
-          // A swipe finishes as a click on the card; swallow that one.
-          onClickCapture={(event: React.MouseEvent) => {
-            if (Math.abs(dragged.current) > 6) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-          }}
-        >
-          <SmartImage
-            src={photos[index]}
-            alt={photos.length > 1 ? `${alt} — photo ${index + 1}` : alt}
-            label={label}
-            sizes={sizes}
-          />
-        </motion.div>
-      </AnimatePresence>
+    <div className="group/gallery relative h-full w-full overflow-hidden bg-ink-2">
+      <div
+        ref={scroller}
+        onScroll={(event) => {
+          const el = event.currentTarget;
+          const at = Math.round(el.scrollLeft / el.clientWidth);
+          if (at !== index) setIndex(at);
+        }}
+        className="flex h-full w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden
+                   [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {photos.map((photo, i) => (
+          <div key={`${photo}-${i}`} className="relative h-full w-full flex-none snap-center">
+            <SmartImage
+              src={photo}
+              alt={many ? `${alt} — photo ${i + 1}` : alt}
+              label={label}
+              sizes={sizes}
+              // Only the photo on show is worth fetching up front; the rest
+              // arrive as they are scrolled to.
+              priority={false}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          </div>
+        ))}
+      </div>
 
       {many && (
         <>
-          <Arrow side="left" onClick={intercept(() => go(-1))} />
-          <Arrow side="right" onClick={intercept(() => go(1))} />
+          <Arrow
+            side="left"
+            onStep={(direction) => {
+              const el = scroller.current;
+              if (!el) return;
+              const next = (index + direction + photos.length) % photos.length;
+              el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+              setIndex(next);
+            }}
+          />
+          <Arrow
+            side="right"
+            onStep={(direction) => {
+              const el = scroller.current;
+              if (!el) return;
+              const next = (index + direction + photos.length) % photos.length;
+              el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+              setIndex(next);
+            }}
+          />
 
           <div className="pointer-events-none absolute inset-x-0 bottom-2.5 flex justify-center gap-1.5">
             {photos.map((photo, i) => (
               <span
-                key={`${photo}-${i}`}
+                key={`${photo}-dot-${i}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   i === index ? "w-4 bg-white" : "w-1.5 bg-white/55"
                 }`}
@@ -120,20 +103,41 @@ export default function CardGallery({
   );
 }
 
-function Arrow({ side, onClick }: { side: "left" | "right"; onClick: (e: React.MouseEvent) => void }) {
+function Arrow({
+  side,
+  onStep,
+}: {
+  side: "left" | "right";
+  onStep: (direction: 1 | -1) => void;
+}) {
   const isLeft = side === "left";
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={(event) => {
+        // The arrow sits inside the card's link.
+        event.preventDefault();
+        event.stopPropagation();
+        onStep(isLeft ? -1 : 1);
+      }}
       aria-label={isLeft ? "Previous photo" : "Next photo"}
       className={`absolute top-1/2 z-10 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full
                   bg-white/90 text-ink shadow-[0_2px_10px_-2px_rgba(0,0,0,0.45)]
-                  opacity-0 transition hover:bg-white hover:scale-105 active:scale-95
-                  focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2
-                  group-hover/gallery:opacity-100 ${isLeft ? "left-2" : "right-2"}`}
+                  transition hover:bg-white hover:scale-105 active:scale-95
+                  focus-visible:outline-2 focus-visible:outline-offset-2
+                  md:opacity-0 md:group-hover/gallery:opacity-100
+                  ${isLeft ? "left-2" : "right-2"}`}
     >
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
         <path d={isLeft ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
       </svg>
     </button>

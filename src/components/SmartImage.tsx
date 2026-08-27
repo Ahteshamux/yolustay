@@ -9,6 +9,8 @@ type Props = {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** "lazy" for photos sitting off to the side in a carousel. */
+  loading?: "eager" | "lazy";
 };
 
 /**
@@ -28,6 +30,7 @@ export default function SmartImage({
   className = "",
   sizes = "(max-width: 768px) 100vw, 33vw",
   priority,
+  loading,
 }: Props) {
   // Photos uploaded through the admin are absolute URLs on the storage host;
   // only local /images paths are checked against the build-time manifest.
@@ -41,6 +44,7 @@ export default function SmartImage({
         fill
         sizes={sizes}
         priority={priority}
+        loading={loading}
         draggable={false}
         className={`object-cover ${className}`}
       />

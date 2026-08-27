@@ -22,8 +22,8 @@ export default async function BuildingsPage() {
   return (
     <>
       <PageHeader
-        title="Five towers. One standard of service."
-        subtitle="We manage apartments inside Lahore's most recognisable DHA addresses. Pick a building to see everything available in it."
+        title="Five towers. One standard of service"
+        subtitle="We manage apartments inside Lahore's most recognisable DHA addresses. Pick a building to see everything available in it"
       />
 
       <div className="section space-y-6 py-10">

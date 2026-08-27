@@ -22,7 +22,7 @@ export default async function BlogPage() {
     <>
       <PageHeader
         title="Guides to staying in Lahore"
-        subtitle="Written by the people who actually run the buildings — what things cost, which phase to pick, and what to expect when you land."
+        subtitle="Written by the people who actually run the buildings — what things cost, which phase to pick, and what to expect when you land"
       />
 
       <div className="section py-10">

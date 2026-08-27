@@ -12,12 +12,33 @@ const BEDROOM_OPTIONS = [
   { value: "3", label: "3 Bed" },
 ];
 
-const SORT_OPTIONS = [
-  { value: "featured", label: "Featured" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
-  { value: "size", label: "Largest first" },
+const GUEST_OPTIONS = [
+  { value: "all", label: "Any" },
+  { value: "1", label: "1+" },
+  { value: "2", label: "2+" },
+  { value: "4", label: "4+" },
+  { value: "6", label: "6+" },
 ];
+
+/** "2026-08-27" → "27 Aug". Invalid or missing input gives nothing back. */
+function shortDate(value: string) {
+  if (!value) return "";
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+/** "27 – 28 Aug" when the month is shared, "27 Aug – 2 Sept" when it is not. */
+function dateRange(from: string, to: string) {
+  const a = shortDate(from);
+  const b = shortDate(to);
+  if (!a && !b) return "";
+  if (!b) return a;
+  if (!a) return b;
+  const [, monthA] = a.split(" ");
+  const [dayB, monthB] = b.split(" ");
+  return monthA === monthB ? `${a.split(" ")[0]} – ${dayB} ${monthB}` : `${a} – ${b}`;
+}
 
 export default function ApartmentFilters({
   apartments,
@@ -29,7 +50,8 @@ export default function ApartmentFilters({
   const [building, setBuilding] = useState("all");
   const [bedrooms, setBedrooms] = useState("all");
   const [guests, setGuests] = useState("all");
-  const [sort, setSort] = useState("featured");
+  const [dates, setDates] = useState({ from: "", to: "" });
+  const [open, setOpen] = useState(false);
 
   // Reading the URL after mount rather than during render is deliberate.
   // useSearchParams() opts this component out of server rendering, which sent
@@ -41,15 +63,29 @@ export default function ApartmentFilters({
       building: params.get("building"),
       bedrooms: params.get("bedrooms"),
       guests: params.get("guests"),
+      // The home page search sends these. They do not narrow the results —
+      // we hold no availability calendar — but throwing them away meant the
+      // page gave no sign it had heard the dates at all.
+      checkIn: params.get("checkIn") ?? "",
+      checkOut: params.get("checkOut") ?? "",
     };
-    // Arriving without filters is the common case, and it needs no update at
-    // all — the state already holds these defaults.
-    if (!applied.building && !applied.bedrooms && !applied.guests) return;
+    if (
+      !applied.building &&
+      !applied.bedrooms &&
+      !applied.guests &&
+      !applied.checkIn &&
+      !applied.checkOut
+    ) {
+      return;
+    }
 
     startTransition(() => {
       if (applied.building) setBuilding(applied.building);
       if (applied.bedrooms) setBedrooms(applied.bedrooms);
       if (applied.guests) setGuests(applied.guests);
+      if (applied.checkIn || applied.checkOut) {
+        setDates({ from: applied.checkIn, to: applied.checkOut });
+      }
     });
   }, []);
 
@@ -61,81 +97,199 @@ export default function ApartmentFilters({
       return true;
     });
 
-    const sorted = [...filtered];
-    switch (sort) {
-      case "price-asc":
-        sorted.sort((a, b) => a.pricePkr - b.pricePkr);
-        break;
-      case "price-desc":
-        sorted.sort((a, b) => b.pricePkr - a.pricePkr);
-        break;
-      case "size":
-        sorted.sort((a, b) => b.area - a.area);
-        break;
-      default:
-        sorted.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-    }
-    return sorted;
-  }, [apartments, building, bedrooms, guests, sort]);
+    // Featured first, then the order the admin gave them.
+    return [...filtered].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  }, [apartments, building, bedrooms, guests]);
 
-  const isFiltered = building !== "all" || bedrooms !== "all" || guests !== "all";
+  const activeCount =
+    (building !== "all" ? 1 : 0) + (bedrooms !== "all" ? 1 : 0) + (guests !== "all" ? 1 : 0);
+
+  const clear = () => {
+    setBuilding("all");
+    setBedrooms("all");
+    setGuests("all");
+    setDates({ from: "", to: "" });
+  };
+
+  const where =
+    building === "all"
+      ? "All towers"
+      : (buildings.find((b) => b.slug === building)?.name ?? building);
+
+  // Where, when, who — one line, in the order someone would say it out loud.
+  // The references put the same three on a single row for the same reason:
+  // it is the sentence of the search, not a list of filters.
+  const when = dateRange(dates.from, dates.to) || "Any dates";
+  const who = guests === "all" ? "Any guests" : `${guests}+ guests`;
 
   return (
     <>
-      {/* Building pills — horizontally scrollable on mobile */}
+      {/* Summary bar — what you searched, and the way into the filters. */}
+      <div className="sticky top-16 z-30 -mx-4 mb-4 bg-paper/95 px-4 pb-3 pt-1 backdrop-blur sm:mx-0 sm:px-0">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="flex w-full items-center gap-3 rounded-full border border-line/20 bg-white px-4 py-2.5
+                     text-left shadow-[0_4px_16px_-8px_rgba(0,0,0,0.25)] transition hover:border-line/40
+                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-bold leading-tight">{where}</span>
+            <span className="block truncate text-xs text-muted">
+              {when} · {who}
+            </span>
+          </span>
+
+          <span
+            className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition ${
+              activeCount
+                ? "border-brand bg-brand text-white"
+                : "border-line/25 text-ink"
+            }`}
+          >
+            {activeCount ? (
+              <span className="text-xs font-bold">{activeCount}</span>
+            ) : (
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+            )}
+          </span>
+        </button>
+      </div>
+
+      {/* Buildings, always reachable — one sideways row rather than a wall. */}
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-        <Pill active={building === "all"} onClick={() => setBuilding("all")}>
+        <Chip active={building === "all"} onClick={() => setBuilding("all")}>
           All buildings
-        </Pill>
+        </Chip>
         {buildings.map((b) => (
-          <Pill key={b.slug} active={building === b.slug} onClick={() => setBuilding(b.slug)}>
+          <Chip key={b.slug} active={building === b.slug} onClick={() => setBuilding(b.slug)}>
             {b.name}
-          </Pill>
+          </Chip>
         ))}
       </div>
 
-      {/* Selects */}
-      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Select label="Bedrooms" value={bedrooms} onChange={setBedrooms} options={BEDROOM_OPTIONS} />
-        <Select
-          label="Guests"
-          value={guests}
-          onChange={setGuests}
-          options={[
-            { value: "all", label: "Any" },
-            { value: "1", label: "1+" },
-            { value: "2", label: "2+" },
-            { value: "4", label: "4+" },
-            { value: "6", label: "6+" },
-          ]}
-        />
-        <Select label="Sort by" value={sort} onChange={setSort} options={SORT_OPTIONS} />
-        <div className="flex items-end">
-          {isFiltered ? (
+      {/*
+        Tapping the summary opens the same search that was made on the home
+        page — where, both dates, guests — because someone on a listing page
+        wants to change their search, not only narrow it. Size rides along
+        underneath, where it belongs.
+      */}
+      {open && (
+        <div className="mb-6 rounded-card border border-line/15 bg-white p-4 shadow-[0_10px_36px_-20px_rgba(0,0,0,0.35)]">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-base font-extrabold tracking-tight">Change your search</h2>
             <button
               type="button"
-              onClick={() => {
-                setBuilding("all");
-                setBedrooms("all");
-                setGuests("all");
-              }}
-              className="h-[46px] w-full rounded-xl border border-line/25 text-sm font-semibold transition hover:border-ink hover:bg-paper-2"
+              onClick={() => setOpen(false)}
+              aria-label="Close"
+              className="grid h-8 w-8 place-items-center rounded-full bg-paper-2 text-ink transition hover:bg-line/20"
             >
-              Clear filters
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
             </button>
-          ) : (
-            <p className="flex h-[46px] items-center text-sm text-muted">
-              {results.length} apartments
-            </p>
-          )}
-        </div>
-      </div>
+          </div>
 
-      {isFiltered && (
-        <p aria-live="polite" className="mb-4 text-sm text-muted">
-          Showing {results.length} of {apartments.length} apartments
-        </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Where to?">
+              <select
+                value={building}
+                onChange={(e) => setBuilding(e.target.value)}
+                className={control}
+              >
+                <option value="all">All towers / locations</option>
+                {buildings.map((b) => (
+                  <option key={b.slug} value={b.slug}>
+                    {b.name} ({b.area})
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+            <Field label="Guests">
+              <select
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
+                className={control}
+              >
+                {GUEST_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.value === "all" ? "Any guests" : `${o.label} guests`}
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+            <Field label="Check-in">
+              <input
+                type="date"
+                value={dates.from}
+                onChange={(e) => setDates((d) => ({ ...d, from: e.target.value }))}
+                className={`${control} [color-scheme:light]`}
+              />
+            </Field>
+
+            <Field label="Check-out">
+              <input
+                type="date"
+                value={dates.to}
+                min={dates.from}
+                onChange={(e) => setDates((d) => ({ ...d, to: e.target.value }))}
+                className={`${control} [color-scheme:light]`}
+              />
+            </Field>
+
+            <Field label="Bedrooms">
+              <select
+                value={bedrooms}
+                onChange={(e) => setBedrooms(e.target.value)}
+                className={control}
+              >
+                {BEDROOM_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+          </div>
+
+          <div className="mt-4 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="btn-brand flex-1 !py-3"
+            >
+              Show {results.length} {results.length === 1 ? "apartment" : "apartments"}
+            </button>
+            {(activeCount > 0 || dates.from || dates.to) && (
+              <button
+                type="button"
+                onClick={clear}
+                className="shrink-0 text-sm font-semibold text-ink underline underline-offset-4 hover:text-ink/70"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </div>
       )}
+
+      {/*
+        The page still needs one h1, and search engines still read it. It sits
+        with the count instead of in a block above the search, so it costs a
+        line rather than a screen.
+      */}
+      <h1 className="mb-4 text-base font-bold text-ink">
+        {results.length} {results.length === 1 ? "apartment" : "apartments"} in{" "}
+        {building === "all"
+          ? "DHA Lahore"
+          : (buildings.find((b) => b.slug === building)?.name ?? "Lahore")}
+      </h1>
 
       {results.length > 0 ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -151,15 +305,22 @@ export default function ApartmentFilters({
         <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
           <p className="text-base font-semibold">Nothing matches those filters</p>
           <p className="mt-2 text-sm text-ink/60">
-            Try widening your search — or message us and we’ll find something.
+            Try widening your search — or message us and we&rsquo;ll find something.
           </p>
+          <button
+            type="button"
+            onClick={clear}
+            className="mt-5 text-sm font-semibold text-ink underline underline-offset-4"
+          >
+            Clear filters
+          </button>
         </div>
       )}
     </>
   );
 }
 
-function Pill({
+function Chip({
   active,
   onClick,
   children,
@@ -173,9 +334,9 @@ function Pill({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
+      className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition ${
         active
-          ? "border-brand bg-brand text-white"
+          ? "border-ink bg-ink text-white"
           : "border-line/25 bg-white text-ink/70 hover:border-ink hover:text-ink"
       }`}
     >
@@ -184,34 +345,18 @@ function Pill({
   );
 }
 
-function Select({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  options: { value: string; label: string }[];
-}) {
+/** 42px and 16px type, matching the search on the home page. */
+const control =
+  "h-[42px] w-full min-w-0 cursor-pointer appearance-none rounded-xl bg-paper-2 px-3.5 " +
+  "text-base font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-ink/15 lg:text-sm";
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+      <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-muted">
         {label}
       </span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-[46px] w-full rounded-xl border border-line/25 bg-white px-3 text-sm font-medium
-                   focus:border-ink focus:outline-none"
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+      {children}
     </label>
   );
 }

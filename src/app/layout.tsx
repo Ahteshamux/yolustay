@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  icons: {
-    icon: "/Icon logo.svg",
-  },
   keywords: [
     "apartments in Lahore",
     "serviced apartments DHA Lahore",

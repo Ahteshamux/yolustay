@@ -24,7 +24,7 @@ export default async function SecurityPage() {
       <PageHeader
         dark
         title="Private armed security & bouncers"
-        subtitle="We provide top-notch security solutions tailored to your needs, timeline and budget — with highly trained, vetted personnel and state-of-the-art equipment."
+        subtitle="We provide top-notch security solutions tailored to your needs, timeline and budget — with highly trained, vetted personnel and state-of-the-art equipment"
       />
 
       <div className="section space-y-6 py-12">

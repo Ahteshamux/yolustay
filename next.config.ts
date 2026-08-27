@@ -35,6 +35,16 @@ const remotePatterns = [
 const canonicalHost = new URL(site.url).hostname;
 
 const nextConfig: NextConfig = {
+  /*
+   * Testing on a phone means loading the dev server by its address on the
+   * network rather than as localhost, and Next blocks its own dev assets
+   * across origins by default. The page still renders, so it looks fine —
+   * but every script is refused, so nothing on it responds to a tap.
+   *
+   * Private ranges only, and only ever consulted in development.
+   */
+  allowedDevOrigins: ["10.*.*.*", "192.168.*.*", "172.16.*.*", "127.0.0.1"],
+
   // Local verification runs against a single-connection test database.
   // Unset in normal use, so builds stay parallel.
   ...(process.env.BUILD_SINGLE_WORKER ? { experimental: { cpus: 1 } } : {}),

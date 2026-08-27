@@ -57,7 +57,7 @@ export default async function HomePage() {
       <section className="section py-16 sm:py-20">
         <SectionHeading
           title="Handpicked stays in Lahore's best towers"
-          subtitle="Every unit is managed by us, cleaned daily and priced per night. No agents, no deposits — confirm on WhatsApp and the keys are ready."
+          subtitle="Every unit is managed by us, cleaned daily and priced per night. No agents, no deposits — confirm on WhatsApp and the keys are ready"
           href="/apartments"
           linkLabel="View all apartments"
         />
@@ -79,7 +79,7 @@ export default async function HomePage() {
       <section className="section py-16 sm:py-20">
         <SectionHeading
           title="Rent a car, with a driver"
-          subtitle="From a Civic for the week to a Rolls-Royce for the wedding. Every car comes with a vetted driver, fuel and tolls quoted up front."
+          subtitle="From a Civic for the week to a Rolls-Royce for the wedding. Every car comes with a vetted driver, fuel and tolls quoted up front"
           href="/rent-a-car"
           linkLabel="See all cars"
         />
@@ -140,26 +140,26 @@ export default async function HomePage() {
 
 function Hero({ buildings }: { buildings: BuildingRow[] }) {
   return (
-    <section className="relative overflow-hidden bg-paper pt-16 pb-16 sm:pt-20 sm:pb-20 md:pb-24">
+    <section className="relative overflow-hidden bg-paper pt-8 pb-10 sm:pt-16 sm:pb-16 md:pb-20">
       <div className="section relative flex flex-col items-center text-center gap-0">
 
         {/* Eyebrow Subheading */}
-        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand mb-3 block lg:whitespace-nowrap">
-          Serviced residences inside Lahore&rsquo;s premium towers
+        <p className="mb-2 block text-[11px] font-bold uppercase tracking-wide text-brand sm:text-sm sm:tracking-widest lg:whitespace-nowrap">
+          Serviced residences in Lahore&rsquo;s premium towers
         </p>
 
         {/* Main Heading (One Line on desktop) */}
         <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl lg:whitespace-nowrap">
-          Luxury apartments in Lahore.
+          Luxury apartments in Lahore
         </h1>
 
         {/* Subheading (One Line on desktop) */}
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink/65 sm:text-base font-medium lg:whitespace-nowrap">
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/65 sm:text-base font-medium lg:whitespace-nowrap">
           Daily housekeeping, backup power, and 24/7 security. Booked instantly over WhatsApp.
         </p>
 
         {/* Centered Search Bar below subheading */}
-        <div className="mt-10 w-full flex justify-center relative z-10">
+        <div className="relative z-10 mt-8 flex w-full justify-center">
           <HeroSearch buildings={buildings} />
         </div>
 
@@ -198,7 +198,7 @@ function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
       <div className="section">
         <SectionHeading
           title="Five addresses, one standard"
-          subtitle="Pick the tower that suits your plans — every one of them is inside DHA, minutes from the boulevard."
+          subtitle="Pick the tower that suits your plans — every one of them is inside DHA, minutes from the boulevard"
           href="/buildings"
           linkLabel="All buildings"
         />
@@ -336,7 +336,7 @@ function FinalCta() {
     <section className="section pb-4 pt-16 sm:pt-20">
       <div className="rounded-card bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
         <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-          Tell us your dates. We’ll send you what’s free tonight.
+          Tell us your dates. We’ll send you what’s free tonight
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
           No forms, no sign-ups, no waiting on email. One WhatsApp message and

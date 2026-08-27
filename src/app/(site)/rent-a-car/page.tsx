@@ -22,7 +22,7 @@ export default async function RentACarPage() {
     <>
       <PageHeader
         title="Cars with drivers, by the day"
-        subtitle="Sedans for the commute, SUVs for the trip, vans for the group and luxury cars for the big day. Every rate below includes a vetted driver."
+        subtitle="Sedans for the commute, SUVs for the trip, vans for the group and luxury cars for the big day. Every rate below includes a vetted driver"
       />
 
       <div className="section py-10">

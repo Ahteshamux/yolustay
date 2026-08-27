@@ -1,48 +1,70 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import SmartImage from "./SmartImage";
 
+/**
+ * The gallery on an apartment page.
+ *
+ * Same native scroller as the listing cards: the browser handles the fling,
+ * so a finger works here as it does everywhere else. The arrows, the counter
+ * and the thumbnails all drive the same scroll position.
+ */
 export default function Gallery({ images, alt }: { images: string[]; alt: string }) {
+  const scroller = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const many = images.length > 1;
 
-  // Wrapping means the arrows never dead-end: 14 photos is a lot to click
-  // back through when you overshoot the last one.
-  const step = (direction: -1 | 1) =>
-    setActive((current) => (current + direction + images.length) % images.length);
-
   return (
     <div>
-      <div
-        className="group relative aspect-[4/3] overflow-hidden rounded-card bg-ink-2 sm:aspect-[16/10]"
-        // Arrow keys work once the gallery has been clicked or tabbed into.
-        onKeyDown={(event) => {
-          if (!many) return;
-          if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            step(-1);
-          } else if (event.key === "ArrowRight") {
-            event.preventDefault();
-            step(1);
-          }
-        }}
-        tabIndex={many ? 0 : undefined}
-        role={many ? "group" : undefined}
-        aria-label={many ? `${alt} — photo gallery` : undefined}
-      >
-        <SmartImage
-          src={images[active]}
-          alt={`${alt} — photo ${active + 1}`}
-          label={alt}
-          sizes="(max-width: 1024px) 100vw, 60vw"
-          priority
-        />
+      <div className="group relative aspect-[4/3] overflow-hidden rounded-card bg-ink-2 sm:aspect-[16/10]">
+        <div
+          ref={scroller}
+          onScroll={(event) => {
+            const el = event.currentTarget;
+            const at = Math.round(el.scrollLeft / el.clientWidth);
+            if (at !== active) setActive(at);
+          }}
+          className="flex h-full w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden
+                     [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {images.map((img, i) => (
+            <div key={`${img}-${i}`} className="relative h-full w-full flex-none snap-center">
+              <SmartImage
+                src={img}
+                alt={many ? `${alt} — photo ${i + 1}` : alt}
+                label={alt}
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                // The first is the one on screen when the page opens.
+                priority={i === 0}
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            </div>
+          ))}
+        </div>
 
         {many && (
           <>
-            <Arrow direction="prev" onClick={() => step(-1)} />
-            <Arrow direction="next" onClick={() => step(1)} />
+            <Arrow
+              side="left"
+              onStep={(direction) => {
+                const el = scroller.current;
+                if (!el) return;
+                const next = (active + direction + images.length) % images.length;
+                el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+                setActive(next);
+              }}
+            />
+            <Arrow
+              side="right"
+              onStep={(direction) => {
+                const el = scroller.current;
+                if (!el) return;
+                const next = (active + direction + images.length) % images.length;
+                el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+                setActive(next);
+              }}
+            />
 
             <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">
               {active + 1} / {images.length}
@@ -55,16 +77,21 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
         <div className="mt-3 grid grid-cols-4 gap-3">
           {images.map((img, i) => (
             <button
-              key={`${img}-${i}`}
+              key={`${img}-thumb-${i}`}
               type="button"
-              onClick={() => setActive(i)}
+              onClick={() => {
+                const el = scroller.current;
+                if (!el) return;
+                el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+                setActive(i);
+              }}
               aria-label={`Show photo ${i + 1}`}
               aria-current={i === active}
               className={`relative aspect-[4/3] overflow-hidden rounded-xl bg-ink-2 transition ${
                 i === active ? "ring-2 ring-ink ring-offset-2" : "opacity-70 hover:opacity-100"
               }`}
             >
-              <SmartImage src={img} alt="" label={`${i + 1}`} sizes="25vw" />
+              <SmartImage src={img} alt="" label={`${i + 1}`} sizes="25vw" loading="lazy" />
             </button>
           ))}
         </div>
@@ -73,24 +100,24 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
   );
 }
 
-/**
- * Always visible on touch, where there is no hover to reveal it, and always
- * visible on desktop too — a control you have to discover is a control most
- * people never find.
- */
-function Arrow({ direction, onClick }: { direction: "prev" | "next"; onClick: () => void }) {
-  const isPrev = direction === "prev";
-
+function Arrow({
+  side,
+  onStep,
+}: {
+  side: "left" | "right";
+  onStep: (direction: 1 | -1) => void;
+}) {
+  const isLeft = side === "left";
   return (
     <button
       type="button"
-      onClick={onClick}
-      aria-label={isPrev ? "Previous photo" : "Next photo"}
+      onClick={() => onStep(isLeft ? -1 : 1)}
+      aria-label={isLeft ? "Previous photo" : "Next photo"}
       className={`absolute top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full
                   bg-white/90 text-ink shadow-[0_2px_12px_-2px_rgba(0,0,0,0.45)] backdrop-blur
                   transition hover:bg-white active:scale-95
                   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink
-                  sm:h-11 sm:w-11 ${isPrev ? "left-3" : "right-3"}`}
+                  sm:h-11 sm:w-11 ${isLeft ? "left-3" : "right-3"}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -102,7 +129,7 @@ function Arrow({ direction, onClick }: { direction: "prev" | "next"; onClick: ()
         strokeLinejoin="round"
         aria-hidden
       >
-        <path d={isPrev ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
+        <path d={isLeft ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
       </svg>
     </button>
   );
