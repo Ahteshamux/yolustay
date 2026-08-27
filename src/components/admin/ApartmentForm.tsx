@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { saveApartmentAction } from "@/app/admin/actions";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
-import { Area, Card, Field, Num, Select, Text, Toggle } from "./Fields";
+import { bedroomLabel } from "@/lib/format";
+import { apartmentDefaults } from "@/lib/seo";
+import { Area, Card, Field, Num, Text, Toggle } from "./Fields";
 import ImageUploader from "./ImageUploader";
+import SeoCard from "./SeoCard";
 
 export default function ApartmentForm({
   apartment,
@@ -18,42 +21,73 @@ export default function ApartmentForm({
   const action = saveApartmentAction.bind(null, apartment?.id ?? null);
   const [state, formAction] = useActionState(action, null);
 
+  // Both are held here rather than inside their own fields because the SEO
+  // panel below previews against them: the title it falls back to is built
+  // from the name and the building, and it draws one alt-text box per photo.
+  const [name, setName] = useState(apartment?.name ?? "");
+  const [buildingSlug, setBuildingSlug] = useState(
+    apartment?.buildingSlug ?? buildings[0]?.slug ?? "",
+  );
+  const [images, setImages] = useState<string[]>(apartment?.images ?? []);
+  const [summary, setSummary] = useState(apartment?.summary ?? "");
+  const [bedrooms, setBedrooms] = useState(apartment?.bedrooms ?? 0);
+
+  const building = buildings.find((b) => b.slug === buildingSlug);
+
+  // The same function the apartment page calls, so the greyed-out preview is
+  // the string the page will actually render, not a lookalike.
+  const defaults = apartmentDefaults({
+    name,
+    summary,
+    bedroomLabel: bedroomLabel(bedrooms),
+    buildingName: building?.name ?? "",
+    buildingArea: building?.area ?? "",
+  });
+
   return (
     <form action={formAction} className="grid gap-5 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start">
       <div className="grid min-w-0 gap-5">
         <Card title="The basics">
           <Field label="Name" hint="Shown as the heading, e.g. “Duplex 2 Bed Apartment”.">
-            <Text name="name" defaultValue={apartment?.name} required />
-          </Field>
-
-          <Field
-            label="Web address"
-            hint={
-              apartment
-                ? "Changing this breaks any existing links to the apartment."
-                : "Leave empty and it is made from the name."
-            }
-          >
-            <Text
-              name="slug"
-              defaultValue={apartment?.slug}
-              placeholder="penta-duplex-2-bed"
+            <input
+              name="name"
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm
+                         focus:border-ink focus:outline-none"
             />
           </Field>
+
+          {/* The web address lives in the SEO card below, with the title and
+              description it is read alongside in a search result. */}
 
           <Field label="Building">
-            <Select
+            <select
               name="buildingSlug"
-              defaultValue={apartment?.buildingSlug ?? buildings[0]?.slug}
-              options={buildings.map((b) => ({
-                value: b.slug,
-                label: `${b.name} — ${b.area}`,
-              }))}
-            />
+              value={buildingSlug}
+              onChange={(e) => setBuildingSlug(e.target.value)}
+              className="h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm
+                         focus:border-ink focus:outline-none"
+            >
+              {buildings.map((b) => (
+                <option key={b.slug} value={b.slug}>
+                  {b.name} — {b.area}
+                </option>
+              ))}
+            </select>
           </Field>
 
           <Field label="Summary" hint="One line under the title, and on the card.">
-            <Area name="summary" rows={2} defaultValue={apartment?.summary} />
+            <textarea
+              name="summary"
+              rows={2}
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+              className="w-full rounded-xl border border-line/25 bg-white p-3 text-sm leading-relaxed
+                         focus:border-ink focus:outline-none"
+            />
           </Field>
 
           <Field label="Description" hint="The full paragraph on the apartment page.">
@@ -64,7 +98,16 @@ export default function ApartmentForm({
         <Card title="Size and capacity">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Field label="Bedrooms" hint="0 = studio">
-              <Num name="bedrooms" defaultValue={apartment?.bedrooms} />
+              <input
+                name="bedrooms"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                value={bedrooms}
+                onChange={(e) => setBedrooms(Number(e.target.value) || 0)}
+                className="h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm tabular-nums
+                           focus:border-ink focus:outline-none"
+              />
             </Field>
             <Field label="Bathrooms">
               <Num name="bathrooms" defaultValue={apartment?.bathrooms ?? 1} />
@@ -90,7 +133,7 @@ export default function ApartmentForm({
         </Card>
 
         <Card title="Photos" description="The first photo is used as the cover everywhere.">
-          <ImageUploader name="images" defaultValue={apartment?.images ?? []} label="" />
+          <ImageUploader name="images" value={images} onChange={setImages} label="" />
         </Card>
 
         <Card title="What's included">
@@ -103,6 +146,22 @@ export default function ApartmentForm({
             />
           </Field>
         </Card>
+
+        <SeoCard
+          basePath="/apartments"
+          name={name}
+          isLive={Boolean(apartment?.published)}
+          savedSlug={apartment?.slug ?? ""}
+          images={images}
+          defaults={{
+            seoFocusKeyword: apartment?.seoFocusKeyword ?? "",
+            seoTitle: apartment?.seoTitle ?? "",
+            seoDescription: apartment?.seoDescription ?? "",
+            seoH1: apartment?.seoH1 ?? "",
+            imageAlts: apartment?.imageAlts ?? [],
+          }}
+          fallbacks={defaults}
+        />
       </div>
 
       {/* Sidebar */}

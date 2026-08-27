@@ -11,20 +11,37 @@ import { useRef, useState } from "react";
  *
  * Photos can also be typed in by hand, which keeps the old
  * /images/apartments/foo.jpg paths working.
+ *
+ * Pass `value` and `onChange` to hand the list to the parent instead. The SEO
+ * panel needs it: it draws a thumbnail and an alt-text box per photo, and a
+ * photo removed or reordered here has to take its alt text with it. Left off,
+ * the component keeps its own state exactly as before.
  */
 export default function ImageUploader({
   name,
   defaultValue = [],
   label = "Photos",
+  value,
+  onChange,
 }: {
   name: string;
   defaultValue?: string[];
   label?: string;
+  value?: string[];
+  onChange?: (urls: string[]) => void;
 }) {
-  const [urls, setUrls] = useState<string[]>(defaultValue);
+  const [ownUrls, setOwnUrls] = useState<string[]>(defaultValue);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const controlled = value !== undefined;
+  const urls = controlled ? value : ownUrls;
+
+  const setUrls = (update: (current: string[]) => string[]) => {
+    if (controlled) onChange?.(update(value));
+    else setOwnUrls(update);
+  };
 
   async function upload(files: FileList | null) {
     if (!files?.length) return;

@@ -5,6 +5,7 @@ import { BUILDINGS_TAG, CARS_TAG, SECURITY_TAG } from "@/db/cached";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAuthenticated } from "@/lib/auth";
+import { slugify } from "@/lib/format";
 import { hashPassword, verifyPassword, MIN_PASSWORD_LENGTH } from "@/lib/password";
 import {
   getAdminUser,
@@ -35,23 +36,57 @@ async function requireAdmin() {
   }
 }
 
-/** "Penta Square Studio!" → "penta-square-studio" */
-function slugify(input: string) {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
-}
-
 /** Textarea with one item per line → array, blanks dropped. */
 function lines(value: FormDataEntryValue | null) {
   return String(value ?? "")
     .split("\n")
     .map((s) => s.trim())
     .filter(Boolean);
+}
+
+/* ── SEO fields ───────────────────────────────────────────────────── */
+
+/**
+ * The shared SEO panel posts the same five names on every form, so it is read
+ * the same way on every save.
+ *
+ * Nothing is rejected for being over the recommended length — the counter in
+ * the admin is advice, and a 62-character title is a judgement call, not an
+ * error. The caps below are only there so a stray paste cannot put a whole
+ * article into a <title>. Empty stays empty: the fallback is resolved when the
+ * page renders, by src/lib/seo.ts, not frozen into the row at save time.
+ */
+const seoSchema = z.object({
+  seoFocusKeyword: z.string().max(200),
+  seoTitle: z.string().max(300),
+  seoDescription: z.string().max(600),
+  seoH1: z.string().max(300),
+  imageAlts: z.array(z.string().max(300)).max(30),
+});
+
+/**
+ * Alt text posts one field per photo — `imageAlt-0`, `imageAlt-1` — rather than
+ * a textarea of lines, because position is what ties an alt to its photo and a
+ * blank line in the middle would be silently dropped, shifting every alt below
+ * it onto the wrong image.
+ */
+function readSeoForm(formData: FormData, imageCount: number) {
+  const imageAlts: string[] = [];
+  for (let i = 0; i < imageCount; i++) {
+    imageAlts.push(String(formData.get(`imageAlt-${i}`) ?? "").trim());
+  }
+
+  // Trailing blanks carry no information, and trimming them keeps a listing
+  // whose photos were all described and then removed from storing ["", "", ""].
+  while (imageAlts.length && !imageAlts[imageAlts.length - 1]) imageAlts.pop();
+
+  return {
+    seoFocusKeyword: String(formData.get("seoFocusKeyword") ?? "").trim(),
+    seoTitle: String(formData.get("seoTitle") ?? "").trim(),
+    seoDescription: String(formData.get("seoDescription") ?? "").trim(),
+    seoH1: String(formData.get("seoH1") ?? "").trim(),
+    imageAlts,
+  };
 }
 
 /* ── Buildings ────────────────────────────────────────────────────── */
@@ -66,7 +101,7 @@ const buildingSchema = z.object({
   nearby: z.array(z.string().max(200)).max(20),
   image: z.string().max(500),
   sortOrder: z.coerce.number().int().min(0).max(9999),
-});
+}).extend(seoSchema.shape);
 
 export async function saveBuildingAction(
   id: string | null,
@@ -89,6 +124,7 @@ export async function saveBuildingAction(
     // One photo, but the uploader submits a line per image.
     image: lines(formData.get("image"))[0] ?? "",
     sortOrder: formData.get("sortOrder") || 0,
+    ...readSeoForm(formData, 1),
   });
 
   if (!parsed.success) {
@@ -153,11 +189,12 @@ const apartmentSchema = z.object({
   badge: z.string().max(40).nullable(),
   published: z.boolean(),
   sortOrder: z.coerce.number().int().min(0).max(9999),
-});
+}).extend(seoSchema.shape);
 
 function readApartmentForm(formData: FormData) {
   const name = String(formData.get("name") ?? "");
   const rawSlug = String(formData.get("slug") ?? "").trim();
+  const images = lines(formData.get("images"));
 
   return apartmentSchema.safeParse({
     slug: rawSlug ? slugify(rawSlug) : slugify(name),
@@ -172,11 +209,12 @@ function readApartmentForm(formData: FormData) {
     summary: String(formData.get("summary") ?? ""),
     description: String(formData.get("description") ?? ""),
     amenities: lines(formData.get("amenities")),
-    images: lines(formData.get("images")),
+    images,
     featured: formData.get("featured") === "on",
     badge: String(formData.get("badge") ?? "").trim() || null,
     published: formData.get("published") === "on",
     sortOrder: formData.get("sortOrder") || 0,
+    ...readSeoForm(formData, images.length),
   });
 }
 
@@ -247,7 +285,7 @@ const postSchema = z.object({
   internalLinks: z.array(z.string().max(200)).max(20),
   status: z.enum(["planned", "published"]),
   coverImage: z.string().max(500).nullable(),
-});
+}).extend(seoSchema.shape);
 
 function readPostForm(formData: FormData) {
   const title = String(formData.get("title") ?? "");
@@ -265,6 +303,7 @@ function readPostForm(formData: FormData) {
     internalLinks: lines(formData.get("internalLinks")),
     status: formData.get("status") === "published" ? "published" : "planned",
     coverImage: String(formData.get("coverImage") ?? "").trim() || null,
+    ...readSeoForm(formData, 1),
   });
 }
 

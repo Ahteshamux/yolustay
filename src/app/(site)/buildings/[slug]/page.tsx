@@ -9,6 +9,13 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { getApartmentsByBuilding, getBuildingBySlug} from "@/db/queries";
 import { site } from "@/data/site";
 import { slugsForPrerender } from "@/lib/prerender";
+import {
+  buildingDefaults,
+  resolveH1,
+  resolveImageAlt,
+  resolveSeoDescription,
+  resolveTitleMetadata,
+} from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,9 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const building = await getBuildingBySlug(slug);
   if (!building) return {};
 
+  const defaults = buildingDefaults(building);
+
   return {
-    title: `${building.name} apartments for rent — ${building.area}, Lahore`,
-    description: `${building.blurb} Serviced apartments in ${building.name}, ${building.area} Lahore — nightly and monthly rates, booked on WhatsApp.`,
+    title: resolveTitleMetadata(building, defaults.title),
+    description: resolveSeoDescription(building, defaults.description),
     alternates: { canonical: `/buildings/${building.slug}` },
   };
 }
@@ -45,7 +54,7 @@ export default async function BuildingPage({ params }: Props) {
         <div className="absolute inset-0">
           <SmartImage
             src={building.image}
-            alt={building.name}
+            alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
             label={building.name}
             sizes="100vw"
             priority
@@ -67,7 +76,7 @@ export default async function BuildingPage({ params }: Props) {
             {building.area}, {building.city}
           </p>
           <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            {building.name}
+            {resolveH1(building, building.name)}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
             {building.blurb}

@@ -3,6 +3,7 @@ import { getCachedBuildings } from "@/db/cached";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SmartImage from "@/components/SmartImage";
+import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import { getPublishedApartments} from "@/db/queries";
 import { site } from "@/data/site";
@@ -43,7 +44,7 @@ export default async function BuildingsPage() {
               <div className="relative aspect-[16/10] bg-ink-2 sm:aspect-auto sm:min-h-[220px]">
                 <SmartImage
                   src={building.image}
-                  alt={building.name}
+                  alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
                   label={building.name}
                   sizes="(max-width: 640px) 100vw, 340px"
                   className="transition duration-500 group-hover:scale-105"

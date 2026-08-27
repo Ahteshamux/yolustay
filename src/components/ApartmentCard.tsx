@@ -23,6 +23,9 @@ export default function ApartmentCard({
         <CardGallery
           images={apartment.images}
           alt={`${apartment.name} at ${building?.name ?? "Yolu"}`}
+          // Written per photo in the admin's SEO panel; the card shows the
+          // same photos as the listing page, so it uses the same text.
+          alts={apartment.imageAlts}
           label={apartment.name}
           sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw"
         />

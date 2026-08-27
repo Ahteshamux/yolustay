@@ -5,6 +5,12 @@ import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getPostBySlug, getPublishedPosts } from "@/db/queries";
 import { slugsForPrerender } from "@/lib/prerender";
+import {
+  postDefaults,
+  resolveH1,
+  resolveSeoDescription,
+  resolveTitleMetadata,
+} from "@/lib/seo";
 import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,14 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPostBySlug(slug);
   if (!post) return {};
 
+  const defaults = postDefaults(post);
+  const description = resolveSeoDescription(post, defaults.description);
+
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: resolveTitleMetadata(post, defaults.title),
+    description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      title: resolveTitleMetadata(post, defaults.title),
+      description,
       publishedTime: post.publishedAt
         ? new Date(post.publishedAt).toISOString()
         : undefined,
@@ -67,7 +76,7 @@ export default async function BlogPostPage({ params }: Props) {
         )}
 
         <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-          {post.title}
+          {resolveH1(post, post.title)}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink/60 sm:text-lg">{post.excerpt}</p>
 

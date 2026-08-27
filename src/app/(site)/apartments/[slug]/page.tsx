@@ -12,6 +12,13 @@ import {
   getBuildingBySlug,
   getPublishedApartments} from "@/db/queries";
 import { bedroomLabel } from "@/lib/format";
+import {
+  apartmentDefaults,
+  resolveH1,
+  resolveImageAlt,
+  resolveSeoDescription,
+  resolveTitleMetadata,
+} from "@/lib/seo";
 import { slugsForPrerender } from "@/lib/prerender";
 import { site } from "@/data/site";
 
@@ -35,18 +42,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!apartment) return {};
   const building = await getBuildingBySlug(apartment.buildingSlug);
 
+  // Whatever was written in the admin's SEO panel wins; anything left empty
+  // falls back to the same string the panel previewed in grey.
+  const defaults = seoDefaultsFor(apartment, building);
+  const description = resolveSeoDescription(apartment, defaults.description);
+
   return {
-    title: building
-      ? `${apartment.name} at ${building.name}, ${building.area}`
-      : `${apartment.name} — serviced apartment in Lahore`,
-    description: apartment.summary,
+    title: resolveTitleMetadata(apartment, defaults.title),
+    description,
     alternates: { canonical: `/apartments/${apartment.slug}` },
     openGraph: {
-      title: building ? `${apartment.name} — ${building.name}, Lahore` : `${apartment.name} — Lahore`,
-      description: apartment.summary,
+      title: resolveTitleMetadata(
+        apartment,
+        building ? `${apartment.name} — ${building.name}, Lahore` : `${apartment.name} — Lahore`,
+      ),
+      description,
       images: apartment.images.slice(0, 1),
     },
   };
+}
+
+/**
+ * The defaults for this apartment, shared by the metadata above and the page
+ * below so the two can never drift apart.
+ */
+function seoDefaultsFor(
+  apartment: { name: string; summary: string; bedrooms: number },
+  building: { name: string; area: string } | undefined,
+) {
+  return apartmentDefaults({
+    name: apartment.name,
+    summary: apartment.summary,
+    bedroomLabel: bedroomLabel(apartment.bedrooms),
+    buildingName: building?.name ?? "",
+    buildingArea: building?.area ?? "",
+  });
 }
 
 export default async function ApartmentPage({ params }: Props) {
@@ -103,7 +133,7 @@ export default async function ApartmentPage({ params }: Props) {
           {building ? `${building.name} · ${building.area}, ${building.city}` : "Lahore"}
         </p>
         <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-          {apartment.name}
+          {resolveH1(apartment, apartment.name)}
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/60 sm:text-base">
           {apartment.summary}
@@ -116,6 +146,9 @@ export default async function ApartmentPage({ params }: Props) {
           <Gallery
             images={apartment.images.length ? apartment.images : [""]}
             alt={apartment.name}
+            alts={apartment.images.map((_, i) =>
+              resolveImageAlt(apartment, i, seoDefaultsFor(apartment, building).alt(i)),
+            )}
           />
 
           {/* Specs */}

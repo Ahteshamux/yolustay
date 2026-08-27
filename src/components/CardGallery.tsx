@@ -23,11 +23,14 @@ const MAX = 5;
 export default function CardGallery({
   images,
   alt,
+  alts = [],
   label,
   sizes,
 }: {
   images: string[];
   alt: string;
+  /** Per-photo alt text from the admin's SEO panel, aligned with `images`. */
+  alts?: string[];
   label?: string;
   sizes?: string;
 }) {
@@ -35,6 +38,8 @@ export default function CardGallery({
   const scroller = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const many = photos.length > 1;
+
+  const altFor = (i: number) => alts[i]?.trim() || (many ? `${alt} — photo ${i + 1}` : alt);
 
   return (
     <div className="group/gallery relative h-full w-full overflow-hidden bg-ink-2">
@@ -52,7 +57,7 @@ export default function CardGallery({
           <div key={`${photo}-${i}`} className="relative h-full w-full flex-none snap-center">
             <SmartImage
               src={photo}
-              alt={many ? `${alt} — photo ${i + 1}` : alt}
+              alt={altFor(i)}
               label={label}
               sizes={sizes}
               // Only the photo on show is worth fetching up front; the rest

@@ -9,11 +9,27 @@ import SmartImage from "./SmartImage";
  * Same native scroller as the listing cards: the browser handles the fling,
  * so a finger works here as it does everywhere else. The arrows, the counter
  * and the thumbnails all drive the same scroll position.
+ *
+ * `alt` is the listing's name — the placeholder label, and the fallback.
+ * `alts` is the per-photo alt text written in the admin's SEO panel, aligned
+ * by position with `images`. An empty entry falls back to the numbered
+ * description rather than to nothing: a listing photo is never decorative.
  */
-export default function Gallery({ images, alt }: { images: string[]; alt: string }) {
+export default function Gallery({
+  images,
+  alt,
+  alts = [],
+}: {
+  images: string[];
+  alt: string;
+  alts?: string[];
+}) {
   const scroller = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const many = images.length > 1;
+
+  const altFor = (index: number) =>
+    alts[index]?.trim() || (many ? `${alt} — photo ${index + 1}` : alt);
 
   return (
     <div>
@@ -32,7 +48,7 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
             <div key={`${img}-${i}`} className="relative h-full w-full flex-none snap-center">
               <SmartImage
                 src={img}
-                alt={many ? `${alt} — photo ${i + 1}` : alt}
+                alt={altFor(i)}
                 label={alt}
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 // The first is the one on screen when the page opens.
@@ -91,6 +107,8 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
                 i === active ? "ring-2 ring-ink ring-offset-2" : "opacity-70 hover:opacity-100"
               }`}
             >
+              {/* The button already announces "Show photo 3" — describing the
+                  photo here as well would read it out twice. */}
               <SmartImage src={img} alt="" label={`${i + 1}`} sizes="25vw" loading="lazy" />
             </button>
           ))}

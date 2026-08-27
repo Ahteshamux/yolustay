@@ -42,6 +42,25 @@ export const buildings = pgTable("buildings", {
   nearby: jsonb("nearby").$type<string[]>().notNull().default([]),
 
   image: text("image").notNull().default(""),
+  /** Alt text for the photo above. One entry, kept as an array so every
+   * table's SEO panel reads and writes the same shape. */
+  imageAlts: jsonb("image_alts").$type<string[]>().notNull().default([]),
+
+  /* ── SEO ──
+   * Editable from the admin's SEO panel. Every one of these is optional:
+   * empty means "use the sensible default", which is resolved in one place,
+   * src/lib/seo.ts, so the fallback the editor is promised in the preview is
+   * literally the same string the page renders.
+   */
+
+  /** The phrase this page is meant to rank for. Guidance only — never rendered. */
+  seoFocusKeyword: text("seo_focus_keyword").notNull().default(""),
+  /** Overrides <title>. */
+  seoTitle: text("seo_title").notNull().default(""),
+  /** Overrides <meta name="description">. */
+  seoDescription: text("seo_description").notNull().default(""),
+  /** Overrides the on-page <h1> when it should differ from the title. */
+  seoH1: text("seo_h1").notNull().default(""),
 
   /** Lower numbers sort first. */
   sortOrder: integer("sort_order").notNull().default(0),
@@ -74,6 +93,24 @@ export const apartments = pgTable("apartments", {
 
   amenities: jsonb("amenities").$type<string[]>().notNull().default([]),
   images: jsonb("images").$type<string[]>().notNull().default([]),
+  /** Alt text, positionally aligned with the images above. */
+  imageAlts: jsonb("image_alts").$type<string[]>().notNull().default([]),
+
+  /* ── SEO ──
+   * Editable from the admin's SEO panel. Every one of these is optional:
+   * empty means "use the sensible default", which is resolved in one place,
+   * src/lib/seo.ts, so the fallback the editor is promised in the preview is
+   * literally the same string the page renders.
+   */
+
+  /** The phrase this page is meant to rank for. Guidance only — never rendered. */
+  seoFocusKeyword: text("seo_focus_keyword").notNull().default(""),
+  /** Overrides <title>. */
+  seoTitle: text("seo_title").notNull().default(""),
+  /** Overrides <meta name="description">. */
+  seoDescription: text("seo_description").notNull().default(""),
+  /** Overrides the on-page <h1> when it should differ from the title. */
+  seoH1: text("seo_h1").notNull().default(""),
 
   /** Shows on the home page. */
   featured: boolean("featured").notNull().default(false),
@@ -119,6 +156,25 @@ export const posts = pgTable(
 
   /** Cover image, optional. */
   coverImage: text("cover_image"),
+  /** Alt text for the cover image above. One entry, kept as an array so every
+   * table's SEO panel reads and writes the same shape. */
+  imageAlts: jsonb("image_alts").$type<string[]>().notNull().default([]),
+
+  /* ── SEO ──
+   * Editable from the admin's SEO panel. Every one of these is optional:
+   * empty means "use the sensible default", which is resolved in one place,
+   * src/lib/seo.ts, so the fallback the editor is promised in the preview is
+   * literally the same string the page renders.
+   */
+
+  /** The phrase this page is meant to rank for. Guidance only — never rendered. */
+  seoFocusKeyword: text("seo_focus_keyword").notNull().default(""),
+  /** Overrides <title>. */
+  seoTitle: text("seo_title").notNull().default(""),
+  /** Overrides <meta name="description">. */
+  seoDescription: text("seo_description").notNull().default(""),
+  /** Overrides the on-page <h1> when it should differ from the title. */
+  seoH1: text("seo_h1").notNull().default(""),
 
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

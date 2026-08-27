@@ -1,37 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { savePostAction } from "@/app/admin/actions";
 import type { PostRow } from "@/db/schema";
+import { postDefaults } from "@/lib/seo";
 import { Area, Card, Field, Select, Text } from "./Fields";
+import SeoCard from "./SeoCard";
 
 export default function PostForm({ post }: { post?: PostRow }) {
   const action = savePostAction.bind(null, post?.id ?? null);
   const [state, formAction] = useActionState(action, null);
+
+  // Held here so the SEO panel below previews what is typed. See ApartmentForm.
+  const [title, setTitle] = useState(post?.title ?? "");
+  const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
+  const [coverImage, setCoverImage] = useState(post?.coverImage ?? "");
+
+  const defaults = postDefaults({ title, excerpt });
 
   return (
     <form action={formAction} className="grid gap-5 lg:grid-cols-[1.7fr_minmax(280px,1fr)] lg:items-start">
       <div className="grid min-w-0 gap-5">
         <Card title="The post">
           <Field label="Title">
-            <Text name="title" defaultValue={post?.title} required />
+            <input
+              name="title"
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm
+                         focus:border-ink focus:outline-none"
+            />
           </Field>
 
-          <Field
-            label="Web address"
-            hint={
-              post
-                ? "Changing this breaks existing links and loses any ranking the post has."
-                : "Leave empty and it is made from the title."
-            }
-          >
-            <Text name="slug" defaultValue={post?.slug} placeholder="lahore-smog-season" />
-          </Field>
+          {/* The web address lives in the SEO card below. */}
 
           <Field label="Excerpt" hint="The card summary, and the description Google shows.">
-            <Area name="excerpt" rows={3} defaultValue={post?.excerpt} />
+            <textarea
+              name="excerpt"
+              rows={3}
+              value={excerpt}
+              onChange={(e) => setExcerpt(e.target.value)}
+              className="w-full rounded-xl border border-line/25 bg-white p-3 text-sm leading-relaxed
+                         focus:border-ink focus:outline-none"
+            />
           </Field>
 
           <Field
@@ -47,6 +62,23 @@ export default function PostForm({ post }: { post?: PostRow }) {
             />
           </Field>
         </Card>
+
+        <SeoCard
+          basePath="/blog"
+          name={title}
+          // A planned post is not in search yet, so its URL is free to change.
+          isLive={post?.status === "published"}
+          savedSlug={post?.slug ?? ""}
+          images={coverImage ? [coverImage] : []}
+          defaults={{
+            seoFocusKeyword: post?.seoFocusKeyword ?? "",
+            seoTitle: post?.seoTitle ?? "",
+            seoDescription: post?.seoDescription ?? "",
+            seoH1: post?.seoH1 ?? "",
+            imageAlts: post?.imageAlts ?? [],
+          }}
+          fallbacks={defaults}
+        />
       </div>
 
       {/* Sidebar: publishing state, then the brief to write against. */}
@@ -73,8 +105,15 @@ export default function PostForm({ post }: { post?: PostRow }) {
             value={post?.publishedAt ? new Date(post.publishedAt).toISOString() : ""}
           />
 
-          <Field label="Cover image URL" hint="Optional.">
-            <Text name="coverImage" defaultValue={post?.coverImage} />
+          <Field label="Cover image URL" hint="Optional. Its alt text is in the SEO card.">
+            <input
+              name="coverImage"
+              type="text"
+              value={coverImage}
+              onChange={(e) => setCoverImage(e.target.value)}
+              className="h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm
+                         focus:border-ink focus:outline-none"
+            />
           </Field>
 
           {state?.error && (

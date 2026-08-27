@@ -4,6 +4,7 @@ import type { BuildingRow } from "@/db/schema";
 import ApartmentCard from "@/components/ApartmentCard";
 import SectionHeading from "@/components/SectionHeading";
 import SmartImage from "@/components/SmartImage";
+import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
@@ -212,7 +213,7 @@ function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
               <div className="relative aspect-[16/10]">
                 <SmartImage
                   src={building.image}
-                  alt={building.name}
+                  alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
                   label={building.name}
                   sizes="(max-width: 640px) 90vw, 33vw"
                   className="opacity-70 transition duration-500 group-hover:scale-105 group-hover:opacity-80"
