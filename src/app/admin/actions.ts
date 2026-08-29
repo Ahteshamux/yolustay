@@ -98,6 +98,28 @@ function readSeoForm(formData: FormData, imageCount: number) {
   };
 }
 
+/**
+ * The text to match a database error against.
+ *
+ * Drizzle wraps the driver's error, and its own message is only ever
+ * "Failed query: insert into ..." — the reason lives on `.cause`. Matching
+ * String(error) therefore never saw "duplicate key", so every save that hit a
+ * slug already in use reported the generic "Could not save. Please try again."
+ * instead of naming the address that clashed, which is the one thing that
+ * would have told the editor what to change.
+ */
+function errorText(error: unknown) {
+  const seen: string[] = [];
+  let current: unknown = error;
+
+  for (let depth = 0; current && depth < 5; depth++) {
+    seen.push(String(current));
+    current = (current as { cause?: unknown }).cause;
+  }
+
+  return seen.join(" | ");
+}
+
 /* ── Buildings ────────────────────────────────────────────────────── */
 
 const buildingSchema = z.object({
@@ -147,7 +169,7 @@ export async function saveBuildingAction(
       await createBuilding(parsed.data);
     }
   } catch (error) {
-    const message = String(error);
+    const message = errorText(error);
     if (message.includes("buildings_slug_unique") || message.includes("duplicate key")) {
       return { error: `The web address "${parsed.data.slug}" is already used by another building.` };
     }
@@ -260,7 +282,7 @@ export async function saveApartmentAction(
       await createApartment(parsed.data);
     }
   } catch (error) {
-    const message = String(error);
+    const message = errorText(error);
     if (message.includes("apartments_slug_unique") || message.includes("duplicate key")) {
       return { error: `The web address "${parsed.data.slug}" is already used by another apartment.` };
     }
@@ -354,7 +376,7 @@ export async function savePostAction(
       await createPost({ ...data, publishedAt });
     }
   } catch (error) {
-    const message = String(error);
+    const message = errorText(error);
     if (message.includes("posts_slug_unique") || message.includes("duplicate key")) {
       return { error: `The web address "${data.slug}" is already used by another post.` };
     }
@@ -480,7 +502,7 @@ export async function saveCarAction(
       await createCar(parsed.data);
     }
   } catch (error) {
-    const message = String(error);
+    const message = errorText(error);
     if (message.includes("cars_slug_unique") || message.includes("duplicate key")) {
       return { error: `The web address "${parsed.data.slug}" is already used by another car.` };
     }
