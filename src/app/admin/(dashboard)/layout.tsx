@@ -39,13 +39,11 @@ export default async function DashboardLayout({
 
           <nav className="ml-2 hidden items-center gap-1 sm:flex">
             <AdminLink href="/admin/buildings">Buildings</AdminLink>
-            <AdminLink href="/admin/buildings">Buildings</AdminLink>
-          <AdminLink href="/admin/apartments">Apartments</AdminLink>
+            <AdminLink href="/admin/apartments">Apartments</AdminLink>
             <AdminLink href="/admin/cars">Cars</AdminLink>
             <AdminLink href="/admin/security">Security</AdminLink>
-            <AdminLink href="/admin/cars">Cars</AdminLink>
-          <AdminLink href="/admin/security">Security</AdminLink>
-          <AdminLink href="/admin/blog">Blog</AdminLink>
+            <AdminLink href="/admin/blog">Blog</AdminLink>
+            <AdminLink href="/admin/pages">Pages</AdminLink>
             <AdminLink href="/admin/account">Account</AdminLink>
           </nav>
 
@@ -68,9 +66,21 @@ export default async function DashboardLayout({
           </div>
         </div>
 
-        <nav className="flex gap-1 border-t border-line/15 px-4 py-2 sm:hidden">
+        {/*
+          Scrolls sideways rather than listing a subset. It used to show three
+          of the seven sections, which left the rest with no way in at all on a
+          phone. Same rail the public listing filters use.
+        */}
+        <nav
+          className="flex gap-1 overflow-x-auto border-t border-line/15 px-4 py-2
+                     [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden"
+        >
+          <AdminLink href="/admin/buildings">Buildings</AdminLink>
           <AdminLink href="/admin/apartments">Apartments</AdminLink>
+          <AdminLink href="/admin/cars">Cars</AdminLink>
+          <AdminLink href="/admin/security">Security</AdminLink>
           <AdminLink href="/admin/blog">Blog</AdminLink>
+          <AdminLink href="/admin/pages">Pages</AdminLink>
           <AdminLink href="/admin/account">Account</AdminLink>
         </nav>
       </header>
@@ -84,7 +94,8 @@ function AdminLink({ href, children }: { href: string; children: React.ReactNode
   return (
     <Link
       href={href}
-      className="rounded-full px-3.5 py-2 text-sm font-medium text-ink/70 transition hover:bg-paper-2 hover:text-ink"
+      className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium text-ink/70
+                 transition hover:bg-paper-2 hover:text-ink"
     >
       {children}
     </Link>

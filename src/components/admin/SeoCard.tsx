@@ -103,7 +103,7 @@ export default function SeoCard({
           type="text"
           defaultValue={defaults.seoFocusKeyword}
           placeholder="serviced apartments dha phase 5"
-          className={inputClass}
+          className={seoInputClass}
         />
       </Field>
 
@@ -114,7 +114,7 @@ export default function SeoCard({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={truncateForPreview(fallbacks.title, 60)}
-          className={inputClass}
+          className={seoInputClass}
         />
         <Counter value={title} limit={SEO_LIMITS.title} fallbackNote="Using the default title" />
       </Field>
@@ -183,7 +183,7 @@ export default function SeoCard({
           value={h1}
           onChange={(e) => setH1(e.target.value)}
           placeholder={fallbacks.h1}
-          className={inputClass}
+          className={seoInputClass}
         />
         {!h1.trim() && (
           <span className="mt-1.5 block text-xs text-ink/40">
@@ -245,7 +245,7 @@ export default function SeoCard({
   );
 }
 
-const inputClass =
+export const seoInputClass =
   "h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm " +
   "focus:border-ink focus:outline-none";
 
@@ -257,7 +257,7 @@ const TONE_CLASS: Record<CounterTone, string> = {
   over: "text-red-700",
 };
 
-function Counter({
+export function Counter({
   value,
   limit,
   fallbackNote,
@@ -290,7 +290,7 @@ function Counter({
  * it is a sanity check on length and wording, and pretending to be more precise
  * than it is would be its own kind of lie.
  */
-function GooglePreview({
+export function GooglePreview({
   title,
   url,
   description,

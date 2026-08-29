@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { getCachedBuildings } from "@/db/cached";
+import {
+  getCachedApartmentBySlug,
+  getCachedApartments,
+  getCachedBuildingBySlug,
+  getCachedBuildings,
+} from "@/db/cached";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
@@ -7,10 +12,6 @@ import Gallery from "@/components/Gallery";
 import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import {
-  getApartmentBySlug,
-  getBuildingBySlug,
-  getPublishedApartments} from "@/db/queries";
 import { bedroomLabel } from "@/lib/format";
 import {
   apartmentDefaults,
@@ -32,15 +33,15 @@ export const revalidate = 60;
  * needed to publish a new listing.
  */
 export async function generateStaticParams() {
-  const rows = await slugsForPrerender("apartments", getPublishedApartments);
+  const rows = await slugsForPrerender("apartments", getCachedApartments);
   return rows.map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const apartment = await getApartmentBySlug(slug);
+  const apartment = await getCachedApartmentBySlug(slug);
   if (!apartment) return {};
-  const building = await getBuildingBySlug(apartment.buildingSlug);
+  const building = await getCachedBuildingBySlug(apartment.buildingSlug);
 
   // Whatever was written in the admin's SEO panel wins; anything left empty
   // falls back to the same string the panel previewed in grey.
@@ -81,12 +82,12 @@ function seoDefaultsFor(
 
 export default async function ApartmentPage({ params }: Props) {
   const { slug } = await params;
-  const apartment = await getApartmentBySlug(slug);
+  const apartment = await getCachedApartmentBySlug(slug);
   if (!apartment) notFound();
 
   const [building, apartments, buildings] = await Promise.all([
-    getBuildingBySlug(apartment.buildingSlug),
-    getPublishedApartments(),
+    getCachedBuildingBySlug(apartment.buildingSlug),
+    getCachedApartments(),
     getCachedBuildings(),
   ]);
 

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import FaqList from "@/components/FaqList";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Contact Yolu — Lahore",
-  description: `Message ${site.name} on WhatsApp to book an apartment, a car with driver, or private security in Lahore.`,
-  alternates: { canonical: "/contact" },
-};
+/**
+ * The words live in src/data/pages.ts and can be overridden per page from
+ * /admin/pages, so the title and description are editable without a deploy.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/contact");
+}
 
 export default function ContactPage() {
   return (

@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { getCachedBuildings } from "@/db/cached";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { getCachedApartments, getCachedBuildings } from "@/db/cached";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SmartImage from "@/components/SmartImage";
 import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
-import { getPublishedApartments} from "@/db/queries";
 import { site } from "@/data/site";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Buildings we host in — DHA Lahore",
-  description:
-    "Penta Square, Gold Crest, Opus, Goldberg and Aurum — the five DHA Lahore towers where Yolu manages serviced apartments.",
-  alternates: { canonical: "/buildings" },
-};
+/**
+ * The words live in src/data/pages.ts and can be overridden per page from
+ * /admin/pages, so the title and description are editable without a deploy.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/buildings");
+}
 
 export default async function BuildingsPage() {
-  const [all, buildings] = await Promise.all([getPublishedApartments(), getCachedBuildings()]);
+  const [all, buildings] = await Promise.all([getCachedApartments(), getCachedBuildings()]);
 
   return (
     <>

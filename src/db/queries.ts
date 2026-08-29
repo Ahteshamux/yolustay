@@ -6,11 +6,14 @@ import {
   buildings,
   cars,
   securityPhotos,
+  pageSeo,
   posts,
   type NewApartmentRow,
   type NewBuildingRow,
   type NewCarRow,
+  type NewPageSeoRow,
   type NewPostRow,
+  type PageSeoRow,
 } from "./schema";
 
 /* ── Buildings ────────────────────────────────────────────────────── */
@@ -287,5 +290,34 @@ export async function setSecurityPhoto(slug: string, image: string) {
     .onConflictDoUpdate({
       target: securityPhotos.slug,
       set: { image, updatedAt: new Date() },
+    });
+}
+
+/* ── Fixed-page SEO ───────────────────────────────────────────────── */
+
+/**
+ * Overrides for the pages that are code rather than rows, keyed by route.
+ *
+ * Returned as a map so a page can look up its own row without a query per
+ * page — there are only ever a handful of rows, and the whole set is read
+ * through the Next cache anyway.
+ */
+export async function getPageSeo() {
+  if (!process.env.DATABASE_URL) return {} as Record<string, PageSeoRow>;
+  const rows = await db.select().from(pageSeo);
+  return Object.fromEntries(rows.map((r) => [r.path, r]));
+}
+
+export async function setPageSeo(
+  path: string,
+  values: Pick<NewPageSeoRow, "seoFocusKeyword" | "seoTitle" | "seoDescription">,
+) {
+  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
+  await db
+    .insert(pageSeo)
+    .values({ path, ...values })
+    .onConflictDoUpdate({
+      target: pageSeo.path,
+      set: { ...values, updatedAt: new Date() },
     });
 }

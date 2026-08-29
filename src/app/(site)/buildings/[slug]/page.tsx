@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { getCachedBuildings } from "@/db/cached";
+import {
+  getCachedApartmentsByBuilding,
+  getCachedBuildingBySlug,
+  getCachedBuildings,
+} from "@/db/cached";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { getApartmentsByBuilding, getBuildingBySlug} from "@/db/queries";
 import { site } from "@/data/site";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
@@ -28,7 +31,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const building = await getBuildingBySlug(slug);
+  const building = await getCachedBuildingBySlug(slug);
   if (!building) return {};
 
   const defaults = buildingDefaults(building);
@@ -42,10 +45,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BuildingPage({ params }: Props) {
   const { slug } = await params;
-  const building = await getBuildingBySlug(slug);
+  const building = await getCachedBuildingBySlug(slug);
   if (!building) notFound();
 
-  const units = await getApartmentsByBuilding(building.slug);
+  const units = await getCachedApartmentsByBuilding(building.slug);
   const from = units.length ? Math.min(...units.map((u) => u.pricePkr)) : 0;
 
   return (

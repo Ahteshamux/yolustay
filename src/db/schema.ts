@@ -220,6 +220,29 @@ export const securityPhotos = pgTable("security_photos", {
 });
 
 /**
+ * SEO overrides for the fixed pages — home, /apartments, /rent-a-car and the
+ * rest. Keyed by route, because those pages are React files rather than rows
+ * and so have nothing else to hang an id on.
+ *
+ * A missing row, or an empty field, means "use the copy written in
+ * src/data/pages.ts". Only what has actually been overridden is stored, so
+ * the defaults stay editable in code and stay visible in the diff.
+ */
+export const pageSeo = pgTable("page_seo", {
+  /** The route this describes, e.g. "/" or "/rent-a-car". */
+  path: text("path").primaryKey(),
+
+  /** The phrase this page should rank for. Guidance only — never rendered. */
+  seoFocusKeyword: text("seo_focus_keyword").notNull().default(""),
+  /** Overrides <title>. */
+  seoTitle: text("seo_title").notNull().default(""),
+  /** Overrides <meta name="description">. */
+  seoDescription: text("seo_description").notNull().default(""),
+
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
  * The admin account.
  *
  * The password lived in an environment variable, which meant changing it was
@@ -240,6 +263,8 @@ export const adminUsers = pgTable("admin_users", {
 });
 
 export type AdminUserRow = typeof adminUsers.$inferSelect;
+export type PageSeoRow = typeof pageSeo.$inferSelect;
+export type NewPageSeoRow = typeof pageSeo.$inferInsert;
 export type CarRow = typeof cars.$inferSelect;
 export type NewCarRow = typeof cars.$inferInsert;
 export type SecurityPhotoRow = typeof securityPhotos.$inferSelect;

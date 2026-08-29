@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { getCachedBuildings } from "@/db/cached";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { getCachedApartments, getCachedBuildings } from "@/db/cached";
 import { Suspense } from "react";
 import ApartmentFilters from "@/components/ApartmentFilters";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
-import { getPublishedApartments} from "@/db/queries";
 import { site } from "@/data/site";
 
 /** Rebuilt hourly, and immediately whenever an apartment is saved in the admin. */
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Apartments for rent in Lahore",
-  description:
-    "Browse serviced studio, one, two and three-bedroom apartments in DHA Lahore. Nightly and monthly rates, daily housekeeping, booked on WhatsApp.",
-  alternates: { canonical: "/apartments" },
-};
+/**
+ * The words live in src/data/pages.ts and can be overridden per page from
+ * /admin/pages, so the title and description are editable without a deploy.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/apartments");
+}
 
 export default async function ApartmentsPage() {
   const [apartments, buildings] = await Promise.all([
-    getPublishedApartments(),
+    getCachedApartments(),
     getCachedBuildings(),
   ]);
 

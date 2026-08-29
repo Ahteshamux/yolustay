@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { getCachedBuildings, getCachedCars, getCachedSecurityPhotos } from "@/db/cached";
+import { pageMetadata } from "@/lib/pageMetadata";
+import {
+  getCachedBuildings,
+  getCachedCars,
+  getCachedFeaturedApartments,
+  getCachedSecurityPhotos,
+} from "@/db/cached";
 import type { BuildingRow } from "@/db/schema";
 import ApartmentCard from "@/components/ApartmentCard";
 import SectionHeading from "@/components/SectionHeading";
@@ -8,7 +14,6 @@ import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
-import { getFeaturedApartments} from "@/db/queries";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import HeroSearch from "@/components/HeroSearch";
@@ -26,23 +31,17 @@ import HeroSearch from "@/components/HeroSearch";
  */
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  // "absolute" stops the layout's "· Yolu Stay" template from being appended
-  // to a title that already ends in the brand name.
-  title: { absolute: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay" },
-  description:
-    "Book serviced apartments in DHA Lahore — Penta Square, Gold Crest, Opus, Goldberg & Aurum. Nightly & monthly stays from PKR 13,499. Daily housekeeping, backup power & 24/7 security. Book on WhatsApp.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay",
-    description:
-      "Book serviced apartments in DHA Lahore — Penta Square, Gold Crest, Opus, Goldberg & Aurum. Nightly & monthly stays from PKR 13,499.",
-  },
-};
+/**
+ * The words live in src/data/pages.ts and can be overridden per page from
+ * /admin/pages, so the title and description are editable without a deploy.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/");
+}
 
 export default async function HomePage() {
   const [featured, buildings, cars, securityPhotos] = await Promise.all([
-    getFeaturedApartments(),
+    getCachedFeaturedApartments(),
     getCachedBuildings(),
     getCachedCars(),
     getCachedSecurityPhotos(),

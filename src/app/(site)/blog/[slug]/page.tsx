@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCachedPostBySlug, getCachedPosts } from "@/db/cached";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { getPostBySlug, getPublishedPosts } from "@/db/queries";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
   postDefaults,
@@ -18,13 +18,13 @@ type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const rows = await slugsForPrerender("blog posts", getPublishedPosts);
+  const rows = await slugsForPrerender("blog posts", getCachedPosts);
   return rows.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getCachedPostBySlug(slug);
   if (!post) return {};
 
   const defaults = postDefaults(post);
@@ -47,10 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getCachedPostBySlug(slug);
   if (!post) notFound();
 
-  const all = await getPublishedPosts();
+  const all = await getCachedPosts();
   const more = all.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (

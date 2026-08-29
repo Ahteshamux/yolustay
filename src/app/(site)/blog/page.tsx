@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { getPublishedPosts } from "@/db/queries";
 import { site } from "@/data/site";
+import { getCachedPosts } from "@/db/cached";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Guides to staying in Lahore",
-  description:
-    "Practical guides to DHA Lahore from the people who manage the apartments — costs, neighbourhoods, arrivals, power, and the things nobody tells you.",
-  alternates: { canonical: "/blog" },
-};
+/**
+ * The words live in src/data/pages.ts and can be overridden per page from
+ * /admin/pages, so the title and description are editable without a deploy.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/blog");
+}
 
 export default async function BlogPage() {
-  const publishedPosts = await getPublishedPosts();
+  const publishedPosts = await getCachedPosts();
 
   return (
     <>

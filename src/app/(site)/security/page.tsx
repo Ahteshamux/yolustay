@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import PageHeader from "@/components/PageHeader";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
@@ -7,12 +8,13 @@ import { securityServices } from "@/data/security";
 import { getCachedSecurityPhotos } from "@/db/cached";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Private armed security & bouncers in Lahore",
-  description:
-    "Licensed armed guards, event bouncers and close protection details in Lahore. Trained, vetted personnel with modern equipment — quoted on WhatsApp.",
-  alternates: { canonical: "/security" },
-};
+/**
+ * The words live in src/data/pages.ts and can be overridden per page from
+ * /admin/pages, so the title and description are editable without a deploy.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/security");
+}
 
 export const revalidate = 60;
 

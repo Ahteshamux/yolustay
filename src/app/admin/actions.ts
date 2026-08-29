@@ -1,10 +1,18 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { BUILDINGS_TAG, CARS_TAG, SECURITY_TAG } from "@/db/cached";
+import {
+  APARTMENTS_TAG,
+  BUILDINGS_TAG,
+  CARS_TAG,
+  PAGE_SEO_TAG,
+  POSTS_TAG,
+  SECURITY_TAG,
+} from "@/db/cached";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAuthenticated } from "@/lib/auth";
+import { getSitePage } from "@/data/pages";
 import { slugify } from "@/lib/format";
 import { hashPassword, verifyPassword, MIN_PASSWORD_LENGTH } from "@/lib/password";
 import {
@@ -14,6 +22,7 @@ import {
   createCar,
   deleteCar,
   updateCar,
+  setPageSeo,
   setSecurityPhoto,
   deleteBuilding,
   updateBuilding,
@@ -220,6 +229,10 @@ function readApartmentForm(formData: FormData) {
 
 /** Refreshes every public page that could show this apartment. */
 function revalidateApartment(slug: string, buildingSlug: string) {
+  // The apartment list is cached, and every page below reads it. Dropping the
+  // tag is what makes a save visible; revalidating the paths alone would
+  // rebuild them from the same stale list.
+  updateTag(APARTMENTS_TAG);
   revalidatePath("/");
   revalidatePath("/apartments");
   revalidatePath(`/apartments/${slug}`);
@@ -348,6 +361,7 @@ export async function savePostAction(
     return { error: "Could not save. Please try again." };
   }
 
+  updateTag(POSTS_TAG);
   revalidatePath("/blog");
   revalidatePath(`/blog/${data.slug}`);
   revalidatePath("/sitemap.xml");
@@ -362,6 +376,7 @@ export async function deletePostAction(formData: FormData) {
   if (!id) return;
 
   await deletePost(id);
+  updateTag(POSTS_TAG);
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
   revalidatePath("/sitemap.xml");
@@ -517,4 +532,51 @@ export async function saveSecurityPhotosAction(
   revalidatePath("/");
   revalidatePath("/security");
   return { ok: true };
+}
+
+/* ── Fixed-page SEO ───────────────────────────────────────────────── */
+
+const pageSeoSchema = z.object({
+  seoFocusKeyword: z.string().max(200),
+  seoTitle: z.string().max(300),
+  seoDescription: z.string().max(600),
+});
+
+/**
+ * Saves the SEO overrides for one of the fixed pages — home, /rent-a-car and
+ * the rest.
+ *
+ * The route is not taken from the form. A path posted by the browser would let
+ * anyone with a session write a row for any string they liked; taking it from
+ * the registry means only the seven real pages can ever be written.
+ */
+export async function savePageSeoAction(
+  key: string,
+  _prev: { error?: string } | null,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  await requireAdmin();
+
+  const page = getSitePage(key);
+  if (!page) return { error: "That page does not exist." };
+
+  const parsed = pageSeoSchema.safeParse({
+    seoFocusKeyword: String(formData.get("seoFocusKeyword") ?? "").trim(),
+    seoTitle: String(formData.get("seoTitle") ?? "").trim(),
+    seoDescription: String(formData.get("seoDescription") ?? "").trim(),
+  });
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+
+  try {
+    await setPageSeo(page.path, parsed.data);
+  } catch {
+    return { error: "Could not save. Please try again." };
+  }
+
+  updateTag(PAGE_SEO_TAG);
+  revalidatePath(page.path);
+  redirect("/admin/pages?saved=1");
 }

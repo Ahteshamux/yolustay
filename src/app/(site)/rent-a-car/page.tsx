@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import CarGrid from "@/components/CarGrid";
@@ -6,12 +7,13 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
 import { getCachedCars } from "@/db/cached";
 
-export const metadata: Metadata = {
-  title: "Rent a car in Lahore — with driver",
-  description:
-    "Chauffeured car rental in Lahore: Civic, Corolla, Prado, Land Cruiser, Grand Cabin, Coaster and luxury cars including Rolls-Royce and Bentley. Daily rates with driver.",
-  alternates: { canonical: "/rent-a-car" },
-};
+/**
+ * The words live in src/data/pages.ts and can be overridden per page from
+ * /admin/pages, so the title and description are editable without a deploy.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/rent-a-car");
+}
 
 export const revalidate = 60;
 
