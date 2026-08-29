@@ -46,3 +46,6 @@ src/data/imageManifest.ts
 # local env
 .env.local
 .env
+
+# Local-only: connection strings while moving the database
+.env.migration
