@@ -64,8 +64,8 @@ export async function verifyCredentials(username: string, password: string) {
   return username === expectedUser && passwordOk;
 }
 
-export async function createSession() {
-  const token = await new SignJWT({ role: "admin" })
+export async function createSession(username: string) {
+  const token = await new SignJWT({ role: "admin", username })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${MAX_AGE_SECONDS}s`)
@@ -88,15 +88,33 @@ export async function destroySession() {
 
 /** True when the request carries a valid, unexpired session cookie. */
 export async function isAuthenticated() {
+  return (await readSession()) !== null;
+}
+
+/**
+ * Who is signed in, or null.
+ *
+ * The username is carried in the token because there is more than one admin
+ * account, and "change my password" has to mean the account that is actually
+ * signed in. Sessions issued before this existed have no username; they read
+ * as null and the caller falls back, rather than being logged out.
+ */
+export async function getSessionUsername() {
+  const payload = await readSession();
+  const username = payload?.username;
+  return typeof username === "string" && username ? username : null;
+}
+
+async function readSession() {
   const store = await cookies();
   const token = store.get(COOKIE)?.value;
-  if (!token) return false;
+  if (!token) return null;
 
   try {
-    await jwtVerify(token, secret());
-    return true;
+    const { payload } = await jwtVerify(token, secret());
+    return payload;
   } catch {
-    return false;
+    return null;
   }
 }
 

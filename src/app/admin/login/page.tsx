@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: Props) {
       redirect(`/admin/login?error=1${target ? `&next=${encodeURIComponent(target)}` : ""}`);
     }
 
-    await createSession();
+    await createSession(username);
     redirect(target);
   }
 

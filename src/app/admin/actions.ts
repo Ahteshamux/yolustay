@@ -11,7 +11,7 @@ import {
 } from "@/db/cached";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { isAuthenticated } from "@/lib/auth";
+import { getSessionUsername, isAuthenticated } from "@/lib/auth";
 import { getSitePage } from "@/data/pages";
 import { slugify } from "@/lib/format";
 import { hashPassword, verifyPassword, MIN_PASSWORD_LENGTH } from "@/lib/password";
@@ -419,7 +419,13 @@ export async function changePasswordAction(
 ): Promise<{ error?: string; ok?: boolean }> {
   await requireAdmin();
 
-  const username = (process.env.ADMIN_USERNAME || "admin").trim();
+  // Whoever is actually signed in — not whatever ADMIN_USERNAME happens to
+  // say. With more than one account, reading it from the environment meant
+  // every admin's "change my password" rewrote the same one account's
+  // password, locking them out of their own while quietly changing someone
+  // else's. The fallback covers sessions issued before the token carried a
+  // username, and the single-account setup the environment variables describe.
+  const username = (await getSessionUsername()) || (process.env.ADMIN_USERNAME || "admin").trim();
   const current = String(formData.get("currentPassword") ?? "");
   const next = String(formData.get("newPassword") ?? "");
   const confirm = String(formData.get("confirmPassword") ?? "");
