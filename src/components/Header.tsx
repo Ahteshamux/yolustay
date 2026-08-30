@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -27,12 +27,81 @@ export default function Header() {
     setOpenedAt(value ? pathname : null);
   };
 
+  const drawer = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
   // Lock body scroll while the drawer is open.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  /**
+   * Keyboard handling for the open drawer.
+   *
+   * The drawer covers the screen, but focus does not know that: tabbing from
+   * an open menu walked straight into the page behind it, where a sighted
+   * keyboard user could not see what was focused and a screen reader read out
+   * links that were not on screen. Escape closes, Tab cycles within the
+   * drawer, and closing puts focus back on the button that opened it rather
+   * than dropping it at the top of the document.
+   */
+  useEffect(() => {
+    if (!open) return;
+
+    const opener = toggle.current;
+    const panel = drawer.current;
+    panel?.querySelector<HTMLElement>("a, button")?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        // Move focus back before unmounting. Waiting until the cleanup runs is
+        // too late: the drawer is already gone by then, focus has fallen to
+        // <body>, and there is nothing left to ask where it had been.
+        opener?.focus();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !panel) return;
+
+      const focusable = [
+        ...panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      ].filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+
+      // The toggle sits outside the panel but is visually part of it, so it
+      // belongs in the loop — otherwise there is no way to tab to "close".
+      // It comes first: it precedes the drawer in the document, and a ring in
+      // any order but the document's wraps at the wrong element and lets
+      // focus fall through to the page behind.
+      const ring = opener ? [opener, ...focusable] : focusable;
+      const first = ring[0];
+      const last = ring[ring.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      // Reclaim focus when the drawer still had it, or when it was dropped on
+      // <body> as the panel unmounted. A link that navigated has already moved
+      // focus somewhere more useful, so leave that alone.
+      const active = document.activeElement;
+      if (!active || active === document.body || panel?.contains(active)) {
+        opener?.focus();
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   return (
@@ -87,10 +156,12 @@ export default function Header() {
             </WhatsAppButton>
 
             <button
+              ref={toggle}
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="mobile-menu"
               className="grid h-10 w-10 place-items-center rounded-full border border-line/25 md:hidden"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -105,6 +176,11 @@ export default function Header() {
       {/* Mobile drawer */}
       {open && (
         <div
+          ref={drawer}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
           // 45 sits above the sticky WhatsApp bar (40) and below the header
           // (50), so the close button stays reachable. Set as a style because
           // there is no z-45 utility and the value matters to the layering.

@@ -36,6 +36,13 @@ const canonicalHost = new URL(site.url).hostname;
 
 const nextConfig: NextConfig = {
   /*
+   * Next advertises itself in an "x-powered-by" header on every response.
+   * It tells an attacker which framework to look up known issues for and
+   * tells a visitor nothing, so it is turned off.
+   */
+  poweredByHeader: false,
+
+  /*
    * Testing on a phone means loading the dev server by its address on the
    * network rather than as localhost, and Next blocks its own dev assets
    * across origins by default. The page still renders, so it looks fine —

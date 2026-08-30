@@ -1,10 +1,15 @@
 /**
  * Wraps the build-time slug lookups.
  *
- * If the database can't be reached while building, we log loudly and
- * pre-render nothing rather than failing the whole deploy. Those pages then
- * render on first visit and are cached from there, so the site still works —
- * it just loses the head start on the first request.
+ * If the database can't be reached while building, the deploy is allowed to
+ * continue with nothing pre-rendered rather than failing outright.
+ *
+ * The warning is deliberately blunt about what that means. An earlier version
+ * said the pages "will render on first visit instead", which reads as a
+ * shrug — but a database that cannot be reached during the build is usually
+ * still unreachable a minute later when the first visitor arrives, and then
+ * those pages do not render at all, they error. Treat this as a broken deploy
+ * until proven otherwise.
  */
 export async function slugsForPrerender<T>(
   label: string,
@@ -14,9 +19,12 @@ export async function slugsForPrerender<T>(
     return await load();
   } catch (error) {
     console.warn(
-      `[build] Could not read ${label} from the database, so none were ` +
-        `pre-rendered. They will render on first visit instead.\n` +
-        `        If this is unexpected, check DATABASE_URL.\n` +
+      `[build] WARNING: could not read ${label} from the database.\n` +
+        `        No ${label} were pre-rendered. If the database is still\n` +
+        `        unreachable at run time these pages will fail for visitors,\n` +
+        `        so treat this as a broken deploy until you have checked.\n` +
+        `        Check DATABASE_URL, and that its value starts with\n` +
+        `        "postgresql://" and not with "DATABASE_URL=".\n` +
         `        ${error instanceof Error ? error.message : String(error)}`,
     );
     return [];
