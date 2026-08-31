@@ -234,7 +234,7 @@ export default async function ApartmentPage({ params }: Props) {
             </WhatsAppButton>
 
             <a
-              href="tel:+923023142826"
+              href={`tel:${site.phone}`}
               className="btn-ink mt-2.5 w-full flex items-center justify-center gap-2 !py-3.5 !text-sm"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">

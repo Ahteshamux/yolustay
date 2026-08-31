@@ -1,0 +1,115 @@
+"use client";
+
+import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+
+/**
+ * The live GA4 property. A measurement ID is public — it ships in the page
+ * source of every site that uses one — so it is kept here rather than in the
+ * host's environment settings, where forgetting it would silently mean no
+ * analytics in production and no error to notice.
+ *
+ * Production only, so local work and preview deploys do not report into the
+ * real property. NEXT_PUBLIC_GA_ID overrides it; set that to an empty string
+ * to switch reporting off for an environment.
+ */
+const GA_ID =
+  process.env.NEXT_PUBLIC_GA_ID ??
+  (process.env.NODE_ENV === "production" ? "G-MBJJQ4CLKT" : undefined);
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+/** GA4 caps every event parameter at 100 characters. */
+function clip(value: string) {
+  return value.trim().slice(0, 100);
+}
+
+/**
+ * The pre-filled WhatsApp message names the apartment or car being asked
+ * about, so it is the only thing that tells you which listing earned the
+ * enquiry. Pulled out of the wa.me link rather than passed down through
+ * every button.
+ */
+function messageFrom(href: string) {
+  try {
+    return new URL(href).searchParams.get("text") ?? "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Google Analytics, plus the click tracking that matters here.
+ *
+ * Every booking on this site starts by leaving it for WhatsApp, so a plain
+ * pageview report can never say which page earns money. Rather than wiring an
+ * onClick into each button — there are WhatsApp links in the header, the
+ * footer, the sticky mobile bar, both grids and every listing page — one
+ * delegated listener on the document catches all of them, including any added
+ * later.
+ *
+ * Reports in production only, so local work never lands in the real
+ * property.
+ */
+export default function Analytics() {
+  const pathname = usePathname();
+
+  // App Router navigations do not reload the page, so gtag's automatic
+  // pageview only ever fires for the first one.
+  useEffect(() => {
+    if (!GA_ID || !window.gtag) return;
+    window.gtag("event", "page_view", { page_path: pathname });
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!GA_ID) return;
+
+    function onClick(event: MouseEvent) {
+      const link = (event.target as HTMLElement | null)?.closest?.("a");
+      if (!link) return;
+
+      const href = link.getAttribute("href") ?? "";
+      const shared = {
+        page_path: pathname,
+        link_text: clip(link.textContent ?? ""),
+      };
+
+      if (href.startsWith("https://wa.me/")) {
+        window.gtag?.("event", "whatsapp_click", {
+          ...shared,
+          enquiry: clip(messageFrom(href)),
+        });
+      } else if (href.startsWith("tel:")) {
+        window.gtag?.("event", "phone_click", shared);
+      }
+    }
+
+    // Capture phase, so the event is recorded even where a handler further
+    // down stops it propagating.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [pathname]);
+
+  if (!GA_ID) return null;
+
+  return (
+    <>
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        strategy="afterInteractive"
+      />
+      <Script id="ga-init" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`}
+      </Script>
+    </>
+  );
+}

@@ -27,7 +27,7 @@ export default async function Footer() {
                 Message us
               </WhatsAppButton>
               <a
-                href="tel:+923023142826"
+                href={`tel:${site.phone}`}
                 className="btn-outline w-full flex items-center justify-center gap-2 !bg-transparent !text-white hover:!bg-white/10 hover:!border-white border-white/20"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -73,7 +73,7 @@ export default async function Footer() {
             <li className="text-sm text-white/60">
               <span className="mb-1 block text-white">Call Direct</span>
               <a
-                href="tel:+923023142826"
+                href={`tel:${site.phone}`}
                 className="hover:text-brand-on-dark font-semibold"
               >
                 +92 302 3142826

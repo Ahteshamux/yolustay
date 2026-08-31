@@ -76,7 +76,7 @@ export default function ContactPage() {
 
           <InfoCard title="Direct Call">
             <a
-              href="tel:+923023142826"
+              href={`tel:${site.phone}`}
               className="text-base font-bold hover:underline"
             >
               +92 302 3142826

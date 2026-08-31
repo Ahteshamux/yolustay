@@ -1,4 +1,4 @@
-import { waLink } from "@/data/site";
+import { site, waLink } from "@/data/site";
 import { WhatsAppIcon } from "./WhatsAppButton";
 
 type Props = {
@@ -30,7 +30,7 @@ export default function StickyWhatsApp({ message, label, sublabel, cta = "Book o
               </div>
               <div className="flex items-center gap-2 ml-auto shrink-0 flex-1 justify-end">
                 <a
-                  href="tel:+923023142826"
+                  href={`tel:${site.phone}`}
                   title="Call now"
                   className="btn-ink flex h-11 w-11 items-center justify-center rounded-full p-0 shrink-0"
                 >
@@ -52,7 +52,7 @@ export default function StickyWhatsApp({ message, label, sublabel, cta = "Book o
           ) : (
             <div className="flex w-full gap-2.5">
               <a
-                href="tel:+923023142826"
+                href={`tel:${site.phone}`}
                 className="btn-ink flex-1 flex items-center justify-center gap-2 !py-3 text-sm font-bold"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4">

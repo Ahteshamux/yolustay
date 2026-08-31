@@ -139,7 +139,7 @@ export default function Header() {
 
           <div className="flex items-center gap-2">
             <a
-              href="tel:+923023142826"
+              href={`tel:${site.phone}`}
               className="btn-ink !hidden !px-4 !py-2.5 md:!inline-flex gap-2 items-center"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -212,7 +212,7 @@ export default function Header() {
             </WhatsAppButton>
 
             <a
-              href="tel:+923023142826"
+              href={`tel:${site.phone}`}
               className="btn-ink mt-2 w-full flex items-center justify-center gap-2"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
