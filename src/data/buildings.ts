@@ -53,21 +53,6 @@ export const buildings: Building[] = [
     image: "/images/buildings/opus.jpg",
   },
   {
-    slug: "goldberg",
-    name: "Goldberg",
-    area: "DHA Phase 5",
-    city: "Lahore",
-    blurb: "Quiet, residential-first tower minutes from the boulevard.",
-    about:
-      "Goldberg is the calmer option in Phase 5 — fewer units per floor, a residential rather than commercial feel, and quick access to the main boulevard when you need it.",
-    nearby: [
-      "DHA Phase 5 Main Boulevard — 4 min",
-      "Y-Block Market — 6 min",
-      "Lahore Ring Road — 10 min",
-    ],
-    image: "/images/buildings/goldberg.jpg",
-  },
-  {
     slug: "zameen-aurum",
     name: "Zameen Aurum",
     area: "Gulberg",

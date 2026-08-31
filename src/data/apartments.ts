@@ -313,11 +313,10 @@ export const apartments: Apartment[] = [
     badge: "Penthouse",
   },
 
-  // ── Goldberg ───────────────────────────────────────────────────
   {
-    slug: "goldberg-quiet-studio",
+    slug: "aurum-quiet-studio",
     name: "Quiet Studio",
-    buildingSlug: "goldberg",
+    buildingSlug: "zameen-aurum",
     bedrooms: 0,
     bathrooms: 1,
     guests: 2,
@@ -326,17 +325,17 @@ export const apartments: Apartment[] = [
     priceUsd: 48,
     summary: "A calm, low-traffic studio for longer stays.",
     description:
-      "Goldberg is residential rather than commercial, so this studio stays quiet through the evening. Kitchenette, queen bed and a small balcony.",
+      "This studio stays quiet through the evening. Kitchenette, queen bed and a small balcony.",
     amenities: [...CORE, "Kitchenette", "Small balcony"],
     images: [
-      "/images/apartments/goldberg-studio-1.jpg",
-      "/images/apartments/goldberg-studio-2.jpg",
+      "/images/apartments/aurum-quiet-studio-1.jpg",
+      "/images/apartments/aurum-quiet-studio-2.jpg",
     ],
   },
   {
-    slug: "goldberg-family-2-bed",
+    slug: "aurum-family-2-bed",
     name: "Family 2 Bed",
-    buildingSlug: "goldberg",
+    buildingSlug: "zameen-aurum",
     bedrooms: 2,
     bathrooms: 2,
     guests: 5,
@@ -354,16 +353,16 @@ export const apartments: Apartment[] = [
       "Covered parking",
     ],
     images: [
-      "/images/apartments/goldberg-2bed-1.jpg",
-      "/images/apartments/goldberg-2bed-2.jpg",
-      "/images/apartments/goldberg-2bed-3.jpg",
+      "/images/apartments/aurum-family-2bed-1.jpg",
+      "/images/apartments/aurum-family-2bed-2.jpg",
+      "/images/apartments/aurum-family-2bed-3.jpg",
     ],
     featured: true,
   },
   {
-    slug: "goldberg-garden-1-bed",
+    slug: "aurum-garden-1-bed",
     name: "Garden 1 Bed",
-    buildingSlug: "goldberg",
+    buildingSlug: "zameen-aurum",
     bedrooms: 1,
     bathrooms: 1,
     guests: 2,
@@ -375,8 +374,8 @@ export const apartments: Apartment[] = [
       "On the third floor facing the internal courtyard — greenery instead of traffic. King bed, separate living area and a full kitchen.",
     amenities: [...CORE, "Full kitchen", "Courtyard view"],
     images: [
-      "/images/apartments/goldberg-1bed-1.jpg",
-      "/images/apartments/goldberg-1bed-2.jpg",
+      "/images/apartments/aurum-garden-1bed-1.jpg",
+      "/images/apartments/aurum-garden-1bed-2.jpg",
     ],
   },
 

@@ -59,6 +59,18 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      /*
+       * Three apartments were filed under a building called "Goldberg" that
+       * does not exist — a mis-hearing of Gulberg, the area Zameen Aurum
+       * stands in. The units moved to Aurum and their addresses changed with
+       * them, so the old ones are kept alive for anything already sharing
+       * them over WhatsApp.
+       */
+      ...["quiet-studio", "family-2-bed", "garden-1-bed"].map((unit) => ({
+        source: `/apartments/goldberg-${unit}`,
+        destination: `/apartments/aurum-${unit}`,
+        permanent: true,
+      })),
       {
         // 308 keeps the path, so /blog on www lands on /blog, not the home
         // page — a redirect that drops the path loses every deep link.

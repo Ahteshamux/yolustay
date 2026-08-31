@@ -6,12 +6,19 @@ export const site = {
   name: "Yolu Stay",
   tagline: "Luxury apartments in Lahore, booked on WhatsApp",
   description:
-    "Serviced apartments for nightly and monthly stays in DHA Lahore's premium towers — Penta Square, Gold Crest, Opus, Goldberg and Aurum. Plus chauffeured cars and private security.",
+    "Serviced apartments for nightly and monthly stays in DHA Lahore's premium towers — Penta Square, Gold Crest, Opus and Aurum. Plus chauffeured cars and private security.",
   city: "Lahore, Pakistan",
 
   /** Digits only, full international format, no + or spaces. */
   whatsapp: "923023142826",
   whatsappDisplay: "+92 302 314 2826",
+
+  /**
+   * The number every "Call now" button dials. The same line as WhatsApp
+   * today, but kept as its own field so a dedicated booking line can be
+   * swapped in without touching the WhatsApp links.
+   */
+  phone: "+923023142826",
 
   email: "hello@yolu.pk",
   address: "DHA Phase 5, Lahore, Punjab, Pakistan",

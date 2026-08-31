@@ -40,7 +40,7 @@ export const sitePages: SitePage[] = [
     title: "Luxury Serviced Apartments in DHA Lahore | Yolu Stay",
     absoluteTitle: true,
     description:
-      "Book serviced apartments in DHA Lahore — Penta Square, Gold Crest, Opus, Goldberg & Aurum. Nightly & monthly stays from PKR 13,499. Daily housekeeping, backup power & 24/7 security. Book on WhatsApp.",
+      "Book serviced apartments in DHA Lahore — Penta Square, Gold Crest, Opus & Aurum. Nightly & monthly stays from PKR 13,499. Daily housekeeping, backup power & 24/7 security. Book on WhatsApp.",
   },
   {
     key: "apartments",
@@ -58,7 +58,7 @@ export const sitePages: SitePage[] = [
     note: "The index of towers. Each tower has its own SEO under Buildings.",
     title: "Buildings we host in — DHA Lahore",
     description:
-      "Penta Square, Gold Crest, Opus, Goldberg and Aurum — the five DHA Lahore towers where Yolu manages serviced apartments.",
+      "Penta Square, Gold Crest, Opus and Aurum — the DHA and Gulberg towers where Yolu manages serviced apartments.",
   },
   {
     key: "rent-a-car",
