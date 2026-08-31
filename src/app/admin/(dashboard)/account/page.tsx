@@ -1,10 +1,14 @@
 import PasswordForm from "@/components/admin/PasswordForm";
+import { getSessionUsername } from "@/lib/auth";
 
 export const metadata = { title: "Account" };
 export const dynamic = "force-dynamic";
 
-export default function AccountPage() {
-  const username = (process.env.ADMIN_USERNAME || "admin").trim();
+export default async function AccountPage() {
+  // Whoever holds this session, not whatever ADMIN_USERNAME happens to say.
+  // With more than one account those are different people, and the page would
+  // otherwise tell the second user they are the first.
+  const username = (await getSessionUsername()) ?? "admin";
 
   return (
     <>

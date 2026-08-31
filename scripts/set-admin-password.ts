@@ -1,7 +1,8 @@
 /**
  * Sets the admin password directly in the database.
  *
- *   npm run admin:password
+ *   npm run admin:password            → the default account
+ *   npm run admin:password nageen     → creates or updates that one
  *
  * This is the only step that ever needs a terminal. Afterwards the password
  * is changed from the admin panel itself — no environment variable, no
@@ -16,7 +17,10 @@ import { setAdminPassword } from "@/db/queries";
 import { hashPassword, MIN_PASSWORD_LENGTH } from "@/lib/password";
 
 async function main() {
-  const username = process.env.ADMIN_USERNAME?.trim() || "admin";
+  // `npm run admin:password someone` creates or updates that account.
+  // Without a name it falls back to ADMIN_USERNAME, then to "admin".
+  const username =
+    process.argv[2]?.trim() || process.env.ADMIN_USERNAME?.trim() || "admin";
 
   // A terminal keeps stdin open between prompts; a pipe does not, so reading
   // it whole is the only way `echo pass | npm run admin:password` can work.
