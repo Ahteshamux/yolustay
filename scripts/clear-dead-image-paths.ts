@@ -14,6 +14,14 @@
  * Only local paths are touched. Anything uploaded through the admin is a
  * remote URL and is left alone.
  *
+ * NOTE — the site will not change until the cache is flushed.
+ *
+ * Pages read through unstable_cache with a one-hour life, and the tag is only
+ * invalidated by the admin's save actions. A script writing straight to the
+ * database is invisible to that, so the old data keeps serving for up to an
+ * hour. To apply it now: open any listing in /admin, press Save, and the tag
+ * is refreshed. A redeploy does it too.
+ *
  *   npx tsx --env-file-if-exists=.env.local scripts/clear-dead-image-paths.ts
  */
 import { existsSync } from "node:fs";
