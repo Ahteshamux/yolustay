@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCachedPostBySlug, getCachedPosts } from "@/db/cached";
+import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
   postDefaults,
   resolveH1,
+  resolveImageAlt,
   resolveSeoDescription,
   resolveTitleMetadata,
 } from "@/lib/seo";
@@ -41,7 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedAt
         ? new Date(post.publishedAt).toISOString()
         : undefined,
+      // Without this a shared link is a wall of text. WhatsApp is where these
+      // get passed around, so the cover earns its keep here more than anywhere.
+      images: post.coverImage ? [post.coverImage] : undefined,
     },
+    twitter: post.coverImage
+      ? { card: "summary_large_image", images: [post.coverImage] }
+      : undefined,
   };
 }
 
@@ -80,9 +88,20 @@ export default async function BlogPostPage({ params }: Props) {
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink/60 sm:text-lg">{post.excerpt}</p>
 
+        {post.coverImage && (
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-card bg-ink-2">
+            <SmartImage
+              src={post.coverImage}
+              alt={resolveImageAlt(post, 0, post.title)}
+              sizes="(max-width: 768px) 100vw, 768px"
+              priority
+            />
+          </div>
+        )}
+
         {/*
-          Post bodies are written as HTML in src/data/blog.ts. Keep the markup
-          simple — h2, h3, p, ul, ol, blockquote, a — and the styles below
+          Post bodies are HTML, written in the admin. Keep the markup simple —
+          h2, h3, p, ul, ol, blockquote, a, figure/img — and the styles below
           handle the rest.
         */}
         <div
@@ -92,7 +111,9 @@ export default async function BlogPostPage({ params }: Props) {
                      [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-ink
                      [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink
                      [&_li]:mb-1.5 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-5
-                     [&_p]:mt-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5"
+                     [&_p]:mt-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5
+                     [&_figure]:my-8 [&_figcaption]:mt-2 [&_figcaption]:text-sm [&_figcaption]:text-ink/50
+                     [&_img]:w-full [&_img]:rounded-card [&_img]:bg-paper-2"
           dangerouslySetInnerHTML={{ __html: post.body ?? "" }}
         />
 
@@ -156,6 +177,7 @@ export default async function BlogPostPage({ params }: Props) {
             "@type": "BlogPosting",
             headline: post.title,
             description: post.excerpt,
+            image: post.coverImage ? [post.coverImage] : undefined,
             datePublished: post.publishedAt
               ? new Date(post.publishedAt).toISOString()
               : undefined,

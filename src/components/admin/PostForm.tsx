@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { savePostAction } from "@/app/admin/actions";
 import type { PostRow } from "@/db/schema";
 import { postDefaults } from "@/lib/seo";
 import { Area, Card, Field, Select, Text } from "./Fields";
+import BlogImages from "./BlogImages";
 import SeoCard from "./SeoCard";
 
 export default function PostForm({ post }: { post?: PostRow }) {
@@ -17,6 +18,27 @@ export default function PostForm({ post }: { post?: PostRow }) {
   const [title, setTitle] = useState(post?.title ?? "");
   const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
   const [coverImage, setCoverImage] = useState(post?.coverImage ?? "");
+
+  // Controlled so an uploaded image can be dropped in at the cursor.
+  const [body, setBody] = useState(post?.body ?? "");
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+
+  /** Inserts markup where the cursor is, or at the end if the box isn't focused. */
+  function insertIntoBody(html: string) {
+    const field = bodyRef.current;
+    const at = field ? field.selectionStart : body.length;
+    const next = body.slice(0, at) + html + body.slice(at);
+    setBody(next);
+
+    // Put the caret after what was just inserted, so a second insert doesn't
+    // land back at the top of the post.
+    requestAnimationFrame(() => {
+      if (!field) return;
+      field.focus();
+      const to = at + html.length;
+      field.setSelectionRange(to, to);
+    });
+  }
 
   const defaults = postDefaults({ title, excerpt });
 
@@ -53,14 +75,28 @@ export default function PostForm({ post }: { post?: PostRow }) {
             label="Body"
             hint="Simple HTML: <h2>, <h3>, <p>, <ul><li>, <blockquote>, <a href>."
           >
-            <Area
+            <textarea
+              ref={bodyRef}
               name="body"
               rows={22}
-              defaultValue={post?.body}
-              className="font-mono text-[13px]"
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
               placeholder={"<p>Open with the specific problem…</p>\n\n<h2>A section heading</h2>\n<p>…</p>"}
+              className="w-full rounded-xl border border-line/25 bg-white p-3 font-mono text-[13px]
+                         leading-relaxed focus:border-ink focus:outline-none"
             />
           </Field>
+        </Card>
+
+        <Card
+          title="Images"
+          description="The cover, plus anything you want inside the post."
+        >
+          <BlogImages
+            coverImage={coverImage}
+            onCoverChange={setCoverImage}
+            onInsert={insertIntoBody}
+          />
         </Card>
 
         <SeoCard
@@ -105,16 +141,8 @@ export default function PostForm({ post }: { post?: PostRow }) {
             value={post?.publishedAt ? new Date(post.publishedAt).toISOString() : ""}
           />
 
-          <Field label="Cover image URL" hint="Optional. Its alt text is in the SEO card.">
-            <input
-              name="coverImage"
-              type="text"
-              value={coverImage}
-              onChange={(e) => setCoverImage(e.target.value)}
-              className="h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm
-                         focus:border-ink focus:outline-none"
-            />
-          </Field>
+          {/* Submitted for real; the picker below sets it. */}
+          <input type="hidden" name="coverImage" value={coverImage} />
 
           {state?.error && (
             <p

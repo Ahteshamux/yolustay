@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
+import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
@@ -34,9 +35,21 @@ export default async function BlogPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col rounded-card border border-line/15 bg-white p-6 transition
+                className="group flex flex-col overflow-hidden rounded-card border border-line/15 bg-white transition
                            hover:-translate-y-0.5 hover:border-line/30 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.18)]"
               >
+                {post.coverImage && (
+                  <div className="relative aspect-[16/9] overflow-hidden bg-ink-2">
+                    <SmartImage
+                      src={post.coverImage}
+                      alt=""
+                      sizes="(max-width: 640px) 90vw, 33vw"
+                      className="transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-1 flex-col p-6">
                 {post.publishedAt && (
                   <time
                     dateTime={new Date(post.publishedAt).toISOString()}
@@ -65,6 +78,7 @@ export default async function BlogPage() {
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>
                 </span>
+                </div>
               </Link>
             ))}
           </div>
