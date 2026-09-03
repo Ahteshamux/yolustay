@@ -66,7 +66,7 @@ export default function ContactPage() {
             <a
               href={`https://wa.me/${site.whatsapp}`}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               className="text-base font-bold hover:underline"
             >
               {site.whatsappDisplay}

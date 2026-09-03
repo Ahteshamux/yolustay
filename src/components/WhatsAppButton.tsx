@@ -30,7 +30,7 @@ export default function WhatsAppButton({
     <a
       href={waLink(message)}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener noreferrer nofollow"
       className={`${cls} ${className}`}
     >
       <WhatsAppIcon />

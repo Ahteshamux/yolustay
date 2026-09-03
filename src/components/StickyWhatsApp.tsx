@@ -41,7 +41,7 @@ export default function StickyWhatsApp({ message, label, sublabel, cta = "Book o
                 <a
                   href={waLink(message)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="btn-whatsapp flex-1 max-w-[180px] whitespace-nowrap !py-2.5 !px-3 text-sm font-bold justify-center"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
@@ -63,7 +63,7 @@ export default function StickyWhatsApp({ message, label, sublabel, cta = "Book o
               <a
                 href={waLink(message)}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="btn-whatsapp flex-1 flex items-center justify-center gap-2 !py-3 text-sm font-bold"
               >
                 <WhatsAppIcon className="h-4 w-4" />

@@ -64,7 +64,7 @@ export default async function Footer() {
               <a
                 href={`https://wa.me/${site.whatsapp}`}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="hover:text-brand-on-dark"
               >
                 {site.whatsappDisplay}

@@ -55,6 +55,12 @@ const nextConfig: NextConfig = {
   // Local verification runs against a single-connection test database.
   // Unset in normal use, so builds stay parallel.
   ...(process.env.BUILD_SINGLE_WORKER ? { experimental: { cpus: 1 } } : {}),
+  // The database is in Sydney and the build is not, so a page render is a
+  // handful of cross-region round trips. Sixty seconds is Next's default and
+  // was tight enough that pages failed and retried on a slow link, which reads
+  // as a broken build when it is only a slow one.
+  staticPageGenerationTimeout: 180,
+
   images: { remotePatterns },
 
   async redirects() {

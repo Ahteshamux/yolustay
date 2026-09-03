@@ -25,16 +25,32 @@ function createClient() {
     );
   }
 
-  // With one connection, a single stalled query blocks every request behind
-  // it, with no way out but a restart — and during a build, where several
-  // workers each render pages making a handful of queries, they simply queue
-  // until the page times out. A few each, still well inside the database's
-  // limit with every worker running.
+  // At run time a single connection would mean one stalled query blocks every
+  // request behind it, so the server keeps a few.
+  //
+  // The build is the opposite case. Next runs one worker per core and each
+  // gets its own pool, so three apiece was over twenty connections against
+  // Supabase's transaction pooler. Past its limit the pooler does not refuse
+  // the connection, it accepts and then holds the query waiting for a free
+  // server slot — which no client timeout covers, so pages sat there until
+  // Next gave up at sixty seconds and retried them. Reads are cached per
+  // worker and each page needs a handful, so one connection each is plenty
+  // and keeps the total comfortably inside the limit.
   const isBuild = process.env.NEXT_PHASE === "phase-production-build";
-  const max = Number(process.env.PG_MAX) || (isBuild ? 3 : 5);
+  const max = Number(process.env.PG_MAX) || (isBuild ? 1 : 5);
 
   return postgres(url, {
     max,
+    /*
+     * Set DB_LOG=1 to print every statement with its timing.
+     *
+     * Worth having permanently: the reads are cached, and the only way to tell
+     * whether a cache is actually being hit is to count what reaches the
+     * database. Off unless asked for, so it costs nothing in production.
+     */
+    debug: process.env.DB_LOG
+      ? (_conn, query) => console.log("[sql]", query.replace(/\s+/g, " ").slice(0, 80))
+      : undefined,
     // Required by Supabase's transaction pooler (port 6543).
     prepare: false,
     // Without these a connection that dies quietly — pooler timeout, NAT drop,
