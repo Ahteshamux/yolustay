@@ -10,9 +10,9 @@ export const buildings: Building[] = [
     name: "Penta Square",
     area: "DHA Phase 5",
     city: "Lahore",
-    blurb: "Lahore's landmark mixed-use tower — apartments above the mall.",
+    blurb: "Apartments in DHA Phase 5, in the residential blocks beside the mall.",
     about:
-      "Penta Square sits at the heart of DHA Phase 5 with retail, dining and offices under the same roof. Our apartments here are on the upper residential floors, away from the mall traffic, with 24/7 reception, lift access and covered parking.",
+      "Penta Square is a complex rather than a single tower. Block A is the main sixteen-storey residential building over three basements, Blocks C to F are lower residential blocks, and Block B holds the mall. Our apartments are on the upper residential floors, away from the mall traffic, with reception, lift access and covered parking.",
     nearby: [
       "Penta Square Mall — same building",
       "DHA Phase 5 Main Boulevard — 2 min",
@@ -28,7 +28,7 @@ export const buildings: Building[] = [
     city: "Lahore",
     blurb: "Serviced apartments above Gold Crest Mall in DHA Phase 4.",
     about:
-      "Gold Crest Mall & Residency is one of DHA's most recognised addresses. The residency floors offer studio to three-bedroom layouts with hotel-style service, a food court downstairs and direct access to the mall.",
+      "Gold Crest Mall & Residency runs to fourteen floors above ground over four basements, with the apartments on floors five to fourteen. Layouts go from studio to three-bedroom, and the mall sits directly below, so shops and food do not involve going outside.",
     nearby: [
       "Gold Crest Mall — same building",
       "DHA Phase 4 commercial area — 3 min",
@@ -42,9 +42,9 @@ export const buildings: Building[] = [
     name: "Opus",
     area: "Gulberg",
     city: "Lahore",
-    blurb: "Contemporary high-rise living in the middle of Gulberg.",
+    blurb: "One, two and three-bedroom apartments in Gulberg.",
     about:
-      "Opus is a modern residential tower built for long and short stays alike. Expect floor-to-ceiling glazing, a residents' gym, backup power and secure basement parking — a short drive from Gulberg's Main Boulevard.",
+      "The Opus Luxury Residences runs from ground to ninth floor with underground parking, a short drive from Gulberg's Main Boulevard. The building was planned without studios: layouts start at one-bedroom and go to three, with backup power and secure basement parking.",
     nearby: [
       "Main Boulevard Gulberg",
       "Liberty Market",
@@ -57,9 +57,9 @@ export const buildings: Building[] = [
     name: "Zameen Aurum",
     area: "Gulberg",
     city: "Lahore",
-    blurb: "Boutique apartments with concierge and rooftop access.",
+    blurb: "Serviced apartments in Gulberg, minutes from Main Boulevard.",
     about:
-      "Zameen Aurum is a smaller boutique building with a concierge desk, rooftop terrace and a handful of premium units per floor — our pick for guests who want privacy over scale, close to Gulberg's commercial strip.",
+      "Zameen Aurum stands fifteen levels in all, eleven floors above ground over three basements, a few minutes from Main Boulevard and Liberty Market with Gaddafi Stadium a short drive away. Layouts run from studio to three-bedroom, with reception, lifts, backup power and basement parking.",
     nearby: [
       "Main Boulevard Gulberg",
       "Liberty Market",
@@ -87,9 +87,9 @@ export const buildings: Building[] = [
     name: "Park House",
     area: "Gulberg",
     city: "Lahore",
-    blurb: "Quiet, residential-first apartments in Gulberg.",
+    blurb: "Studios and one-bedrooms in Gulberg, minutes from Main Boulevard.",
     about:
-      "Park House is the calmer choice in Gulberg — fewer units per floor and a residential feel, while still being minutes from the Main Boulevard when you need to be out and about.",
+      "ParkHouse runs to nine levels, six floors above ground over two basements, minutes from Main Boulevard and Liberty Market. It was built as studios and one-bedrooms only, so the apartments are compact by design rather than by subdivision.",
     nearby: [
       "Main Boulevard Gulberg",
       "Liberty Market",

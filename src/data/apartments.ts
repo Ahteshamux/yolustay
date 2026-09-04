@@ -1,5 +1,11 @@
 import type { Apartment } from "./types";
 
+/*
+ * Never list a swimming pool, spa, sauna or gym here or in any building.
+ * The towers have them; short-stay guests do not get access to them. An
+ * amenity a guest cannot use is not a selling point, it is a complaint at
+ * check-in, and four Opus listings promised exactly that until it was found.
+ */
 const CORE = [
   "High-speed Wi-Fi",
   "Smart TV with Netflix",
@@ -224,8 +230,8 @@ export const apartments: Apartment[] = [
     priceUsd: 57,
     summary: "Floor-to-ceiling glass and a view over Phase 6.",
     description:
-      "A bright studio on a high floor with full-height glazing, blackout blinds and a compact kitchenette. Gym access is included with every Opus booking.",
-    amenities: [...CORE, "Kitchenette", "Gym access", "Blackout blinds"],
+      "A bright studio on a high floor with blackout blinds and a compact kitchenette, set up for one or two people staying a while.",
+    amenities: [...CORE, "Kitchenette", "Blackout blinds"],
     images: [
       "/images/apartments/opus-studio-1.jpg",
       "/images/apartments/opus-studio-2.jpg",
@@ -241,14 +247,13 @@ export const apartments: Apartment[] = [
     area: 900,
     pricePkr: 19_499,
     priceUsd: 70,
-    summary: "Modern one-bedroom with gym and pool access.",
+    summary: "Modern one-bedroom set up for longer stays, with a desk and in-unit laundry.",
     description:
-      "Designed for longer stays: proper desk, fast Wi-Fi, full kitchen and in-unit laundry. Residents' gym and pool included.",
+      "Designed for longer stays: proper desk, fast Wi-Fi, full kitchen and in-unit laundry.",
     amenities: [
       ...CORE,
       "Full kitchen",
       "In-unit laundry",
-      "Gym & pool access",
       "Work desk",
     ],
     images: [
@@ -275,7 +280,6 @@ export const apartments: Apartment[] = [
       ...CORE,
       "Island kitchen",
       "Two ensuite bathrooms",
-      "Gym & pool access",
       "Basement parking",
     ],
     images: [
@@ -301,7 +305,6 @@ export const apartments: Apartment[] = [
       "Private terrace",
       "Island kitchen",
       "Washing machine & dryer",
-      "Gym & pool access",
       "2 parking bays",
     ],
     images: [
