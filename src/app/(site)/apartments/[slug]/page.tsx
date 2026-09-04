@@ -160,26 +160,36 @@ export default async function ApartmentPage({ params }: Props) {
             <Spec label="Area" value={`${apartment.area.toLocaleString()} sq ft`} />
           </dl>
 
-          <section className="mt-10">
-            <h2 className="text-xl font-bold">About this apartment</h2>
-            <p className="mt-3 leading-relaxed text-ink/70">{apartment.description}</p>
-          </section>
+          {/*
+            Both sections are dropped when they have nothing in them. A heading
+            reading "About this apartment" with an empty space under it is worse
+            than no heading: a visitor reads it as a broken page, and a crawler
+            counts the words on it, of which there are none.
+          */}
+          {apartment.description.trim() && (
+            <section className="mt-10">
+              <h2 className="text-xl font-bold">About this apartment</h2>
+              <p className="mt-3 leading-relaxed text-ink/70">{apartment.description}</p>
+            </section>
+          )}
 
-          <section className="mt-10">
-            <h2 className="text-xl font-bold">What’s included</h2>
-            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-              {apartment.amenities.map((a) => (
-                <li key={a} className="flex items-center gap-2.5 text-sm text-ink/75">
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand">
-                    <svg viewBox="0 0 24 24" className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="3.5">
-                      <path d="m5 13 4 4L19 7" />
-                    </svg>
-                  </span>
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </section>
+          {apartment.amenities.length > 0 && (
+            <section className="mt-10">
+              <h2 className="text-xl font-bold">What’s included</h2>
+              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {apartment.amenities.map((a) => (
+                  <li key={a} className="flex items-center gap-2.5 text-sm text-ink/75">
+                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand">
+                      <svg viewBox="0 0 24 24" className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="3.5">
+                        <path d="m5 13 4 4L19 7" />
+                      </svg>
+                    </span>
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {building && (
             <section className="mt-10 rounded-card border border-line/15 bg-paper-2 p-6">
@@ -291,24 +301,65 @@ export default async function ApartmentPage({ params }: Props) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Apartment",
-            name: apartment.name,
-            description: apartment.description,
-            numberOfBedrooms: apartment.bedrooms,
-            numberOfBathroomsTotal: apartment.bathrooms,
-            occupancy: { "@type": "QuantitativeValue", maxValue: apartment.guests },
-            floorSize: {
-              "@type": "QuantitativeValue",
-              value: apartment.area,
-              unitCode: "FTK",
-            },
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Lahore",
-              addressRegion: "Punjab",
-              addressCountry: "PK",
-              streetAddress: building ? `${building.name}, ${building.area}` : undefined,
-            },
+            /*
+             * The accommodation and what it costs are two separate things in
+             * schema.org — Apartment describes a place and has no price, so a
+             * nightly rate can only be stated by an Offer that points back at
+             * it. Hence the graph rather than one node.
+             */
+            "@graph": [
+              {
+                "@type": "Apartment",
+                "@id": `${site.url}/apartments/${apartment.slug}#accommodation`,
+                name: apartment.name,
+                description: apartment.description,
+                numberOfBedrooms: apartment.bedrooms,
+                numberOfBathroomsTotal: apartment.bathrooms,
+                occupancy: { "@type": "QuantitativeValue", maxValue: apartment.guests },
+                floorSize: {
+                  "@type": "QuantitativeValue",
+                  value: apartment.area,
+                  unitCode: "FTK",
+                },
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Lahore",
+                  addressRegion: "Punjab",
+                  addressCountry: "PK",
+                  streetAddress: building ? `${building.name}, ${building.area}` : undefined,
+                },
+              },
+              {
+                "@type": "Offer",
+                itemOffered: { "@id": `${site.url}/apartments/${apartment.slug}#accommodation` },
+                url: `${site.url}/apartments/${apartment.slug}`,
+                price: apartment.pricePkr,
+                priceCurrency: "PKR",
+                /*
+                 * Stated per night rather than as a flat number, so nothing
+                 * reading this can mistake a nightly rate for the whole cost
+                 * of a stay. No availability is claimed — bookings are
+                 * arranged by phone and the site does not know a calendar.
+                 */
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  price: apartment.pricePkr,
+                  priceCurrency: "PKR",
+                  unitCode: "DAY",
+                  referenceQuantity: {
+                    "@type": "QuantitativeValue",
+                    value: 1,
+                    unitCode: "DAY",
+                  },
+                },
+                seller: {
+                  "@type": "LodgingBusiness",
+                  name: site.name,
+                  url: site.url,
+                  telephone: site.phone,
+                },
+              },
+            ],
           }),
         }}
       />
