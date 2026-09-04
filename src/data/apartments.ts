@@ -1,10 +1,14 @@
 import type { Apartment } from "./types";
 
 /*
- * Never list a swimming pool, spa, sauna or gym here or in any building.
- * The towers have them; short-stay guests do not get access to them. An
+ * Never list a swimming pool, cinema, spa, sauna or gym here or in any
+ * building. The towers have them; short-stay guests do not get access. An
  * amenity a guest cannot use is not a selling point, it is a complaint at
- * check-in, and four Opus listings promised exactly that until it was found.
+ * check-in, and eight listings promised exactly that until it was found.
+ *
+ * One exception, and it needs its qualifier: guests at Gold Crest can use
+ * Oxygym, but they pay Oxygym directly. It is not part of the stay, so never
+ * write it as though it is included.
  */
 const CORE = [
   "High-speed Wi-Fi",
