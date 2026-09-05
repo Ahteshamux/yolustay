@@ -27,56 +27,6 @@ const CORE = [
 export const apartments: Apartment[] = [
   // ── Penta Square ───────────────────────────────────────────────
   {
-    slug: "penta-studio-suite",
-    name: "Studio Suite",
-    buildingSlug: "penta-square",
-    bedrooms: 0,
-    bathrooms: 1,
-    guests: 2,
-    area: 520,
-    pricePkr: 17_499,
-    priceUsd: 62,
-    summary: "Compact studio with a full kitchenette and mall access below.",
-    description:
-      "A well-proportioned studio designed for solo travellers and couples. Queen bed, dedicated work desk, kitchenette with induction hob and fridge, and a walk-in shower. Reception is staffed around the clock and the mall sits directly downstairs.",
-    amenities: [...CORE, "Kitchenette", "Work desk", "Elevator access"],
-    images: [
-      "/images/apartments/penta-studio-1.jpg",
-      "/images/apartments/penta-studio-2.jpg",
-      "/images/apartments/penta-studio-3.jpg",
-    ],
-    featured: true,
-  },
-  {
-    slug: "penta-duplex-2-bed",
-    name: "Duplex 2 Bed Apartment",
-    buildingSlug: "penta-square",
-    bedrooms: 2,
-    bathrooms: 2,
-    guests: 5,
-    area: 1_450,
-    pricePkr: 27_999,
-    priceUsd: 100,
-    summary: "Two-floor duplex with a double-height living room.",
-    description:
-      "Our most requested Penta Square unit. Living and dining downstairs with a full kitchen, two bedrooms upstairs each with an ensuite. Ideal for families or two couples travelling together.",
-    amenities: [
-      ...CORE,
-      "Full kitchen",
-      "Washing machine",
-      "Two ensuite bathrooms",
-      "Balcony",
-      "Covered parking",
-    ],
-    images: [
-      "/images/apartments/penta-duplex-1.jpg",
-      "/images/apartments/penta-duplex-2.jpg",
-      "/images/apartments/penta-duplex-3.jpg",
-    ],
-    featured: true,
-    badge: "Most booked",
-  },
-  {
     slug: "penta-platinum-3-bed",
     name: "Platinum 3 Bed Apartment",
     buildingSlug: "penta-square",
@@ -125,6 +75,60 @@ export const apartments: Apartment[] = [
   },
 
   // ── Gold Crest ─────────────────────────────────────────────────
+  {
+    // Corrected from a Penta Square listing on 5 Sep 2026 — the unit is at
+    // Gold Crest, and the old penta-* address now redirects (next.config.ts).
+    slug: "gold-crest-studio-suite",
+    name: "Studio Suite",
+    buildingSlug: "gold-crest",
+    bedrooms: 0,
+    bathrooms: 1,
+    guests: 2,
+    area: 520,
+    pricePkr: 17_499,
+    priceUsd: 62,
+    summary: "Compact studio with a full kitchenette and mall access below.",
+    description:
+      "A well-proportioned studio designed for solo travellers and couples. Queen bed, dedicated work desk, kitchenette with induction hob and fridge, and a walk-in shower. Reception is staffed around the clock and the mall sits directly downstairs.",
+    amenities: [...CORE, "Kitchenette", "Work desk", "Elevator access"],
+    images: [
+      "/images/apartments/gold-crest-studio-suite-1.jpg",
+      "/images/apartments/gold-crest-studio-suite-2.jpg",
+      "/images/apartments/gold-crest-studio-suite-3.jpg",
+    ],
+    featured: true,
+  },
+  {
+    // Same correction as above — was penta-duplex-2-bed. The description used
+    // to name Penta Square outright; fixed along with the slug.
+    slug: "gold-crest-duplex-2-bed",
+    name: "Duplex 2 Bed Apartment",
+    buildingSlug: "gold-crest",
+    bedrooms: 2,
+    bathrooms: 2,
+    guests: 5,
+    area: 1_450,
+    pricePkr: 27_999,
+    priceUsd: 100,
+    summary: "Two-floor duplex with a double-height living room.",
+    description:
+      "Our most requested Gold Crest unit. Living and dining downstairs with a full kitchen, two bedrooms upstairs each with an ensuite. Ideal for families or two couples travelling together.",
+    amenities: [
+      ...CORE,
+      "Full kitchen",
+      "Washing machine",
+      "Two ensuite bathrooms",
+      "Balcony",
+      "Covered parking",
+    ],
+    images: [
+      "/images/apartments/gold-crest-duplex-2-bed-1.jpg",
+      "/images/apartments/gold-crest-duplex-2-bed-2.jpg",
+      "/images/apartments/gold-crest-duplex-2-bed-3.jpg",
+    ],
+    featured: true,
+    badge: "Most booked",
+  },
   {
     slug: "goldcrest-heritage-studio",
     name: "Heritage Studio Suite",

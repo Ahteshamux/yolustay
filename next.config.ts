@@ -77,6 +77,21 @@ const nextConfig: NextConfig = {
         destination: `/apartments/aurum-${unit}`,
         permanent: true,
       })),
+      /*
+       * Two apartments were corrected in the admin panel from Penta Square to
+       * Gold Crest — the name and buildingSlug both changed — but the slug
+       * stayed on the old address, so the URL still named the wrong tower.
+       */
+      {
+        source: "/apartments/penta-studio-suite",
+        destination: "/apartments/gold-crest-studio-suite",
+        permanent: true,
+      },
+      {
+        source: "/apartments/penta-duplex-2-bed",
+        destination: "/apartments/gold-crest-duplex-2-bed",
+        permanent: true,
+      },
       {
         // 308 keeps the path, so /blog on www lands on /blog, not the home
         // page — a redirect that drops the path loses every deep link.
