@@ -243,7 +243,10 @@ function readApartmentForm(formData: FormData) {
     images,
     featured: formData.get("featured") === "on",
     badge: String(formData.get("badge") ?? "").trim() || null,
-    published: formData.get("published") === "on",
+    // "Save as draft" overrides the Published toggle. A draft is simply an
+    // unpublished listing: invisible to visitors and to search engines, but
+    // sitting in the admin waiting for the copy to be written.
+    published: formData.get("intent") === "draft" ? false : formData.get("published") === "on",
     sortOrder: formData.get("sortOrder") || 0,
     ...readSeoForm(formData, images.length),
   });
@@ -290,7 +293,11 @@ export async function saveApartmentAction(
   }
 
   revalidateApartment(parsed.data.slug, parsed.data.buildingSlug);
-  redirect("/admin/apartments?saved=1");
+  redirect(
+    formData.get("intent") === "draft"
+      ? "/admin/apartments?draft=1"
+      : "/admin/apartments?saved=1",
+  );
 }
 
 export async function deleteApartmentAction(formData: FormData) {

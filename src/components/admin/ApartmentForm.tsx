@@ -196,9 +196,17 @@ export default function ApartmentForm({
           </p>
         )}
 
-        <div className="flex gap-3">
+        <div className="grid gap-3">
           <SubmitButton isEdit={Boolean(apartment)} />
-          <Link href="/admin/apartments" className="btn-outline">
+
+          {/*
+            Enough to save a listing with only a name and a building, so the
+            copy can be written afterwards rather than in one sitting. It
+            ignores the Published toggle on purpose: a draft is never live.
+          */}
+          <DraftButton />
+
+          <Link href="/admin/apartments" className="btn-outline text-center">
             Cancel
           </Link>
         </div>
@@ -210,8 +218,23 @@ export default function ApartmentForm({
 function SubmitButton({ isEdit }: { isEdit: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="btn-brand flex-1 !py-3.5 disabled:opacity-60">
+    <button type="submit" disabled={pending} className="btn-brand w-full !py-3.5 disabled:opacity-60">
       {pending ? "Saving…" : isEdit ? "Save changes" : "Add apartment"}
+    </button>
+  );
+}
+
+function DraftButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      name="intent"
+      value="draft"
+      disabled={pending}
+      className="btn-outline w-full !py-3.5 disabled:opacity-60"
+    >
+      {pending ? "Saving…" : "Save as draft"}
     </button>
   );
 }

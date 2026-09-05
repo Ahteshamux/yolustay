@@ -8,10 +8,10 @@ import { getCachedBuildings } from "@/db/cached";
 export const metadata = { title: "Apartments" };
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ saved?: string; deleted?: string }> };
+type Props = { searchParams: Promise<{ saved?: string; deleted?: string; draft?: string }> };
 
 export default async function AdminApartmentsPage({ searchParams }: Props) {
-  const { saved, deleted } = await searchParams;
+  const { saved, deleted, draft } = await searchParams;
   const [rows, buildings] = await Promise.all([getAllApartments(), getCachedBuildings()]);
 
   return (
@@ -29,6 +29,11 @@ export default async function AdminApartmentsPage({ searchParams }: Props) {
       </div>
 
       {saved && <Notice>Apartment saved. The site has been updated.</Notice>}
+      {draft && (
+        <Notice>
+          Saved as a draft. It is not on the site — publish it when the copy is written.
+        </Notice>
+      )}
       {deleted && <Notice>Apartment deleted.</Notice>}
 
       {rows.length === 0 ? (
