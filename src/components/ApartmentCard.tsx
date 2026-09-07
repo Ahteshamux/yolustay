@@ -50,13 +50,20 @@ export default function ApartmentCard({
         </p>
 
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 text-xs font-medium text-ink/70">
-          <Spec>{bedroomLabel(apartment.bedrooms)}</Spec>
-          <Dot />
-          <Spec>{apartment.bathrooms} bath</Spec>
-          <Dot />
-          <Spec>{apartment.guests} guests</Spec>
-          <Dot />
-          <Spec>{apartment.area.toLocaleString()} sq ft</Spec>
+          {[
+            bedroomLabel(apartment.bedrooms),
+            `${apartment.bathrooms} bath`,
+            `${apartment.guests} guests`,
+            // Floor area isn't recorded for every listing yet. Showing
+            // "0 sq ft" reads as broken, not as an honest gap, so the spec
+            // is left out entirely rather than printing a false number.
+            ...(apartment.area > 0 ? [`${apartment.area.toLocaleString()} sq ft`] : []),
+          ].map((spec, i) => (
+            <span key={spec} className="contents">
+              {i > 0 && <Dot />}
+              <Spec>{spec}</Spec>
+            </span>
+          ))}
         </div>
       </div>
     </Link>

@@ -157,7 +157,12 @@ export default async function ApartmentPage({ params }: Props) {
             <Spec label="Bedrooms" value={bedroomLabel(apartment.bedrooms)} />
             <Spec label="Bathrooms" value={`${apartment.bathrooms}`} />
             <Spec label="Sleeps" value={`${apartment.guests} guests`} />
-            <Spec label="Area" value={`${apartment.area.toLocaleString()} sq ft`} />
+            {/* Floor area isn't recorded for every listing yet — "0 sq ft"
+                reads as a broken page, not an honest gap, so the tile is
+                left out entirely rather than printing a false number. */}
+            {apartment.area > 0 && (
+              <Spec label="Area" value={`${apartment.area.toLocaleString()} sq ft`} />
+            )}
           </dl>
 
           {/*
@@ -316,11 +321,17 @@ export default async function ApartmentPage({ params }: Props) {
                 numberOfBedrooms: apartment.bedrooms,
                 numberOfBathroomsTotal: apartment.bathrooms,
                 occupancy: { "@type": "QuantitativeValue", maxValue: apartment.guests },
-                floorSize: {
-                  "@type": "QuantitativeValue",
-                  value: apartment.area,
-                  unitCode: "FTK",
-                },
+                // Omitted rather than sent as 0 when floor area isn't
+                // recorded — a floorSize of zero is false data, not a gap.
+                ...(apartment.area > 0
+                  ? {
+                      floorSize: {
+                        "@type": "QuantitativeValue",
+                        value: apartment.area,
+                        unitCode: "FTK",
+                      },
+                    }
+                  : {}),
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Lahore",
