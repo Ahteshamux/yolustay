@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import FaqList from "@/components/FaqList";
+import { contactFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
 
 /**
@@ -118,7 +119,7 @@ export default function ContactPage() {
       <section className="section pb-8">
         <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
         <div className="max-w-3xl">
-          <FaqList />
+          <FaqList faqs={contactFaqs} />
         </div>
       </section>
 

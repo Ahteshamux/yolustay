@@ -7,9 +7,11 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
+import FaqList from "@/components/FaqList";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { buildingFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
@@ -138,6 +140,15 @@ export default async function BuildingPage({ params }: Props) {
           </div>
         )}
       </section>
+
+      {buildingFaqs[building.slug] && (
+        <section className="section pb-16">
+          <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
+          <div className="max-w-3xl">
+            <FaqList faqs={buildingFaqs[building.slug]} />
+          </div>
+        </section>
+      )}
 
       <StickyWhatsApp
         message={`Hi ${site.name}! I'd like to book an apartment at ${building.name}, ${building.area}.`}

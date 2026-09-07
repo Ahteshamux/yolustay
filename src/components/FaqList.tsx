@@ -1,35 +1,14 @@
-export const faqs = [
-  {
-    q: "How do I book an apartment?",
-    a: "Everything runs through WhatsApp. Tap any booking button, send us your dates and the apartment you like, and we'll confirm availability and the final rate in the same chat. No forms, no account, no booking fee.",
-  },
-  {
-    q: "What's the minimum stay?",
-    a: "One night. Rates drop for weekly stays and drop again for monthly stays — ask us for the long-stay rate when you message.",
-  },
-  {
-    q: "Is the price per night or per person?",
-    a: "Per night for the whole apartment, regardless of how many guests are staying, up to the listed guest limit. Taxes and housekeeping are already included.",
-  },
-  {
-    q: "Do you take a security deposit?",
-    a: "No deposit for standard bookings. For events or large groups we may ask for a refundable amount, and we'll tell you before you confirm.",
-  },
-  {
-    q: "Can I get airport pickup?",
-    a: "Yes. We run our own fleet, so we can have a car and driver waiting at Allama Iqbal International Airport. Mention your flight number when you book.",
-  },
-  {
-    q: "Are the apartments family friendly?",
-    a: "Yes — families are our main guests. Cots and high chairs are free on request, and all our buildings have 24/7 reception and security.",
-  },
-  {
-    q: "What if I need to cancel?",
-    a: "Free cancellation up to 48 hours before check-in on standard bookings. Message us as early as you can and we'll sort it out.",
-  },
-];
+import type { Faq } from "@/data/faqs";
 
-export default function FaqList() {
+/**
+ * Renders one page's FAQ section, with its own FAQPage schema.
+ *
+ * Takes its questions as a prop rather than owning a single hardcoded list —
+ * the homepage and /contact used to render the exact same seven questions
+ * with identical schema, which is the duplicate-content pattern an SEO audit
+ * flags. Each page now passes its own set from src/data/faqs.ts.
+ */
+export default function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
     <>
       <div className="divide-y divide-line/15 border-y border-line/15">

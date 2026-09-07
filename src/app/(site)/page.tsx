@@ -16,6 +16,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
+import { homeFaqs } from "@/data/faqs";
 import HeroSearch from "@/components/HeroSearch";
 
 /**
@@ -122,7 +123,7 @@ export default async function HomePage() {
           align="center"
         />
         <div className="mx-auto max-w-3xl">
-          <FaqList />
+          <FaqList faqs={homeFaqs} />
         </div>
       </section>
 

@@ -1,0 +1,124 @@
+/**
+ * FAQ sets, one per page. Each page gets its own FAQPage schema with genuinely
+ * different questions — the old approach rendered one hardcoded list on both
+ * the homepage and /contact, identical schema on both, which is exactly what
+ * an SEO audit flags as duplicate structured data.
+ *
+ * Every answer here traces back to a fact confirmed directly by the site
+ * owner — see content/faq-content.md for the sourcing and the sitewide
+ * questions still in draft. Confirmed 7 Sep 2026.
+ */
+
+export type Faq = { q: string; a: string };
+
+export const homeFaqs: Faq[] = [
+  {
+    q: "Is a nikah nama or marriage certificate required to book an apartment in Lahore?",
+    a: "No. Yolu Stay does not require a nikah nama or marriage certificate for any apartment booking in Lahore. We only ask for a valid CNIC or passport at check-in, so married couples, families, and solo guests can book any flat — Gold Crest, Penta Square, Zameen Opal, or Zameen Aurum — with just their ID card.",
+  },
+  {
+    q: "How do I book an apartment in Lahore with Yolu Stay?",
+    a: "Booking a Yolu Stay apartment in Lahore is simple. Message us on WhatsApp with your dates and the flat you're interested in — Gold Crest, Penta Square, Zameen Opal, or any of our DHA and Gulberg apartments — and we'll confirm availability and the final price in the same chat. No forms, no account, no booking fee.",
+  },
+  {
+    q: "What documents do I need at check-in?",
+    a: "Just one document — a CNIC for Pakistani guests or a passport for foreign guests. An original or a clear photo or scan copy is accepted. This is the complete list for every Yolu Stay apartment, whether you're booking a Gold Crest flat or a Zameen Opal studio.",
+  },
+  {
+    q: "Is self check-in available at Yolu Stay apartments?",
+    a: "Yes. Guests complete a one-time ID verification at reception, and after that the apartment is used privately with no daily check-ins or monitoring. It's a semi self check-in model — quick verification once, then full privacy for the rest of your stay.",
+  },
+  {
+    q: "Are there cameras inside the apartments?",
+    a: "No. Yolu Stay apartments in Gold Crest, Penta Square, Zameen Opal, and Zameen Aurum never have cameras installed inside the unit — not in the bedroom, living room, kitchen, or bathroom. This is a standing policy across every building we operate in.",
+  },
+  {
+    q: "Can I book an apartment for a month or six months in Lahore?",
+    a: "Yes. Every Yolu Stay flat is available on a monthly or six-month basis at a discounted rate — a flat 10 to 15 percent off the standard nightly price. Six-month bookings come with two options: with utility bills included, or without. Message us for the exact long-stay rate on your preferred apartment.",
+  },
+  {
+    q: "How far is Gold Crest from Lahore airport?",
+    a: "The Gold Crest apartments in DHA Phase 4 sit roughly 5 to 6 kilometers from Allama Iqbal International Airport, about a 10 to 15 minute drive — one of the closest Yolu Stay locations to the airport.",
+  },
+  {
+    q: "Are Yolu Stay apartments family-friendly?",
+    a: "Yes. Families are among our most common guests. Every apartment includes 24/7 reception and security, cots and high chairs are available free on request, and buildings like Gold Crest and Penta Square sit right above a mall for groceries and food without leaving the complex.",
+  },
+  {
+    q: "Is parking included with a Yolu Stay apartment?",
+    a: "Yes. Every building — Gold Crest, Penta Square, Zameen Opal, and our Gulberg apartments — includes free double-basement parking for guests.",
+  },
+  {
+    q: "Can I get airport pickup with my apartment booking?",
+    a: "Yes. Yolu Stay runs its own fleet, so a car and driver can be waiting for you at Allama Iqbal International Airport. Just share your flight number when you book your Gold Crest, Penta Square, or Zameen Opal apartment.",
+  },
+];
+
+export const apartmentsFaqs: Faq[] = [
+  {
+    q: "Can I get a flat in Lahore without a marriage certificate?",
+    a: "Yes. A marriage certificate has never been part of our booking requirements. Whether you're booking a one-bedroom in Gold Crest or a studio in Zameen Opal, all we ask for is a CNIC or passport — the same ID requirement every guest meets.",
+  },
+  {
+    q: "Which area should I stay in — Gold Crest, Penta Square, Zameen Opal, or Gulberg?",
+    a: "It depends on your trip. Gold Crest in DHA Phase 4 sits above a mall and close to the airport. Penta Square in DHA Phase 5 is quieter, with its own mall on the ground and second floor. Zameen Opal in Johar Town is our most budget-friendly option. Our Gulberg apartments — Zameen Aurum, Opus, and Park House — sit near MM Alam Road, one of Lahore's best-known dining and shopping streets.",
+  },
+  {
+    q: "What's the cheapest apartment option in Lahore with Yolu Stay?",
+    a: "Zameen Opal in Johar Town is our lowest-priced tier, with studio and one-bedroom flats starting from PKR 9,500 a night — the most budget-friendly Yolu Stay apartment in Lahore.",
+  },
+  {
+    q: "Is a soft copy of my ID accepted, or does it need to be original?",
+    a: "A soft copy — a clear photo or scan of your CNIC or passport — is accepted at check-in for any Yolu Stay apartment. The original works too; either is fine.",
+  },
+];
+
+export const contactFaqs: Faq[] = [
+  {
+    q: "Can a student book a Zameen Opal flat without a guardian?",
+    a: "Yes. Any guest 18 or older can book directly with a valid CNIC — no guardian or family member needed, including students booking a Zameen Opal studio or one-bedroom in Johar Town.",
+  },
+  {
+    q: "Do you offer a discount for a monthly or six-month booking?",
+    a: "Yes — a flat 10 to 15 percent discount applies to monthly and six-month apartment bookings across Gold Crest, Penta Square, Zameen Opal, and our Gulberg flats. Six-month stays are available with utility bills included or without. Message us for the exact rate on your apartment and dates.",
+  },
+  {
+    q: "Do you ask any extra questions at check-in besides ID?",
+    a: "No. A CNIC or passport is the complete requirement for every Yolu Stay apartment booking. There are no follow-up questions about marital status, purpose of stay, or anything else.",
+  },
+];
+
+/** Building-specific FAQ, keyed by building slug. Only buildings with a
+ * confirmed fact get an entry — the rest wait until that fact exists. */
+export const buildingFaqs: Record<string, Faq[]> = {
+  "gold-crest": [
+    {
+      q: "Is there a mall or supermarket near the Gold Crest apartments?",
+      a: "Yes. The Gold Crest apartments sit directly above Gold Crest Mall in DHA Phase 4, which has a food court, shops, and covered parking — all accessible without leaving the building.",
+    },
+  ],
+  "penta-square": [
+    {
+      q: "Is there a mall near the Penta Square apartments?",
+      a: "Yes. Penta Square in DHA Phase 5 has its own mall on the ground and second floor of the same building, with shops and food options a short walk from your apartment door.",
+    },
+  ],
+  "zameen-aurum": [
+    {
+      q: "What's near the Zameen Aurum apartments in Gulberg?",
+      a: "Zameen Aurum sits close to MM Alam Road, one of Lahore's best-known streets for dining, cafes, and shopping in Gulberg.",
+    },
+  ],
+  opus: [
+    {
+      q: "What's near the Opus apartments in Gulberg?",
+      a: "Opus sits close to MM Alam Road, one of Lahore's best-known streets for dining, cafes, and shopping in Gulberg.",
+    },
+  ],
+  "park-house": [
+    {
+      q: "What's near the Park House apartments in Gulberg?",
+      a: "Park House sits close to MM Alam Road, one of Lahore's best-known streets for dining, cafes, and shopping in Gulberg.",
+    },
+  ],
+};

@@ -3,8 +3,10 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import { getCachedApartments, getCachedBuildings } from "@/db/cached";
 import { Suspense } from "react";
 import ApartmentFilters from "@/components/ApartmentFilters";
+import FaqList from "@/components/FaqList";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import { site } from "@/data/site";
+import { apartmentsFaqs } from "@/data/faqs";
 
 /** Rebuilt hourly, and immediately whenever an apartment is saved in the admin. */
 export const revalidate = 60;
@@ -36,6 +38,13 @@ export default async function ApartmentsPage() {
           <ApartmentFilters apartments={apartments} buildings={buildings} />
         </Suspense>
       </div>
+
+      <section className="section pb-16">
+        <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
+        <div className="max-w-3xl">
+          <FaqList faqs={apartmentsFaqs} />
+        </div>
+      </section>
 
       <StickyWhatsApp
         message={`Hi ${site.name}! I'm browsing your apartments and would like help choosing one.`}
