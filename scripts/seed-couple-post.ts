@@ -2,11 +2,11 @@
  * One draft: accommodation for couples in Lahore.
  *
  * High-intent search, and almost everything ranking for it is a guesthouse
- * winking about asking no questions. The honest, ownable version is that
- * check-in is a government requirement, not house policy — Hotel Eye, the
- * Punjab Police / PITB system that ID checks feed, mandatory under the
- * Punjab Information of Temporary Residence Act 2015 — and the buildings are
- * managed towers, not a flat someone is subletting.
+ * winking about asking no questions. The honest, ownable version is that the
+ * Punjab Information of Temporary Residents Act 2015 requires identity checks
+ * and police reporting, while PITB says Hotel Eye became mandatory for hotels
+ * in October 2016. The buildings are managed towers, not a flat someone is
+ * subletting.
  *
  * Policy confirmed directly, 5 Sep 2026: ID card only (original or a clear
  * copy), no nikah nama, no other questions. Verification happens once at
@@ -28,8 +28,9 @@ const draft = {
   slug: "room-for-a-couple-in-lahore",
   title: "Booking a room for a couple in Lahore: what you'll be asked for",
   excerpt:
-    "Most couples searching this are worried about one thing: being turned away at the desk, or asked for a marriage certificate. Here is exactly what we ask for, why, and why an apartment in a managed building is usually the calmer option.",
+    "For a Yolu room for a couple in Lahore, bring CNIC or passport, not a nikah nama. See how Hotel Eye check-in works and what protects your privacy.",
   headKeyword: "room for couple in Lahore",
+  seoTitle: "Room for a Couple in Lahore: Check-In Guide",
   longTailKeywords: [
     "flat for couple in Lahore",
     "couple friendly apartment Lahore",
@@ -44,8 +45,9 @@ const draft = {
     "Policy confirmed 5 Sep 2026: ID card only, original or a clear copy. No nikah nama, no marriage certificate, no other question.",
     "Verification is once, at reception, then the unit is used privately — not a daily check-in.",
     "No cameras inside any unit. Standing rule, stated as policy, not a one-off promise.",
-    "Registration is on Hotel Eye, the Punjab Police / PITB system, mandatory under the Punjab Information of Temporary Residence Act 2015 for hotels and guest houses in Punjab.",
+    "The Act requires CNIC or passport verification and police reporting. PITB separately states that Hotel Eye became mandatory for hotels in October 2016.",
     "Buildings are managed towers under known developers — Zameen.com projects, the Gold Crest complex — not a flat someone is subletting.",
+    "Every building used by Yolu has staffed access and professional building security. Describe those controls clearly without claiming that any property can guarantee zero risk.",
     "Does not claim police cannot enter a compliant building. That is false, and the honest claim — nothing irregular to find — is the stronger one anyway.",
   ],
   internalLinks: [
@@ -55,49 +57,72 @@ const draft = {
     "/blog/gold-crest-or-penta-square-where-to-stay",
     "/contact",
   ],
-  body: `<p>If you have searched this, you are probably not curious about thread counts. You want to know whether you will get to the desk after a long drive and be asked for a marriage certificate you do not have, or told no outright.</p>
+  body: `<p>If you are looking for a room for a couple in Lahore, the real question is usually not the mattress or the view. It is whether reception will ask for a nikah nama, turn the booking into an interrogation, or treat your identity documents carelessly.</p>
 
-<p>So here is exactly what happens, with nothing softened and nothing left out.</p>
+<p>Here is the direct answer for a Yolu stay: each guest provides a CNIC or passport, either the original or a clear readable copy. We do not ask for a nikah nama, marriage certificate, or explanation of your relationship. The identity check is completed once at reception, then you use the apartment privately.</p>
 
-<h2>What we actually ask for</h2>
-<p>An ID card. Yours and the person you are travelling with — original or a clear copy is fine. CNIC for Pakistani nationals, passport for anyone visiting from abroad. That is the whole list.</p>
-<p>We do not ask for a nikah nama. We do not ask if you are married. We do not ask anything beyond the two ID cards, and we are not going to start.</p>
+<blockquote><p><strong>What to expect at check-in</strong></p><ul><li>CNIC for Pakistani guests or passport for foreign guests.</li><li>Original identification or a clear, readable copy.</li><li>No nikah nama or marriage certificate.</li><li>One verification at reception, not repeated questioning.</li><li>No cameras inside the apartment.</li></ul></blockquote>
 
-<h2>Why we ask for ID at all</h2>
-<p>Not house policy — government requirement. Every legal hotel and guest house in Punjab has to register guests through <a href="https://hoteleye.punjab.gov.pk" rel="nofollow noopener" target="_blank">Hotel Eye</a>, a Punjab Police system built by the Punjab IT Board, made mandatory under the Punjab Information of Temporary Residence Act 2015. A place that skips this is not being relaxed about paperwork. It is unregistered, which is a different thing entirely, and it is the kind of place that ends up in the stories about a shakedown at the door.</p>
-<p>Registering is what makes a property legitimate rather than an operator's problem to hide from. It is also, in a very direct sense, for your safety: a guest who is on record is not a target for anyone looking for someone with no paper trail to lean on.</p>
+<h2>What documents does a couple need for a room in Lahore?</h2>
+<p>Both guests need identification. For Pakistani nationals, that means a CNIC. For a foreign national, it means a passport. An original document or a clear copy is accepted under our current check-in policy.</p>
 
-<h2>What checking in actually looks like</h2>
-<p>You come to reception once, show your ID, and that is the interaction. From there the unit is yours to use privately — nobody is monitoring when you come and go afterward. It is not full contactless entry with a code sent by text, and it is not a hotel corridor with a desk you pass every time either. One short verification, then you are left alone.</p>
+<p>That is the complete list we ask for. We do not ask whether you are married, and we do not ask for a nikah nama or marriage certificate. If one guest is Pakistani and the other is visiting from abroad, bring the Pakistani guest's CNIC and the foreign guest's passport.</p>
 
-<h2>The buildings themselves</h2>
-<p>These are not flats someone is subletting out of a spare room. Zameen Opal is a Zameen.com development in Johar Town. Gold Crest sits inside a managed retail and residential complex in DHA Phase 4, with its own security and covered parking. A guesthouse run out of a private house has none of that structure around it, which is exactly why it is the kind of listing that ends up flagged on forums.</p>
-<p>Cameras inside a unit are not something we would ever install — not weighed against convenience, not as an exception, not anywhere. If that is the worry that brought you here, it should not be one by the time you have read this.</p>
+<p>Send a message before paying if your circumstances are unusual, such as a late-night arrival or a passport being held for a visa process. The answer should be settled in writing before you travel, not debated while you are standing at reception.</p>
 
-<h2>What actually makes a good stay for two</h2>
+<h2>Why is ID checked at all?</h2>
+<p>The ID check is part of guest registration, not a question about your marriage. Section 5 of the <a href="https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/102085/PAK102085.pdf" rel="nofollow noopener" target="_blank">Punjab Information of Temporary Residents Act 2015</a> says a hotel or accommodation manager must be satisfied about a guest's identity using a CNIC or passport and must obtain a copy. Section 3 requires the owner or manager to provide guest information to police within 24 hours of arrival or check-in.</p>
+
+<p>For our short-stay units, that registration is completed through <a href="https://pitb.gov.pk/hotel_eye" rel="nofollow noopener" target="_blank">Hotel Eye</a>. Punjab Information Technology Board describes Hotel Eye as the Punjab Police web application used to log hotel check-ins and check-outs, including CNIC and guest details. PITB also states that the Punjab government made its use mandatory for hotels in October 2016.</p>
+
+<p>A responsible operator should be able to explain this without making you feel suspected. Your ID is being checked because the stay is registered. A request for identity is normal; a request for proof of marriage is not part of our policy.</p>
+
+<h2>What does check-in feel like in practice?</h2>
+<p>Check-in is one short verification at reception. You show the two identity documents, the booking is matched to your names, and the unit is handed over. After that, the apartment is your private space for the stay.</p>
+
+<p>This is not an unattended flat where a stranger sends a lockbox code and disappears. It is also not a hotel corridor where you must explain yourself every time you pass a desk. Building security remains at the building entrance and in shared areas, while your normal movement in and out of the apartment does not require another relationship check.</p>
+
+<h2>How is privacy protected inside the apartment?</h2>
+<p>There are no cameras inside any Yolu unit. This is a standing policy, not an exception made for a particular booking. Security equipment belongs at controlled entrances and shared building areas, not in bedrooms, living rooms, kitchens, or bathrooms.</p>
+
+<p>Staff or contractors should not enter an occupied unit without a practical reason and your knowledge, except in a genuine emergency. If maintenance or housekeeping is needed, agree on a time rather than leaving access vague.</p>
+
+<h2>Why does the building matter?</h2>
+<p>A managed tower leaves a clearer accountability trail than a private flat quietly sublet by someone you have never met. Yolu units are in named residential developments and mixed-use complexes, including Zameen Opal in Johar Town, Zameen Aurum in Gulberg, and Gold Crest in DHA Phase 4. These are buildings with management, reception or controlled access, covered parking, and staffed security.</p>
+
+<p>Every building in which we operate uses professional building-security staff. That means there is a controlled entrance and a team responsible for the shared premises. It is a meaningful safeguard for couples and solo guests, but no honest accommodation provider can promise that risk is literally zero. What we can promise is the part within our control: registered check-in, accountable management, staffed building access, and privacy inside the unit.</p>
+
+<p>You can compare <a href="/buildings">the buildings where our apartments are located</a> before choosing. A developer's name alone is not enough, so also look at the actual arrival process, floor, parking, access control, and who answers if there is a problem after midnight.</p>
+
+<h2>What should you ask before paying?</h2>
 <ul>
-<li><strong>A high floor.</strong> Quieter, and the reason to have a window at all. In a tower with a mall underneath it, height is what separates you from the noise.</li>
-<li><strong>A one-bedroom rather than a studio.</strong> Fine for sleeping either way. For more than a couple of nights, a door between the bedroom and everything else is worth the difference in price.</li>
-<li><strong>A real kitchen.</strong> Not a kettle and a fridge. If one of you cooks, that changes the trip.</li>
-<li><strong>Covered parking.</strong> Unglamorous, and you will think about it every day in July.</li>
+<li><strong>Which documents are required?</strong> Get the answer in writing for both guests.</li>
+<li><strong>Who completes check-in?</strong> Ask for the name or number of the person meeting you, especially after normal hours.</li>
+<li><strong>Is the stay registered?</strong> The operator should be able to explain the process plainly.</li>
+<li><strong>Who manages the unit?</strong> Know whether you are speaking to the day-to-day operator, an owner, or an agent.</li>
+<li><strong>Is the quoted price final?</strong> Ask about cleaning, parking, security deposits, and taxes before sending money.</li>
+<li><strong>Which exact unit and floor are you booking?</strong> "Upper floor" is not an apartment number.</li>
 </ul>
 
-<h2>The honest downside</h2>
-<p>An apartment has no room service and no front desk at three in the morning. If what you want from a trip is somebody else handling everything, a good hotel does that better, and you should book one.</p>
-<p>What an apartment gives you instead is a door that is only yours, in a building with its own security, without a stranger deciding whether your paperwork is good enough. For most couples staying more than two nights, that is the trade worth making.</p>
+<h2>Is an apartment always better than a hotel for a couple?</h2>
+<p>No. A good hotel is better if you want daily housekeeping, room service, and a full front desk at any hour. A serviced apartment is often calmer when you want a separate living area, a real kitchen, covered parking, and a front door that belongs only to your unit.</p>
 
-<h2>For a honeymoon</h2>
-<p>Book earlier than you think, especially through wedding season, when the good units in DHA go weeks ahead. Say it is a honeymoon when you book — not for a package with rose petals, but because it changes which unit we put you in: the quieter side of the building, higher up, away from the family of six next door.</p>
+<p>For more than two or three nights, a <a href="/apartments">one-bedroom apartment</a> usually feels less confined than a single hotel room. For a honeymoon or wedding-season stay, ask for a quieter side of the building and confirm the floor before paying. Do not rely on a romantic label to tell you anything useful about the actual unit.</p>
 
-<h2>What to ask before you pay</h2>
-<ul>
-<li>Whether ID is all that is needed — for both of you, and for a foreign passport if that applies.</li>
-<li>Which floor the unit is on. A number, not "upper floors".</li>
-<li>Whether the price you were quoted is final, or a cleaning fee arrives later.</li>
-<li>Who answers at two in the morning, and whether it is a person or a form.</li>
-</ul>
+<h2>Common questions from couples</h2>
+<h3>Do you require a nikah nama in Lahore?</h3>
+<p>No. Yolu does not require a nikah nama or marriage certificate. Each guest provides a CNIC or passport for identity verification and Hotel Eye registration.</p>
 
-<p>We manage <a href="/apartments">our own apartments</a> across DHA, Gulberg and Johar Town, so the person answering your message is the person who sorts out a problem at midnight. Tell us your dates and whether it is a first trip to Lahore, and we will tell you which building suits before you book. If you are choosing between towers, <a href="/blog/gold-crest-or-penta-square-where-to-stay">the difference between Gold Crest and Penta Square</a> mostly comes down to your airport run.</p>`,
+<h3>Can a foreign spouse or partner check in with a passport?</h3>
+<p>Yes. A foreign guest uses a passport, while a Pakistani guest uses a CNIC. Share the expected arrival time in advance if immigration or travel delays may make check-in late.</p>
+
+<h3>Are there cameras inside the apartment?</h3>
+<p>No. Cameras are not installed inside Yolu units. Building security is limited to the managed premises and shared access areas.</p>
+
+<h3>Will reception question us again after check-in?</h3>
+<p>No relationship check is repeated. Reception or building security may still carry out ordinary access control, just as they would for any resident or guest entering a managed tower.</p>
+
+<p>If you want the document requirement confirmed against your exact booking, <a href="/contact">send both guests' nationality and arrival time before paying</a>. You will get a plain answer before you travel.</p>`,
 };
 
 async function main() {
