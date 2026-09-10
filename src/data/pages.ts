@@ -52,6 +52,15 @@ export const sitePages: SitePage[] = [
       "Browse serviced studio, one, two and three-bedroom apartments in DHA Lahore. Nightly and monthly rates, daily housekeeping, booked on WhatsApp.",
   },
   {
+    key: "daily-rental",
+    path: "/daily-rental-apartments-lahore",
+    label: "Daily rental apartments",
+    note: "The nightly-stay landing page — targets 'daily'/'per night' searches, which nothing else on the site did before this.",
+    title: "Daily Rental Apartments in Lahore — From PKR 9,500 a Night",
+    description:
+      "Furnished apartments in Lahore on a nightly basis — no lease, no deposit, no agent. Studios to 3-bed across DHA, Gulberg and Johar Town. Booked on WhatsApp.",
+  },
+  {
     key: "buildings",
     path: "/buildings",
     label: "Buildings listing",

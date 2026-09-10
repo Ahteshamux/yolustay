@@ -122,3 +122,42 @@ export const buildingFaqs: Record<string, Faq[]> = {
     },
   ],
 };
+
+/**
+ * /daily-rental-apartments-lahore. Distinct phrasing from homeFaqs and
+ * apartmentsFaqs on purpose — the nikah nama and check-in facts already
+ * appear on both of those pages, and repeating the exact same Q&A a third
+ * time with identical schema is the duplicate-content pattern this project
+ * moved away from on 7 Sep. This page's angle is specifically the nightly
+ * booking itself: no lease, no deposit, one night is enough.
+ */
+export const dailyRentalFaqs: Faq[] = [
+  {
+    q: "Can I really book an apartment in Lahore for just one night?",
+    a: "Yes. One night is the minimum stay on every Yolu apartment — there's no lease, no monthly minimum, and no agent to go through. Message us your one date and we'll confirm the same way as a month-long booking.",
+  },
+  {
+    q: "Is a security deposit required for a nightly booking?",
+    a: "No. Standard nightly bookings carry no deposit. For events or larger groups we may ask for a refundable amount, and we'll say so before you confirm — never after.",
+  },
+  {
+    q: "What's the cheapest nightly rate in Lahore with Yolu Stay?",
+    a: "Zameen Opal in Johar Town starts from PKR 9,500 a night for a studio — our lowest tier. Gold Crest, Penta Square, and our Gulberg buildings run higher, depending on unit size.",
+  },
+  {
+    q: "Do I need to sign a lease for a one-night or few-night stay?",
+    a: "No lease, no paperwork beyond ID. A CNIC or passport at check-in is the only document required, whether you're staying one night or thirty.",
+  },
+  {
+    q: "Can I extend a nightly booking once I've already checked in?",
+    a: "Yes, subject to availability — message us on the same WhatsApp thread and we'll confirm if the unit is free for extra nights.",
+  },
+  {
+    q: "Is there a discount if I end up staying longer than planned?",
+    a: "Yes. If a nightly stay turns into a month or more, ask us for the long-stay rate — a flat 10 to 15 percent off, with six-month bookings available with or without utility bills included.",
+  },
+  {
+    q: "How is a nightly apartment booking different from renting through an agent?",
+    a: "No agent, no finder's fee, no viewing appointments. You message us directly, we confirm the exact unit and price in the same chat, and check-in is one ID verification at reception.",
+  },
+];
