@@ -8,10 +8,12 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
+import FaqList from "@/components/FaqList";
 import Gallery from "@/components/Gallery";
 import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { apartmentDetailFaqs } from "@/data/faqs";
 import { bedroomLabel } from "@/lib/format";
 import {
   apartmentDefaults,
@@ -275,6 +277,19 @@ export default async function ApartmentPage({ params }: Props) {
           </div>
         </aside>
       </div>
+
+      <section className="section pb-16">
+        <SectionHeading title="Common questions" />
+        <div className="max-w-3xl">
+          <FaqList
+            faqs={apartmentDetailFaqs({
+              name: apartment.name,
+              buildingName: building?.name ?? "Yolu Stay",
+              pricePkr: apartment.pricePkr,
+            })}
+          />
+        </div>
+      </section>
 
       {/* Similar */}
       <section className="section py-16">

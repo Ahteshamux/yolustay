@@ -124,6 +124,43 @@ export const buildingFaqs: Record<string, Faq[]> = {
 };
 
 /**
+ * /apartments/[slug] — one per listing, but not 33 copies of identical
+ * schema. Parameterised on the apartment's own name, building and price so
+ * each page's FAQPage is genuinely about that listing, the same way the
+ * Offer schema already prices each apartment individually rather than
+ * pointing at one sitewide number.
+ */
+export function apartmentDetailFaqs(input: {
+  name: string;
+  buildingName: string;
+  pricePkr: number;
+}): Faq[] {
+  const { name, buildingName, pricePkr } = input;
+  return [
+    {
+      q: `What do I need to check in to ${name}?`,
+      a: `A CNIC or passport, original or a clear copy — nothing else. Verification happens once at reception, registered through Hotel Eye as Punjab law requires, and after that ${name} is yours privately for the stay.`,
+    },
+    {
+      q: `Is a deposit required for ${name}?`,
+      a: `No, not for a standard booking. For events or larger groups we may ask for a refundable amount, and we'll say so before you confirm.`,
+    },
+    {
+      q: `Can I book ${name} for just one night?`,
+      a: `Yes — one night is the minimum stay, at PKR ${pricePkr.toLocaleString()}. The same booking process applies whether it's one night or a month.`,
+    },
+    {
+      q: `Is there a discount for a longer stay at ${buildingName}?`,
+      a: `Yes — monthly and six-month bookings get a flat 10 to 15 percent off the nightly rate. Message us for the exact figure on ${name}.`,
+    },
+    {
+      q: `Are there cameras inside ${name}?`,
+      a: `No. No Yolu apartment has a camera installed inside it, as a standing policy across every building we operate in.`,
+    },
+  ];
+}
+
+/**
  * /daily-rental-apartments-lahore. Distinct phrasing from homeFaqs and
  * apartmentsFaqs on purpose — the nikah nama and check-in facts already
  * appear on both of those pages, and repeating the exact same Q&A a third
