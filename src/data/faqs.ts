@@ -161,6 +161,79 @@ export function apartmentDetailFaqs(input: {
 }
 
 /**
+ * The three bedroom-count landing pages. Distinct wording per page on
+ * purpose — same reasoning as every other FAQ set in this file.
+ */
+export const studioApartmentsFaqs: Faq[] = [
+  {
+    q: "How much space does a studio apartment in Lahore actually have?",
+    a: "One open room with the bed, seating and kitchenette together, rather than a separate bedroom. Each listing states its own floor size — check that rather than assuming, since studios vary from around 400 to 600 sqft across our buildings.",
+  },
+  {
+    q: "Is a studio apartment enough for two people?",
+    a: "Yes, for a short stay — most sleep 2. For anything past a couple of nights, a one-bedroom gives you a door between the bed and everything else, which is worth the price difference.",
+  },
+  {
+    q: "Do studio apartments have a full kitchen?",
+    a: "Most have a kitchenette — hob, fridge, sink — built into the same room rather than a separate full kitchen. Ask us for the specifics of the unit you're considering.",
+  },
+  {
+    q: "Which buildings have studio apartments?",
+    a: "Zameen Opal in Johar Town and Park House in Gulberg both have several; Gold Crest in DHA Phase 4 has one. Message us for the current list.",
+  },
+  {
+    q: "What's the cheapest studio apartment in Lahore with Yolu Stay?",
+    a: "Zameen Opal's studios start from PKR 9,500 a night — the lowest tier on the whole site.",
+  },
+];
+
+export const oneBedroomApartmentsFaqs: Faq[] = [
+  {
+    q: "What's the difference between a studio and a one-bedroom apartment?",
+    a: "A one-bedroom has a separate bedroom with a door, closed off from the living area. A studio is one open room. For a stay longer than a couple of nights, the door is worth the price difference.",
+  },
+  {
+    q: "How many guests does a one-bedroom apartment sleep?",
+    a: "Most sleep 2 to 3, depending on the unit — check the individual listing for the exact guest limit.",
+  },
+  {
+    q: "Which area has the most one-bedroom apartments?",
+    a: "Zameen Opal in Johar Town and Gold Crest in DHA Phase 4 both carry deep one-bedroom inventory — this is our single largest category by unit count.",
+  },
+  {
+    q: "Can I book a one-bedroom apartment for just one night?",
+    a: "Yes, one night is the minimum stay across every listing, with a discounted rate if it turns into a month or more.",
+  },
+  {
+    q: "Is parking included with a one-bedroom apartment?",
+    a: "Yes — free double-basement parking at every building.",
+  },
+];
+
+export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
+  {
+    q: "How many people can a 2 or 3-bedroom apartment sleep?",
+    a: "Typically 5 to 7 depending on the unit — check the individual listing for the exact guest limit, since it varies by layout.",
+  },
+  {
+    q: "Are 2 and 3-bedroom apartments good for families or groups?",
+    a: "Yes — this is the category most families and travelling groups book. A full kitchen and a separate living room are standard at this size, not an upgrade.",
+  },
+  {
+    q: "Is a 2-bedroom apartment cheaper than booking two separate units?",
+    a: "Usually, and it keeps everyone under one roof rather than split across floors. Message us with your group size and we'll compare both options.",
+  },
+  {
+    q: "Which buildings have 2 or 3-bedroom apartments?",
+    a: "Gold Crest, Penta Square, and Zameen Opal all carry larger units — availability shifts, so message us for the current list.",
+  },
+  {
+    q: "Do larger apartments come with more parking?",
+    a: "Parking is free and included at every building regardless of unit size, typically one space per booking — ask us if your group needs more than one car.",
+  },
+];
+
+/**
  * /daily-rental-apartments-lahore. Distinct phrasing from homeFaqs and
  * apartmentsFaqs on purpose — the nikah nama and check-in facts already
  * appear on both of those pages, and repeating the exact same Q&A a third

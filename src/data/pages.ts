@@ -61,6 +61,33 @@ export const sitePages: SitePage[] = [
       "Furnished apartments in Lahore on a nightly basis — no lease, no deposit, no agent. Studios to 3-bed across DHA, Gulberg and Johar Town. Booked on WhatsApp.",
   },
   {
+    key: "studio-apartments",
+    path: "/studio-apartments-lahore",
+    label: "Studio apartments",
+    note: "One of three bedroom-count landing pages. Built once real studio inventory was confirmed (several were miscoded as 1-bed until 11 Sep).",
+    title: "Studio Apartments in Lahore — From PKR 9,500 a Night",
+    description:
+      "Furnished studio apartments in Lahore, nightly and monthly. Zameen Opal, Park House and Gold Crest — booked on WhatsApp, no deposit.",
+  },
+  {
+    key: "1-bedroom-apartments",
+    path: "/1-bedroom-apartments-lahore",
+    label: "1-bedroom apartments",
+    note: "The deepest inventory category on the site by unit count.",
+    title: "1-Bedroom Apartments in Lahore — Nightly & Monthly",
+    description:
+      "One-bedroom serviced apartments across DHA, Gulberg and Johar Town, Lahore. Nightly and monthly rates, daily housekeeping, booked on WhatsApp.",
+  },
+  {
+    key: "2-bedroom-apartments",
+    path: "/2-bedroom-apartments-lahore",
+    label: "2 & 3-bedroom apartments",
+    note: "Covers both 2-bed and 3-bed — 3-bed alone is too thin (2 units) for its own page.",
+    title: "2 & 3-Bedroom Apartments in Lahore for Families & Groups",
+    description:
+      "Family-sized serviced apartments in Lahore — 2 and 3-bedroom units with full kitchens across DHA, Gulberg and Johar Town. Booked on WhatsApp.",
+  },
+  {
     key: "buildings",
     path: "/buildings",
     label: "Buildings listing",
