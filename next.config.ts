@@ -102,6 +102,50 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
+  /*
+   * The standard security headers, none of which existed before this. Set
+   * here rather than relied on from the host or CDN in front of it — a CSP
+   * has shown up in production before without this file setting one, which
+   * means it comes from somewhere upstream that isn't this codebase, and
+   * that layer is not guaranteed to add the others.
+   */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // Tells browsers to only ever reach this site over HTTPS, even if
+          // a link or a typed URL says http://. Two years, and covers
+          // subdomains — there are none today, but adding one later should
+          // not silently exclude it from this protection.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+          // Stops a browser from guessing a file's type from its content
+          // and running it as something other than what the server declared
+          // — the classic vector is a user-uploaded "image" executed as
+          // script.
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Refuses to let any other site frame this one, which is what
+          // clickjacking depends on.
+          { key: "X-Frame-Options", value: "DENY" },
+          // Only sends the origin, not the full URL with its path, to a
+          // site this one links out to — apartment slugs and admin paths
+          // stay out of another site's referrer logs.
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Explicitly denies the sensor-style APIs this site has no use
+          // for, so an XSS that got this far still can't reach a visitor's
+          // camera, mic or location.
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

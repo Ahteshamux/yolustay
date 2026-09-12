@@ -35,14 +35,76 @@ function secret() {
 }
 
 /**
+ * Login throttling.
+ *
+ * Nothing stood between this form and an unlimited password-guessing script
+ * before this — scrypt makes each guess slow, but slow is not the same as
+ * blocked. Kept in memory rather than the database: this runs as a single
+ * long-lived `next start` process (see .env.example's PG_MAX comment), so
+ * the state survives exactly as long as it needs to, and a login throttle
+ * has no business surviving a restart anyway.
+ *
+ * Keyed by username, not IP — there is exactly one legitimate account, so
+ * the username is the thing worth protecting, and trusting an IP header
+ * behind an unknown reverse proxy is its own source of bugs.
+ */
+const LOCKOUT_THRESHOLD = 5;
+const LOCKOUT_BASE_MS = 30_000;
+const LOCKOUT_MAX_MS = 15 * 60_000;
+
+const attempts = new Map<string, { fails: number; lockedUntil: number }>();
+
+function lockoutRemainingMs(username: string) {
+  const entry = attempts.get(username.toLowerCase());
+  if (!entry) return 0;
+  return Math.max(0, entry.lockedUntil - Date.now());
+}
+
+function recordFailure(username: string) {
+  const key = username.toLowerCase();
+  const entry = attempts.get(key) ?? { fails: 0, lockedUntil: 0 };
+  entry.fails += 1;
+  if (entry.fails >= LOCKOUT_THRESHOLD) {
+    const extra = entry.fails - LOCKOUT_THRESHOLD;
+    const delay = Math.min(LOCKOUT_BASE_MS * 2 ** extra, LOCKOUT_MAX_MS);
+    entry.lockedUntil = Date.now() + delay;
+  }
+  attempts.set(key, entry);
+}
+
+function clearFailures(username: string) {
+  attempts.delete(username.toLowerCase());
+}
+
+/**
  * Checks a login against the admin_users table, falling back to the old
  * environment variables when no account has been stored yet.
  *
  * The fallback is what makes the move painless: a site still configured the
  * old way keeps working, and the first password set through the admin panel
  * (or `npm run admin:password`) takes over from then on.
+ *
+ * Returns "locked" rather than throwing — the login page needs to tell a
+ * genuine admin locked out by their own typo something more useful than
+ * "wrong password" while still refusing the attempt.
  */
-export async function verifyCredentials(username: string, password: string) {
+export async function verifyCredentials(
+  username: string,
+  password: string,
+): Promise<boolean | "locked"> {
+  const remaining = lockoutRemainingMs(username);
+  if (remaining > 0) return "locked";
+
+  const ok = await verifyCredentialsUnthrottled(username, password);
+  if (ok) {
+    clearFailures(username);
+  } else {
+    recordFailure(username);
+  }
+  return ok;
+}
+
+async function verifyCredentialsUnthrottled(username: string, password: string) {
   const stored = await getAdminUser(username).catch(() => undefined);
 
   if (stored) {

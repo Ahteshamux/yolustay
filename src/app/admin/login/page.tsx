@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type Props = { searchParams: Promise<{ next?: string; error?: string }> };
+type Props = { searchParams: Promise<{ next?: string; error?: "1" | "locked" }> };
 
 export default async function LoginPage({ searchParams }: Props) {
   const { next, error } = await searchParams;
@@ -21,9 +21,10 @@ export default async function LoginPage({ searchParams }: Props) {
     const password = String(formData.get("password") ?? "");
     const target = String(formData.get("next") ?? "") || "/admin";
 
-    const ok = await verifyCredentials(username, password);
-    if (!ok) {
-      redirect(`/admin/login?error=1${target ? `&next=${encodeURIComponent(target)}` : ""}`);
+    const result = await verifyCredentials(username, password);
+    if (result !== true) {
+      const code = result === "locked" ? "locked" : "1";
+      redirect(`/admin/login?error=${code}${target ? `&next=${encodeURIComponent(target)}` : ""}`);
     }
 
     await createSession(username);
@@ -52,7 +53,9 @@ export default async function LoginPage({ searchParams }: Props) {
               role="alert"
               className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
             >
-              That username or password is not right.
+              {error === "locked"
+                ? "Too many attempts. Wait a few minutes and try again."
+                : "That username or password is not right."}
             </p>
           )}
 
