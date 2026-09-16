@@ -52,7 +52,31 @@ const LOCKOUT_THRESHOLD = 5;
 const LOCKOUT_BASE_MS = 30_000;
 const LOCKOUT_MAX_MS = 15 * 60_000;
 
-const attempts = new Map<string, { fails: number; lockedUntil: number }>();
+// The real account never needs more than one entry. This bound exists for
+// the other case: nothing stops a submitted username from being arbitrary
+// text, so a script cycling through fake usernames could otherwise grow
+// this map forever. STALE_MS clears entries idle past their own lockout;
+// MAX_ENTRIES is the hard backstop if a burst arrives faster than that
+// sweep keeps up.
+const STALE_MS = 60 * 60_000;
+const MAX_ENTRIES = 1_000;
+
+const attempts = new Map<string, { fails: number; lockedUntil: number; lastSeen: number }>();
+
+function sweepStale() {
+  const now = Date.now();
+  for (const [key, entry] of attempts) {
+    if (now - entry.lastSeen > STALE_MS) attempts.delete(key);
+  }
+  // Still over the cap after sweeping stale entries — evict the oldest
+  // until back under it, oldest-first since Map iteration is insertion
+  // order and re-setting a key on every touch already keeps it recent.
+  while (attempts.size > MAX_ENTRIES) {
+    const oldest = attempts.keys().next().value;
+    if (oldest === undefined) break;
+    attempts.delete(oldest);
+  }
+}
 
 function lockoutRemainingMs(username: string) {
   const entry = attempts.get(username.toLowerCase());
@@ -61,14 +85,21 @@ function lockoutRemainingMs(username: string) {
 }
 
 function recordFailure(username: string) {
+  sweepStale();
+
   const key = username.toLowerCase();
-  const entry = attempts.get(key) ?? { fails: 0, lockedUntil: 0 };
+  const entry = attempts.get(key) ?? { fails: 0, lockedUntil: 0, lastSeen: 0 };
   entry.fails += 1;
+  entry.lastSeen = Date.now();
   if (entry.fails >= LOCKOUT_THRESHOLD) {
     const extra = entry.fails - LOCKOUT_THRESHOLD;
     const delay = Math.min(LOCKOUT_BASE_MS * 2 ** extra, LOCKOUT_MAX_MS);
     entry.lockedUntil = Date.now() + delay;
   }
+  // Re-set even for an existing key: Map preserves original insertion
+  // order otherwise, and the eviction above needs "oldest" to mean
+  // "least recently touched", not "first ever seen".
+  attempts.delete(key);
   attempts.set(key, entry);
 }
 
