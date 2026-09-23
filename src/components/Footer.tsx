@@ -89,7 +89,11 @@ export default async function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <p>{site.city}</p>
+          <div className="flex items-center gap-4">
+            <Link href="/about" className="hover:text-white/70">About</Link>
+            <Link href="/privacy-policy" className="hover:text-white/70">Privacy policy</Link>
+            <span>{site.city}</span>
+          </div>
         </div>
       </div>
     </footer>

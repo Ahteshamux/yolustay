@@ -34,6 +34,8 @@ export default async function DailyRentalPage() {
   const cheapest = [...apartments]
     .sort((a, b) => a.pricePkr - b.pricePkr)
     .slice(0, 6);
+  const lowest = cheapest[0];
+  const lowestBuilding = lowest ? buildingMap[lowest.buildingSlug] : undefined;
 
   return (
     <>
@@ -52,10 +54,16 @@ export default async function DailyRentalPage() {
             <p className="text-3xl font-extrabold tracking-tight">No deposit</p>
             <p className="mt-1.5 text-sm text-ink/60">on standard bookings. Just a CNIC or passport at check-in.</p>
           </div>
-          <div>
-            <p className="text-3xl font-extrabold tracking-tight">PKR 9,500</p>
-            <p className="mt-1.5 text-sm text-ink/60">is the lowest nightly rate on the site, at Zameen Opal.</p>
-          </div>
+          {lowest && (
+            <div>
+              <p className="text-3xl font-extrabold tracking-tight">
+                PKR {lowest.pricePkr.toLocaleString()}
+              </p>
+              <p className="mt-1.5 text-sm text-ink/60">
+                is the lowest nightly rate on the site, at {lowestBuilding?.name ?? "one of our buildings"}.
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="mt-10 max-w-3xl space-y-4 text-sm leading-relaxed text-ink/70">

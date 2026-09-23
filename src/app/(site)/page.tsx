@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
 import {
+  getCachedApartments,
   getCachedBuildings,
   getCachedCars,
   getCachedFeaturedApartments,
@@ -41,13 +42,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [featured, buildings, cars, securityPhotos] = await Promise.all([
+  const [featured, buildings, apartments, cars, securityPhotos] = await Promise.all([
     getCachedFeaturedApartments(),
     getCachedBuildings(),
+    getCachedApartments(),
     getCachedCars(),
     getCachedSecurityPhotos(),
   ]);
   const topCars = cars.slice(0, 4);
+  const buildingsWithInventory = buildings.filter((b) =>
+    apartments.some((a) => a.buildingSlug === b.slug),
+  );
 
   return (
     <>
@@ -73,7 +78,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <BuildingStrip buildings={buildings} />
+      <BuildingStrip buildings={buildingsWithInventory} />
       <Features />
 
       {/* Rent a car teaser */}
@@ -193,13 +198,20 @@ function TrustStrip() {
   );
 }
 
+const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
 function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
+  const countWord = COUNT_WORDS[buildings.length] ?? String(buildings.length);
+  const areas = new Set(buildings.map((b) => b.area));
+  const areaLabel =
+    areas.size > 1 ? "across DHA, Gulberg and Johar Town" : "minutes from the boulevard";
+
   return (
     <section className="bg-paper-2 py-16 sm:py-20">
       <div className="section">
         <SectionHeading
-          title="Five addresses, one standard"
-          subtitle="Pick the tower that suits your plans — every one of them is inside DHA, minutes from the boulevard"
+          title={`${countWord} addresses, one standard`}
+          subtitle={`Pick the tower that suits your plans — ${areaLabel}`}
           href="/buildings"
           linkLabel="All buildings"
         />

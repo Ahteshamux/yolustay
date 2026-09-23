@@ -33,11 +33,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "/",
     "/apartments",
+    "/daily-rental-apartments-lahore",
+    "/studio-apartments-lahore",
+    "/1-bedroom-apartments-lahore",
+    "/2-bedroom-apartments-lahore",
     "/buildings",
     "/rent-a-car",
     "/security",
     "/blog",
     "/contact",
+    "/about",
+    "/privacy-policy",
   ];
 
   return [

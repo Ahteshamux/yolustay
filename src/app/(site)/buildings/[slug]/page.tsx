@@ -107,6 +107,17 @@ export default async function BuildingPage({ params }: Props) {
         <div>
           <h2 className="text-xl font-bold">About {building.name}</h2>
           <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>
+          {building.slug.startsWith("zameen-") && (
+            <p className="mt-4 rounded-card border border-line/15 bg-paper-2 p-4 text-xs leading-relaxed text-ink/60">
+              {site.name} independently manages and rents apartments inside {building.name}.
+              We are not Zameen.com and are not affiliated with, endorsed by, or acting on
+              behalf of Zameen.com or the building&apos;s developer.{" "}
+              <Link href="/about" className="font-semibold underline">
+                Read more
+              </Link>
+              .
+            </p>
+          )}
         </div>
         <div className="rounded-card border border-line/15 bg-paper-2 p-6">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted">What’s nearby</h2>

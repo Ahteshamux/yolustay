@@ -132,6 +132,24 @@ export const sitePages: SitePage[] = [
     description:
       "Message Yolu Stay on WhatsApp to book an apartment, a car with driver, or private security in Lahore.",
   },
+  {
+    key: "about",
+    path: "/about",
+    label: "About",
+    note: "Business identity and the disclaimer that we're an independent operator, not the developer, of any building we list — added for both visitor trust and Google Ads policy review.",
+    title: "About Yolu Stay",
+    description:
+      "Yolu Stay is an independent apartment management and booking service in Lahore — not a developer, not a real estate portal, and not affiliated with either.",
+  },
+  {
+    key: "privacy-policy",
+    path: "/privacy-policy",
+    label: "Privacy policy",
+    note: "Standard privacy disclosure — required reading for Google Ads/Analytics account review, not just a nice-to-have.",
+    title: "Privacy Policy — Yolu Stay",
+    description:
+      "How Yolu Stay collects, uses and protects information from website visitors and guests, including data shared over WhatsApp and phone.",
+  },
 ];
 
 export function getSitePage(key: string) {
