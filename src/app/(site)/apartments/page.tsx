@@ -50,6 +50,35 @@ export default async function ApartmentsPage() {
         message={`Hi ${site.name}! I'm browsing your apartments and would like help choosing one.`}
         cta="Ask us on WhatsApp"
       />
+
+      {/* The full list, unfiltered — the same set a crawler sees on first load. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              name: "Serviced apartments in Lahore",
+              numberOfItems: apartments.length,
+              itemListElement: apartments.map((a, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `${site.url}/apartments/${a.slug}`,
+                name: a.name,
+              })),
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+                { "@type": "ListItem", position: 2, name: "Apartments", item: `${site.url}/apartments` },
+              ],
+            },
+          ]),
+        }}
+      />
     </>
   );
 }

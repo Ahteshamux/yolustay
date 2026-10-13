@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
-import { getCachedApartments, getCachedBuildings, getCachedPosts } from "@/db/cached";
+import { getCachedApartments, getCachedBuildingsWithInventory, getCachedPosts } from "@/db/cached";
 
 export const revalidate = 60;
 
@@ -25,7 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [apartments, posts, buildings] = await Promise.all([
     getCachedApartments(),
     getCachedPosts(),
-    getCachedBuildings(),
+    // Empty buildings are noindexed, so they stay out of here too.
+    getCachedBuildingsWithInventory(),
   ]);
 
   // The home page is "/" rather than the bare domain: a <loc> naming a host

@@ -5,6 +5,7 @@ import { getCachedPostBySlug, getCachedPosts } from "@/db/cached";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { DEFAULT_OG_IMAGES } from "@/lib/pageMetadata";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
   postDefaults,
@@ -45,11 +46,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : undefined,
       // Without this a shared link is a wall of text. WhatsApp is where these
       // get passed around, so the cover earns its keep here more than anywhere.
-      images: post.coverImage ? [post.coverImage] : undefined,
+      // A post without a cover falls back to the site card: returning an
+      // openGraph object here replaces the layout's, image included.
+      images: post.coverImage ? [post.coverImage] : DEFAULT_OG_IMAGES,
     },
-    twitter: post.coverImage
-      ? { card: "summary_large_image", images: [post.coverImage] }
-      : undefined,
+    twitter: {
+      card: "summary_large_image",
+      images: post.coverImage ? [post.coverImage] : DEFAULT_OG_IMAGES,
+    },
   };
 }
 

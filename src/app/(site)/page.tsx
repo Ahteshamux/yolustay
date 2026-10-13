@@ -15,6 +15,7 @@ import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
+import { countWord } from "@/lib/format";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import { homeFaqs } from "@/data/faqs";
@@ -198,10 +199,7 @@ function TrustStrip() {
   );
 }
 
-const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-
 function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
-  const countWord = COUNT_WORDS[buildings.length] ?? String(buildings.length);
   const areas = new Set(buildings.map((b) => b.area));
   const areaLabel =
     areas.size > 1 ? "across DHA, Gulberg and Johar Town" : "minutes from the boulevard";
@@ -210,7 +208,7 @@ function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
     <section className="bg-paper-2 py-16 sm:py-20">
       <div className="section">
         <SectionHeading
-          title={`${countWord} addresses, one standard`}
+          title={`${countWord(buildings.length)} addresses, one standard`}
           subtitle={`Pick the tower that suits your plans — ${areaLabel}`}
           href="/buildings"
           linkLabel="All buildings"
@@ -308,7 +306,8 @@ function SecurityTeaser({ photos }: { photos: Record<string, string> }) {
               href="/security"
               className="rounded-full border border-white/20 px-5 py-3 text-center text-sm font-semibold transition hover:bg-white/10"
             >
-              Learn more
+              {/* "Learn more" alone tells a crawler nothing about where it goes. */}
+              About our security service
             </Link>
           </div>
         </div>

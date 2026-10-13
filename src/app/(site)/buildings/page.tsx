@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { getCachedApartments, getCachedBuildings } from "@/db/cached";
+import { getCachedApartments, getCachedBuildingsWithInventory } from "@/db/cached";
+import { countWord } from "@/lib/format";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SmartImage from "@/components/SmartImage";
@@ -19,13 +20,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BuildingsPage() {
-  const [all, buildings] = await Promise.all([getCachedApartments(), getCachedBuildings()]);
+  const [all, buildings] = await Promise.all([
+    getCachedApartments(),
+    getCachedBuildingsWithInventory(),
+  ]);
+  const areas = new Set(buildings.map((b) => b.area));
 
   return (
     <>
       <PageHeader
-        title="Five towers. One standard of service"
-        subtitle="We manage apartments inside Lahore's most recognisable DHA addresses. Pick a building to see everything available in it"
+        title={`${countWord(buildings.length)} towers. One standard of service`}
+        subtitle={`We manage apartments inside ${
+          areas.size > 1 ? "recognisable towers across DHA, Gulberg and Johar Town" : "one of Lahore's most recognisable towers"
+        }. Pick a building to see everything available in it`}
       />
 
       <div className="section space-y-6 py-10">

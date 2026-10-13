@@ -104,6 +104,19 @@ export async function getCachedApartmentsByBuilding(buildingSlug: string) {
   return all.filter((a) => a.buildingSlug === buildingSlug);
 }
 
+/**
+ * Buildings with at least one published apartment.
+ *
+ * A building page with nothing to book reads as a broken page to a visitor
+ * and as a soft 404 to a crawler, so an empty building drops out of the
+ * listings, the footer and the sitemap, and its page is noindexed. It comes
+ * back on its own the moment a unit is published in it.
+ */
+export async function getCachedBuildingsWithInventory() {
+  const [buildings, apartments] = await Promise.all([getCachedBuildings(), getCachedApartments()]);
+  return buildings.filter((b) => apartments.some((a) => a.buildingSlug === b.slug));
+}
+
 /** The ones flagged for the home page. */
 export async function getCachedFeaturedApartments() {
   const all = await getCachedApartments();

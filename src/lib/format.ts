@@ -19,3 +19,10 @@ export function slugify(input: string) {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
+
+const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
+/** 6 → "Six", for headings. Past ten the digits read better anyway. */
+export function countWord(n: number) {
+  return COUNT_WORDS[n] ?? String(n);
+}

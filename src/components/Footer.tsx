@@ -2,10 +2,10 @@ import Link from "next/link";
 import { site } from "@/data/site";
 
 import WhatsAppButton from "./WhatsAppButton";
-import { getCachedBuildings } from "@/db/cached";
+import { getCachedBuildingsWithInventory } from "@/db/cached";
 
 export default async function Footer() {
-  const buildings = await getCachedBuildings();
+  const buildings = await getCachedBuildingsWithInventory();
 
   return (
     <footer className="mt-24 bg-ink text-white">

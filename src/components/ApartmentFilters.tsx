@@ -287,20 +287,24 @@ export default function ApartmentFilters({
       <h1 className="mb-4 text-base font-bold text-ink">
         {results.length} {results.length === 1 ? "apartment" : "apartments"} in{" "}
         {building === "all"
-          ? "DHA Lahore"
+          ? "Lahore"
           : (buildings.find((b) => b.slug === building)?.name ?? "Lahore")}
       </h1>
 
       {results.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((apartment) => (
-            <ApartmentCard
-              key={apartment.slug}
-              apartment={apartment}
-              building={buildings.find((b) => b.slug === apartment.buildingSlug)}
-            />
-          ))}
-        </div>
+        <>
+          {/* Cards are h3s; without this they skip a level under the h1. */}
+          <h2 className="sr-only">Available apartments</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((apartment) => (
+              <ApartmentCard
+                key={apartment.slug}
+                apartment={apartment}
+                building={buildings.find((b) => b.slug === apartment.buildingSlug)}
+              />
+            ))}
+          </div>
+        </>
       ) : (
         <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
           <p className="text-base font-semibold">Nothing matches those filters</p>

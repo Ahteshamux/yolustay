@@ -18,7 +18,9 @@
   --color-ink-2: #141417;
   --color-ink-3: #1e1e22;
   --color-line: #2a2a30;
-  --color-muted: #8b8b94;
+  /* Small grey labels sit on white and paper-2. #8b8b94 managed 3.4:1 there,
+     under the 4.5:1 that 11px text needs; this clears it on both (5.3 / 4.9). */
+  --color-muted: #6b6b73;
   --color-paper: #ffffff;
   --color-paper-2: #f6f6f4;
 

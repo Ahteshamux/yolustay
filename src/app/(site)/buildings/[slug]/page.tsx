@@ -11,6 +11,7 @@ import FaqList from "@/components/FaqList";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ZameenDisclaimer from "@/components/ZameenDisclaimer";
 import { buildingFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
 import { slugsForPrerender } from "@/lib/prerender";
@@ -37,11 +38,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!building) return {};
 
   const defaults = buildingDefaults(building);
+  const units = await getCachedApartmentsByBuilding(building.slug);
 
   return {
     title: resolveTitleMetadata(building, defaults.title),
     description: resolveSeoDescription(building, defaults.description),
     alternates: { canonical: `/buildings/${building.slug}` },
+    // Nothing to book means nothing worth ranking. The page still works for
+    // anyone who has the link, and is indexable again once a unit goes live.
+    ...(units.length === 0 && { robots: { index: false, follow: true } }),
   };
 }
 
@@ -107,17 +112,7 @@ export default async function BuildingPage({ params }: Props) {
         <div>
           <h2 className="text-xl font-bold">About {building.name}</h2>
           <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>
-          {building.slug.startsWith("zameen-") && (
-            <p className="mt-4 rounded-card border border-line/15 bg-paper-2 p-4 text-xs leading-relaxed text-ink/60">
-              {site.name} independently manages and rents apartments inside {building.name}.
-              We are not Zameen.com and are not affiliated with, endorsed by, or acting on
-              behalf of Zameen.com or the building&apos;s developer.{" "}
-              <Link href="/about" className="font-semibold underline">
-                Read more
-              </Link>
-              .
-            </p>
-          )}
+          <ZameenDisclaimer building={building} className="mt-4" />
         </div>
         <div className="rounded-card border border-line/15 bg-paper-2 p-6">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted">What’s nearby</h2>

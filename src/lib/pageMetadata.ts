@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCachedPageSeo } from "@/db/cached";
 import { getSitePageByPath } from "@/data/pages";
+import { site } from "@/data/site";
 
 /**
  * Builds the metadata for one of the fixed pages, applying whatever the admin
@@ -40,8 +41,16 @@ export async function pageMetadata(
     // Open Graph inherits the same words unless the page says otherwise, so
     // a description edited in the admin does not leave a stale one behind
     // on WhatsApp and Facebook previews.
-    openGraph: extra?.openGraph
-      ? { title, description, ...extra.openGraph }
-      : { title, description },
+    //
+    // The image has to be repeated here: Next replaces a parent's openGraph
+    // object rather than merging into it, so returning one at all drops the
+    // root layout's default card, and every share of these pages went out
+    // blank.
+    openGraph: { title, description, images: DEFAULT_OG_IMAGES, ...extra?.openGraph },
   };
 }
+
+/** The site-wide share card, for any page that has no image of its own. */
+export const DEFAULT_OG_IMAGES = [
+  { url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — serviced apartments in Lahore` },
+];

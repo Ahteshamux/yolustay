@@ -65,6 +65,19 @@ function lines(value: FormDataEntryValue | null) {
  * article into a <title>. Empty stays empty: the fallback is resolved when the
  * page renders, by src/lib/seo.ts, not frozen into the row at save time.
  */
+/**
+ * Collapses runs of whitespace and trims. Names are pasted from WhatsApp and
+ * spreadsheets, and "Gold Crest  " with two trailing spaces went on to print
+ * "Gold Crest  ?" in FAQ schema and "Gold Crest , DHA" in every alt text and
+ * breadcrumb that built on it.
+ */
+function tidy(value: string) {
+  return value.replace(/\s+/g, " ").trim();
+}
+
+/** A required name, tidied before it is checked, so "   " still fails. */
+const nameField = z.string().transform(tidy).pipe(z.string().min(1, "Name is required").max(120));
+
 const seoSchema = z.object({
   seoFocusKeyword: z.string().max(200),
   seoTitle: z.string().max(300),
@@ -90,10 +103,10 @@ function readSeoForm(formData: FormData, imageCount: number) {
   while (imageAlts.length && !imageAlts[imageAlts.length - 1]) imageAlts.pop();
 
   return {
-    seoFocusKeyword: String(formData.get("seoFocusKeyword") ?? "").trim(),
-    seoTitle: String(formData.get("seoTitle") ?? "").trim(),
-    seoDescription: String(formData.get("seoDescription") ?? "").trim(),
-    seoH1: String(formData.get("seoH1") ?? "").trim(),
+    seoFocusKeyword: tidy(String(formData.get("seoFocusKeyword") ?? "")),
+    seoTitle: tidy(String(formData.get("seoTitle") ?? "")),
+    seoDescription: tidy(String(formData.get("seoDescription") ?? "")),
+    seoH1: tidy(String(formData.get("seoH1") ?? "")),
     imageAlts,
   };
 }
@@ -124,7 +137,7 @@ function errorText(error: unknown) {
 
 const buildingSchema = z.object({
   slug: z.string().min(1, "Web address is required").max(80),
-  name: z.string().min(1, "Name is required").max(120),
+  name: nameField,
   area: z.string().max(120),
   city: z.string().max(80),
   blurb: z.string().max(300),
@@ -204,7 +217,7 @@ export async function deleteBuildingAction(formData: FormData) {
 
 const apartmentSchema = z.object({
   slug: z.string().min(1, "Slug is required").max(80),
-  name: z.string().min(1, "Name is required").max(120),
+  name: nameField,
   buildingSlug: z.string().min(1, "Pick a building"),
   bedrooms: z.coerce.number().int().min(0).max(20),
   bathrooms: z.coerce.number().int().min(0).max(20),
@@ -466,7 +479,7 @@ const CAR_CATEGORIES = ["Sedan", "SUV", "Van", "Luxury"] as const;
 
 const carSchema = z.object({
   slug: z.string().min(1, "Web address is required").max(80),
-  name: z.string().min(1, "Name is required").max(120),
+  name: nameField,
   category: z.enum(CAR_CATEGORIES),
   pricePkr: z.coerce.number().int().min(0).max(100_000_000),
   priceUsd: z.coerce.number().int().min(0).max(1_000_000),
@@ -596,9 +609,9 @@ export async function savePageSeoAction(
   if (!page) return { error: "That page does not exist." };
 
   const parsed = pageSeoSchema.safeParse({
-    seoFocusKeyword: String(formData.get("seoFocusKeyword") ?? "").trim(),
-    seoTitle: String(formData.get("seoTitle") ?? "").trim(),
-    seoDescription: String(formData.get("seoDescription") ?? "").trim(),
+    seoFocusKeyword: tidy(String(formData.get("seoFocusKeyword") ?? "")),
+    seoTitle: tidy(String(formData.get("seoTitle") ?? "")),
+    seoDescription: tidy(String(formData.get("seoDescription") ?? "")),
   });
 
   if (!parsed.success) {

@@ -43,8 +43,11 @@ export default function SmartImage({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
-        loading={loading}
+        // `priority` is deprecated in Next 16 and no longer emits
+        // fetchpriority, so the hero photo (the LCP element on every listing)
+        // was queued behind everything else on a slow phone.
+        fetchPriority={priority ? "high" : undefined}
+        loading={priority ? "eager" : loading}
         draggable={false}
         className={`object-cover ${className}`}
       />
