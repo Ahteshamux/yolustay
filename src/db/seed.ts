@@ -81,6 +81,8 @@ async function seedPostRows() {
       internalLinks: [...p.internalLinks],
       status: p.status,
       publishedAt: p.date ? new Date(p.date) : null,
+      coverImage: p.coverImage ?? null,
+      imageAlts: [...(p.imageAlts ?? [])],
     };
 
     const [existing] = await db

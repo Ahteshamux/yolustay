@@ -31,6 +31,10 @@ export type Post = {
   status: PostStatus;
   /** ISO date. Set when publishing. */
   date?: string;
+  /** Cover image shown on the post and shared link previews. */
+  coverImage?: string;
+  /** Alt text for the cover image, aligned with the database field shape. */
+  imageAlts?: string[];
   /** Markdown-ish body, added when the post is written. */
   body?: string;
 };
@@ -39,20 +43,131 @@ export const posts: Post[] = [
   // ── Wave 1: commercial intent — these earn money soonest ──────────
   {
     slug: "serviced-apartment-vs-hotel-lahore-cost",
-    title: "Serviced apartment vs hotel in Lahore: what ten nights actually costs",
+    title: "Hotel vs Apartment in Lahore: What Ten Nights Actually Costs",
     excerpt:
-      "We priced the same ten-night trip both ways — room rate, breakfast, laundry, and the meals you stop eating out once there's a kitchen.",
+      "A practical hotel-versus-apartment answer for Lahore: cost, privacy, kitchens, security, family space, and the checks to make before paying.",
     headKeyword: "serviced apartments Lahore",
     longTailKeywords: [
       "serviced apartment vs hotel Lahore",
       "cheaper than hotel Lahore long stay",
       "10 night stay Lahore cost",
       "apartment hotel DHA Lahore price comparison",
+      "hotel vs apartment Lahore",
+      "short term rental apartment vs hotel in Lahore",
     ],
     audience: "Someone with a 1–3 week trip already booked, comparing options",
     targetWords: 1400,
-    internalLinks: ["/apartments", "/buildings/gold-crest"],
-    status: "planned",
+    internalLinks: [
+      "/apartments",
+      "/buildings/gold-crest",
+      "/blog/booking-lahore-apartment-whatsapp-checklist",
+      "/blog/what-serviced-actually-means-lahore",
+      "/contact",
+    ],
+    status: "published",
+    date: "2026-10-14",
+    coverImage: "/images/blog/hotel-vs-apartment-lahore-og.png",
+    imageAlts: [
+      "Hotel room and serviced apartment living room in Lahore shown side by side for a short stay comparison.",
+    ],
+    body: `<p>If you are staying in Lahore for one or two nights, a good hotel is usually the easier choice. If you are staying a week or more, travelling with family, working from the room, or trying to avoid eating every meal outside, a managed apartment often makes more sense.</p>
+
+<blockquote><p><strong>Quick answer:</strong> choose a hotel for short trips, room service, daily front-desk help, and predictable brand standards. Choose a serviced apartment for more space, a kitchen, family privacy, laundry, and a lower cost per person over longer stays. For Lahore, the right answer depends less on the word "hotel" or "apartment" and more on whether the place can prove the exact unit, the total price, check-in documents, visitor rules, and support before you pay.</p></blockquote>
+
+<p>That is the real question people ask on Reddit too. Recent Lahore threads are not just asking "which is cheaper?" They ask whether the place is safe, clean, private, family friendly, close to Gulberg or DHA, and whether an apartment listing is legit before money changes hands. We used those questions as demand language, not as proof that one option is always safer than the other.</p>
+
+<h2>The short verdict</h2>
+<table>
+<thead><tr><th>Situation</th><th>Better pick</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>1-2 nights, solo or couple</td><td>Hotel</td><td>Fast check-in, front desk, breakfast, fewer moving parts.</td></tr>
+<tr><td>5-10 nights</td><td>Apartment</td><td>The kitchen, living room, washing machine, and per-person space start to matter.</td></tr>
+<tr><td>Family of 4-6</td><td>Apartment</td><td>One two-bed apartment can replace two hotel rooms.</td></tr>
+<tr><td>First-time visitor with no local contact</td><td>Good hotel or verified operator</td><td>Accountability matters more than the category.</td></tr>
+<tr><td>Business trip with meetings in Gulberg/DHA</td><td>Depends on location</td><td>Stay near the work, not near a cheaper headline rate.</td></tr>
+</tbody>
+</table>
+
+<h2>What ten nights can cost in Lahore</h2>
+<p>Here is the arithmetic a guest should actually do. Public hotel rates change by date and occupancy, so treat this as a dated comparison, not a permanent price list. On public booking pages checked around October 2026, Arena by Pearl Continental showed a Standard King from PKR 20,880 for one night, while Nishat Gulberg listed a Deluxe King at $84 on its room page. Nishat's booking flow also notes a refundable deposit per room per night and mandatory CNIC/passport for guests. Recheck the exact dates before booking because hotel pricing moves.</p>
+
+<table>
+<thead><tr><th>Option</th><th>Nightly example</th><th>10-night room/apartment cost</th><th>What changes the real bill</th></tr></thead>
+<tbody>
+<tr><td>Hotel, one room</td><td>PKR 20,880</td><td>PKR 208,800</td><td>Breakfast, laundry, extra bed, taxes, deposit policy, transport.</td></tr>
+<tr><td>Hotel, two rooms for a family</td><td>PKR 20,880 x 2</td><td>PKR 417,600</td><td>Families often need two rooms, or one suite if available.</td></tr>
+<tr><td>Yolu Gold Crest 2-bed</td><td>PKR 19,999</td><td>PKR 199,990</td><td>One apartment for up to 5 guests, kitchen, living room, housekeeping.</td></tr>
+<tr><td>Yolu Gold Crest duplex 2-bed</td><td>PKR 27,999</td><td>PKR 279,990</td><td>More space, two floors, two bathrooms, family layout.</td></tr>
+<tr><td>Yolu Penta Square 3-bed</td><td>PKR 34,999</td><td>PKR 349,990</td><td>Works for larger families where hotel rooms multiply quickly.</td></tr>
+</tbody>
+</table>
+
+<p>The apartment does not win every time. A hotel breakfast buffet, daily room service, and a trained front desk have real value. But for ten nights, the hotel bill often grows sideways: laundry, eating out, extra beds, second rooms, and rides back and forth because the room is too small to spend the day in.</p>
+
+<h2>What real Lahore guests worry about</h2>
+<p>Reddit threads about Lahore stays repeat the same short list of worries. One visitor asked whether they should use a hotel or Airbnb while trying to stay near Old Lahore and the railway station. A family looking around Gulberg asked whether Park House-style apartment listings were "legit." Another traveller said they were avoiding Airbnb because of scam and safety concerns, while a couple looking around Gulberg/DHA cared about comfort, cleanliness, and a peaceful environment.</p>
+
+<p>Those are good questions. They are also the reason a generic "apartments are cheaper" answer is too thin. A cheap apartment with vague photos, unclear check-in, and no accountable operator is not a bargain. A known hotel with clean rooms and a front desk may be the better buy even if the room is smaller.</p>
+
+<h2>Where hotels win</h2>
+<p>Hotels win on service certainty. If you want a reception desk, breakfast downstairs, room service, luggage storage, a known brand, and less back-and-forth before check-in, book a hotel. This is especially true for first-time visitors, older parents, solo travellers arriving late, and anyone staying only one or two nights.</p>
+
+<p>Hotels also make sense when location beats space. If your work is in Gulberg for two days, a decent Gulberg hotel can beat a better apartment in DHA simply because Lahore traffic will tax you twice a day. A Reddit answer to a hotel query made the same practical point: for a short stay, stay closer to the places you need to visit.</p>
+
+<h2>Where apartments win</h2>
+<p>Apartments win when the stay becomes daily life. Ten nights is not just sleeping. It is breakfast, laundry, ironing clothes, food delivery, calls, children needing a separate room, and someone wanting tea at midnight without getting dressed for a lobby.</p>
+
+<p>A serviced apartment gives you a living room, kitchen, fridge, washing machine where the unit has one, and more privacy after the one-time check-in. For families, the saving is not only nightly rate. It is avoiding the second hotel room and the constant restaurant bill.</p>
+
+<p>Yolu apartments also carry the same core service layer across the site: high-speed Wi-Fi, smart TV with Netflix, air conditioning, 24/7 backup power, daily housekeeping, and 24/7 reception and security. That matters because "apartment" on its own does not promise service. A managed apartment does.</p>
+
+<h2>Safety and ID: what is actually being checked?</h2>
+<p>In Lahore, a serious stay should not be anonymous. PITB says Hotel Eye is used to log hotel check-ins and that Punjab made it mandatory for hotels to use the system in October 2016. The Punjab Information of Temporary Residents Act 2015 is the broader legal framework around collecting information about tenants and temporary residents. In simple terms: an ID check is not automatically a red flag. A vague or excessive document demand is.</p>
+
+<p>For a normal Yolu apartment booking, check-in is ID-only: CNIC or passport. No nikah nama. No marriage certificate. No private cameras inside the apartment. The stay is registered, and after that the apartment is yours privately. That is different from promising "100% safe," which no honest operator can promise. The safer question is: who controls the keys, who is at the building entrance, what is registered, and who answers at night?</p>
+
+<h2>Apartment, Airbnb, or direct operator?</h2>
+<p>Do not mix these up. "Apartment" is the physical space. "Airbnb" is a platform. "Direct operator" is the person or company responsible for the unit. The risk changes depending on which one you are dealing with.</p>
+
+<p>Airbnb itself warns guests not to take bookings or pre-booking communication off-platform because doing so can remove platform protections and increase fraud risk. Airbnb also bans indoor security cameras in listings, while allowing limited disclosed outdoor devices under its policy. Those rules are useful if you book through Airbnb. They are not proof that every Lahore apartment outside Airbnb is unsafe, and they are not Yolu's rules. They are platform rules.</p>
+
+<p>For a direct booking in Lahore, replace platform trust with operator proof. Ask for the exact apartment, building, floor if shareable, total payable amount, cancellation policy, deposit policy, ID requirement, visitor rules, and what happens if the unit is unavailable. If those answers stay vague, stop.</p>
+
+<h2>A simple decision rule</h2>
+<p><strong>Choose a hotel if</strong> the trip is short, you need a desk downstairs, you want breakfast and room service, you are arriving at an odd hour with no patience for coordination, or the hotel puts you closer to your work.</p>
+
+<p><strong>Choose a serviced apartment if</strong> the stay is five nights or longer, you are travelling with family, you need a kitchen, you want a separate living room, you dislike eating out every meal, or you would otherwise need two hotel rooms.</p>
+
+<p><strong>Choose neither yet if</strong> the host or hotel cannot answer the basics in writing. Price is not useful until you know the exact unit or room, the total cost, the ID requirement, deposit, check-in time, cancellation terms, and support number.</p>
+
+<h2>Questions to ask before you pay</h2>
+<ol>
+<li>Can you send the exact room or apartment photos, not only building photos?</li>
+<li>What is the total price for my dates, including taxes, cleaning, extra bed, and any deposit?</li>
+<li>What ID is required at check-in: CNIC, passport, or anything else?</li>
+<li>Is the stay registered through the building/hotel process?</li>
+<li>Who answers if AC, Wi-Fi, water, or power fails at night?</li>
+<li>Are visitors allowed, and what is the rule before they arrive?</li>
+<li>For apartments: is there any camera inside the unit? The answer should be no.</li>
+<li>For families: how many bathrooms, beds, and mattresses are actually included?</li>
+</ol>
+
+<h2>Best answer for Lahore</h2>
+<p>For two nights, book a good hotel near your work or the places you want to visit. For ten nights, compare a hotel against a real serviced apartment, not against the word "Airbnb." Use the total bill, not just the nightly rate.</p>
+
+<p>If you want the apartment side of that comparison, start with <a href="/apartments">Yolu's available Lahore apartments</a>, the <a href="/buildings/gold-crest">Gold Crest building page</a>, and the <a href="/blog/booking-lahore-apartment-whatsapp-checklist">WhatsApp booking checklist</a>. Send your dates and ask for one exact unit, one exact total, and the check-in rules in writing. That answer will tell you more than the category ever will.</p>
+
+<h2>Sources and reader-question research</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/pakistan/comments/1q9d33o/hotels_and_airbnb_in_lahore/">Reddit: Hotels and Airbnb in Lahore</a> - used for reader questions around hotel versus Airbnb and areas to stay.</li>
+<li><a href="https://www.reddit.com/r/airbnbpakistan/comments/1sytqll/lf_apartment_in_lahore_3_nights_in_or_around/">Reddit: apartment around Gulberg for family</a> - used for questions about legitimacy, family suitability, and building choice.</li>
+<li><a href="https://www.reddit.com/r/airbnbpakistan/comments/1vliusd/hotel_stay_in_lahore/">Reddit: hotel/stay in Lahore</a> - used for safety, cleanliness, location, and scam-concern language.</li>
+<li><a href="https://www.reddit.com/r/Lahore/comments/1sq5g4t/best_and_budget_under_15k_hotels_in_lahore_for/">Reddit: budget couple hotel in Lahore</a> - used for comfort, cleanliness, peaceful environment, and DHA/Gulberg decision language.</li>
+<li><a href="https://pitb.gov.pk/hotel_eye">PITB Hotel Eye</a> - official background on hotel check-in logging in Punjab.</li>
+<li><a href="https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=102085">Punjab Information of Temporary Residents Act 2015</a> - legal background for temporary resident information.</li>
+<li><a href="https://www.airbnb.com/help/article/209">Airbnb off-platform policy</a> and <a href="https://www.airbnb.com/help/article/3061">Airbnb camera policy</a> - platform-specific booking and privacy rules, not Lahore law.</li>
+<li><a href="https://bookings.pchotels.com/?chain=SEP&amp;hotel=PCNPK&amp;locale=en-US">Arena by Pearl Continental booking page</a> and <a href="https://nishathotels.com/room-listing/gulberg/">Nishat Gulberg room page</a> - public hotel-rate references checked for the cost example.</li>
+</ul>`,
   },
   {
     slug: "furnished-apartment-dha-lahore-monthly-cost",
