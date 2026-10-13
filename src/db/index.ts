@@ -51,7 +51,8 @@ function createClient() {
     debug: process.env.DB_LOG
       ? (_conn, query) => console.log("[sql]", query.replace(/\s+/g, " ").slice(0, 80))
       : undefined,
-    // Required by Supabase's transaction pooler (port 6543).
+    // Not needed on the session pooler (5432) this site uses, but harmless,
+    // and it keeps a URL accidentally pointed at 6543 from erroring outright.
     prepare: false,
     // Without these a connection that dies quietly — pooler timeout, NAT drop,
     // flaky link — is never noticed, and every later query waits on it forever.
