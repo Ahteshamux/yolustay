@@ -52,9 +52,16 @@ const nextConfig: NextConfig = {
    */
   allowedDevOrigins: ["10.*.*.*", "192.168.*.*", "172.16.*.*", "127.0.0.1"],
 
-  // Local verification runs against a single-connection test database.
-  // Unset in normal use, so builds stay parallel.
-  ...(process.env.BUILD_SINGLE_WORKER ? { experimental: { cpus: 1 } } : {}),
+  experimental: {
+    // Hostinger's build box kills the process silently when the webpack
+    // compile runs it out of memory ("Failed to build" with no error, right
+    // after "Creating an optimized production build"). Next documents this
+    // as low-risk: lower peak memory for a slightly slower compile.
+    webpackMemoryOptimizations: true,
+    // Local verification runs against a single-connection test database.
+    // Unset in normal use, so builds stay parallel.
+    ...(process.env.BUILD_SINGLE_WORKER ? { cpus: 1 } : {}),
+  },
   // The database is in Sydney and the build is not, so a page render is a
   // handful of cross-region round trips. Sixty seconds is Next's default and
   // was tight enough that pages failed and retried on a slow link, which reads
