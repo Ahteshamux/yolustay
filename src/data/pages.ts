@@ -61,6 +61,42 @@ export const sitePages: SitePage[] = [
       "Furnished apartments in Lahore on a nightly basis — no lease, no deposit, no agent. Studios to 3-bed across DHA, Gulberg and Johar Town. Booked on WhatsApp.",
   },
   {
+    key: "monthly-rental",
+    path: "/monthly-rental-apartments-lahore",
+    label: "Monthly rental apartments",
+    note: "The pair to the daily page — monthly and six-month stays, 10–15% off the nightly rate.",
+    title: "Monthly Rental Apartments in Lahore",
+    description:
+      "Furnished, serviced apartments in Lahore by the month or for six months, 10–15% below the nightly rate. DHA, Gulberg and Johar Town, booked on WhatsApp.",
+  },
+  {
+    key: "area-dha",
+    path: "/apartments-in-dha-lahore",
+    label: "Area: DHA",
+    note: "Area page — Gold Crest (Phase 4) and Penta Square (Phase 5). Buildings and units come from the data.",
+    title: "Apartments for Rent in DHA Lahore",
+    description:
+      "Furnished, serviced apartments in DHA Phase 4 and 5, Lahore — Gold Crest and Penta Square, each with a mall in the building. Nightly or monthly, on WhatsApp.",
+  },
+  {
+    key: "area-gulberg",
+    path: "/apartments-in-gulberg-lahore",
+    label: "Area: Gulberg",
+    note: "Area page — Park House, Indigo and Zameen Aurum. Buildings and units come from the data.",
+    title: "Apartments for Rent in Gulberg Lahore",
+    description:
+      "Furnished, serviced apartments in Gulberg, Lahore, minutes from Main Boulevard and Liberty Market. Studios and one-beds, nightly or monthly, on WhatsApp.",
+  },
+  {
+    key: "area-johar-town",
+    path: "/apartments-in-johar-town-lahore",
+    label: "Area: Johar Town",
+    note: "Area page — Zameen Opal, the lowest-priced building. Carries the Zameen disclaimer.",
+    title: "Apartments for Rent in Johar Town Lahore",
+    description:
+      "Furnished apartments in Johar Town, Lahore, near the Expo Centre and Emporium Mall. Our lowest rates, from studios to two-bedrooms, nightly or monthly.",
+  },
+  {
     key: "studio-apartments",
     path: "/studio-apartments-lahore",
     label: "Studio apartments",

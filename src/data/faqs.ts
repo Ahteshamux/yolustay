@@ -271,3 +271,92 @@ export const dailyRentalFaqs: Faq[] = [
     a: "No agent, no finder's fee, no viewing appointments. You message us directly, we confirm the exact unit and price in the same chat, and check-in is one ID verification at reception.",
   },
 ];
+
+/*
+ * The area pages and /monthly-rental-apartments-lahore.
+ *
+ * Every answer restates a fact the site already publishes elsewhere (the
+ * building pages, the homepage FAQ, the contact FAQ), phrased for the area or
+ * stay length — nothing here is new information. Airport times are left out
+ * on purpose: the homepage and the Gold Crest page disagree (10–15 min vs 35)
+ * and neither goes on a third page until the owner confirms which is right.
+ */
+export const dhaApartmentsFaqs: Faq[] = [
+  {
+    q: "Which DHA phases do you have apartments in?",
+    a: "Two. Gold Crest is in DHA Phase 4, with the apartments on floors five to fourteen above Gold Crest Mall. Penta Square is in DHA Phase 5, on the upper residential floors of the main tower beside Penta Square Mall.",
+  },
+  {
+    q: "Are the DHA apartments inside a mall?",
+    a: "Both buildings have a mall attached. Gold Crest Mall sits directly below the Gold Crest apartments, and Penta Square has its mall in the same complex, so food, groceries and shops do not involve going outside.",
+  },
+  {
+    q: "Is parking free at the DHA apartments?",
+    a: "Yes. Gold Crest and Penta Square both include free covered basement parking for guests.",
+  },
+  {
+    q: "Gold Crest or Penta Square — which DHA building should I choose?",
+    a: "Gold Crest is the busier of the two, with the mall right below. Penta Square is quieter, with the apartments on the upper residential floors away from the mall traffic. Our guide to choosing between them goes through it in detail.",
+  },
+];
+
+export const gulbergApartmentsFaqs: Faq[] = [
+  {
+    q: "Which buildings do you have apartments in, in Gulberg?",
+    a: "Park House, Indigo and Zameen Aurum. All three are a few minutes from Main Boulevard and Liberty Market.",
+  },
+  {
+    q: "Which Gulberg apartments are close to MM Alam Road?",
+    a: "Zameen Aurum and Park House both sit near MM Alam Road, one of Lahore's best-known streets for restaurants, cafes and shopping.",
+  },
+  {
+    q: "Is there a cheaper option in Gulberg?",
+    a: "Park House is our lowest-priced building in Gulberg. It was built as studios and one-bedrooms only, so the apartments are compact by design and priced to match.",
+  },
+  {
+    q: "Is Indigo a hotel or an apartment building?",
+    a: "Indigo Heights operates as a hotel and suites building, with lifts, round-the-clock security and basement parking. You book directly with us, the same way as any other Yolu Stay apartment.",
+  },
+];
+
+export const joharTownApartmentsFaqs: Faq[] = [
+  {
+    q: "Where are your Johar Town apartments?",
+    a: "In Zameen Opal, Johar Town — handy for the Expo Centre, Emporium Mall, and the hospitals and offices along Khayaban-e-Firdousi.",
+  },
+  {
+    q: "Is Johar Town cheaper than DHA or Gulberg?",
+    a: "Yes. Zameen Opal is our lowest-priced tier anywhere in Lahore, with studios from PKR 9,500 a night.",
+  },
+  {
+    q: "Can a student book an apartment in Johar Town without a guardian?",
+    a: "Yes. Any guest 18 or older can book directly with a valid CNIC. No guardian or family member is needed.",
+  },
+  {
+    q: "Is Yolu Stay part of Zameen.com?",
+    a: "No. We independently manage and rent apartments inside Zameen Opal. We are not Zameen.com and are not affiliated with Zameen.com or the building's developer.",
+  },
+];
+
+export const monthlyRentalFaqs: Faq[] = [
+  {
+    q: "How much cheaper is a monthly stay than paying by the night?",
+    a: "Monthly and six-month bookings get a flat 10 to 15 percent off the standard nightly rate. Message us your dates and the apartment for the exact figure.",
+  },
+  {
+    q: "Are utility bills included in a long stay?",
+    a: "Six-month bookings come in two versions: with utility bills included, or without. Tell us which you prefer when you ask for a quote.",
+  },
+  {
+    q: "What do I need to book an apartment for a month?",
+    a: "The same as for one night: a CNIC or passport, original or a clear copy. There are no questions about marital status or purpose of stay.",
+  },
+  {
+    q: "Can I turn a short stay into a monthly one?",
+    a: "Yes. If a few nights turn into a month, ask on the same WhatsApp thread and we'll move you to the long-stay rate, subject to the apartment being free.",
+  },
+  {
+    q: "Which buildings can I book monthly?",
+    a: "All of them. Every Yolu Stay apartment, in DHA, Gulberg and Johar Town, is available by the month or for six months.",
+  },
+];

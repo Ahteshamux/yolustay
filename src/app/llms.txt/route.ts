@@ -57,6 +57,10 @@ ${site.name} is independent. It is not affiliated with Zameen.com or with any bu
 
 - [All apartments](${site.url}/apartments)
 - [Daily rental apartments](${site.url}/daily-rental-apartments-lahore)
+- [Monthly rental apartments](${site.url}/monthly-rental-apartments-lahore)
+- [Apartments in DHA](${site.url}/apartments-in-dha-lahore)
+- [Apartments in Gulberg](${site.url}/apartments-in-gulberg-lahore)
+- [Apartments in Johar Town](${site.url}/apartments-in-johar-town-lahore)
 - [Studio apartments](${site.url}/studio-apartments-lahore)
 - [1-bedroom apartments](${site.url}/1-bedroom-apartments-lahore)
 - [2 and 3-bedroom apartments](${site.url}/2-bedroom-apartments-lahore)

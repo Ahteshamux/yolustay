@@ -147,6 +147,12 @@ const DESCRIPTIONS: Record<string, string> = {
 
 /** slug → fields to set (on top of whitespace tidying) */
 const BUILDINGS: Record<string, Partial<typeof buildings.$inferInsert>> = {
+  // Added 15 Oct: the description began " Mall & Residency runs to…" — the
+  // building's own name had been lost from the front of it.
+  "gold-crest": {
+    about:
+      "Gold Crest Mall & Residency runs to fourteen floors above ground over four basements, with the apartments on floors five to fourteen. Layouts go from studio to three-bedroom, and the mall sits directly below, so shops and food do not involve going outside.",
+  },
   "indigo": { seoH1: "Indigo Apartments for Rent in Gulberg, Lahore" },
   "zameen-aurum": {
     seoTitle: "Zameen Aurum Flats for Rent in Gulberg, Lahore",

@@ -38,15 +38,22 @@ export default async function Footer() {
             </div>
           </div>
 
+          {/* Real landing pages rather than ?bedrooms= filters: the filters
+              canonicalise to /apartments, so a sitewide link to them told
+              Google about four URLs it was then told to ignore. */}
           <FooterCol title="Apartments">
-            <FooterLink href="/apartments?bedrooms=0">Studio apartments</FooterLink>
-            <FooterLink href="/apartments?bedrooms=1">One bedroom</FooterLink>
-            <FooterLink href="/apartments?bedrooms=2">Two bedroom</FooterLink>
-            <FooterLink href="/apartments?bedrooms=3">Three bedroom</FooterLink>
+            <FooterLink href="/studio-apartments-lahore">Studio apartments</FooterLink>
+            <FooterLink href="/1-bedroom-apartments-lahore">One bedroom</FooterLink>
+            <FooterLink href="/2-bedroom-apartments-lahore">Two &amp; three bedroom</FooterLink>
+            <FooterLink href="/daily-rental-apartments-lahore">Daily rentals</FooterLink>
+            <FooterLink href="/monthly-rental-apartments-lahore">Monthly rentals</FooterLink>
             <FooterLink href="/apartments">All apartments</FooterLink>
           </FooterCol>
 
-          <FooterCol title="Buildings">
+          <FooterCol title="Areas & buildings">
+            <FooterLink href="/apartments-in-dha-lahore">DHA</FooterLink>
+            <FooterLink href="/apartments-in-gulberg-lahore">Gulberg</FooterLink>
+            <FooterLink href="/apartments-in-johar-town-lahore">Johar Town</FooterLink>
             {buildings.map((b) => (
               <FooterLink key={b.slug} href={`/buildings/${b.slug}`}>
                 {b.name}
