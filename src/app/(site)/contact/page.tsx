@@ -80,13 +80,15 @@ export default function ContactPage() {
               href={`tel:${site.phone}`}
               className="text-base font-bold hover:underline"
             >
-              +92 302 3142826
+              {site.phoneDisplay}
             </a>
             <p className="mt-1 text-sm text-ink/60">Call us directly anytime for bookings and support</p>
           </InfoCard>
 
-          <InfoCard title="Office">
+          {/* Not "Office": there is no walk-in desk, and the label promised one. */}
+          <InfoCard title="Based in">
             <p className="text-sm leading-relaxed text-ink/70">{site.address}</p>
+            <p className="mt-1 text-sm text-ink/60">No walk-in office — bookings are by WhatsApp or phone.</p>
           </InfoCard>
 
           <InfoCard title="Email">

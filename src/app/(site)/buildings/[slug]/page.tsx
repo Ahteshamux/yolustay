@@ -166,29 +166,65 @@ export default async function BuildingPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: site.url,
+          __html: JSON.stringify([
+            {
+              /*
+               * The building as a place. The business schema is
+               * deliberately city-level (it is run from a private address);
+               * this is where the address a guest actually goes to lives.
+               * containsPlace ties it to each unit's Apartment node, and the
+               * units point back with containedInPlace. No geo until real
+               * building coordinates are confirmed: a guessed pin is worse
+               * than none.
+               */
+              "@context": "https://schema.org",
+              "@type": "ApartmentComplex",
+              "@id": `${site.url}/buildings/${building.slug}#building`,
+              name: building.name,
+              description: building.about || building.blurb,
+              url: `${site.url}/buildings/${building.slug}`,
+              ...(building.image && {
+                image: building.image.startsWith("http") ? building.image : `${site.url}${building.image}`,
+              }),
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: `${building.name}, ${building.area}`,
+                addressLocality: building.city || "Lahore",
+                addressRegion: "Punjab",
+                addressCountry: "PK",
               },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Buildings",
-                item: `${site.url}/buildings`,
+              numberOfAvailableAccommodationUnits: {
+                "@type": "QuantitativeValue",
+                value: units.length,
               },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: building.name,
-              },
-            ],
-          }),
+              containsPlace: units.map((u) => ({
+                "@id": `${site.url}/apartments/${u.slug}#accommodation`,
+              })),
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: site.url,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Buildings",
+                  item: `${site.url}/buildings`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: building.name,
+                },
+              ],
+            },
+          ]),
         }}
       />
     </>

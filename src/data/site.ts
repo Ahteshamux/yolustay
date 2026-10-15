@@ -19,6 +19,12 @@ export const site = {
    * swapped in without touching the WhatsApp links.
    */
   phone: "+923023142826",
+  /**
+   * How the number is printed, everywhere. It was "314 2826" in some places
+   * and "3142826" in others; directories and Google compare the business's
+   * phone across sources, and one format is one fewer mismatch.
+   */
+  phoneDisplay: "+92 302 314 2826",
 
   email: "hello@yolu.pk",
   address: "DHA Phase 5, Lahore, Punjab, Pakistan",
@@ -31,6 +37,9 @@ export const site = {
     facebook: "https://www.facebook.com/profile.php?id=61567618155173",
   },
 } as const;
+
+/** The business's node in structured data, so other graphs can refer to it by id. */
+export const BUSINESS_ID = `${site.url}/#business`;
 
 /** Build a wa.me deep link with a pre-filled message. */
 export function waLink(message: string) {

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { getCachedBuildings } from "@/db/cached";
+import { getCachedBuildingsWithInventory } from "@/db/cached";
 import { site } from "@/data/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 60;
 
 export default async function AboutPage() {
-  const buildings = await getCachedBuildings();
+  // Only buildings with something to book: Opus empty, still listed here,
+  // contradicted every other page the moment its last unit came off.
+  const buildings = await getCachedBuildingsWithInventory();
 
   return (
     <>
@@ -74,7 +76,7 @@ export default async function AboutPage() {
               <dd className="mt-1">{site.name}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Office</dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Based in</dt>
               <dd className="mt-1">{site.address}</dd>
             </div>
             <div>

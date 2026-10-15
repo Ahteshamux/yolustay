@@ -2,7 +2,8 @@ import { getCachedApartments } from "@/db/cached";
 import Analytics from "@/components/Analytics";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { site } from "@/data/site";
+import { BUSINESS_ID, site } from "@/data/site";
+import { AREAS } from "@/lib/areas";
 
 /** Chrome for every public page. The admin section deliberately skips this. */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -38,6 +39,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LodgingBusiness",
+            "@id": BUSINESS_ID,
             name: site.name,
             description: site.description,
             url: site.url,
@@ -45,17 +47,16 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             email: site.email,
             image: `${site.url}/og-image.jpg`,
             priceRange,
+            // City-level only. The business is run from a private residence
+            // with no walk-in office, so its Business Profile hides the
+            // address, and the schema should not publish what the profile
+            // hides — no street, and no map pin. The buildings guests
+            // actually go to carry their own location on their own pages.
             address: {
               "@type": "PostalAddress",
               addressLocality: "Lahore",
               addressRegion: "Punjab",
               addressCountry: "PK",
-              streetAddress: site.address,
-            },
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: 31.4697,
-              longitude: 74.3762,
             },
             openingHoursSpecification: {
               "@type": "OpeningHoursSpecification",
@@ -71,10 +72,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               opens: "00:00",
               closes: "23:59",
             },
-            areaServed: {
-              "@type": "City",
-              name: "Lahore",
-            },
+            areaServed: Object.values(AREAS).map((area) => ({
+              "@type": "Place",
+              name: `${area.name}, Lahore`,
+              containedInPlace: { "@type": "City", name: "Lahore" },
+            })),
             sameAs: [
               site.socials.instagram,
               site.socials.facebook,
