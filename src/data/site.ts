@@ -27,8 +27,8 @@ export const site = {
   url: "https://yolustay.com",
 
   socials: {
-    instagram: "https://instagram.com/",
-    facebook: "https://facebook.com/",
+    instagram: "https://www.instagram.com/yolustay/",
+    facebook: "https://www.facebook.com/profile.php?id=61567618155173",
   },
 } as const;
 
