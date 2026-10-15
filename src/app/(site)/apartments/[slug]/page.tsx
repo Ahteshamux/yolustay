@@ -177,7 +177,16 @@ export default async function ApartmentPage({ params }: Props) {
           {apartment.description.trim() && (
             <section className="mt-10">
               <h2 className="text-xl font-bold">About this apartment</h2>
-              <p className="mt-3 leading-relaxed text-ink/70">{apartment.description}</p>
+              {/* A blank line in the admin starts a new paragraph. */}
+              {apartment.description
+                .split(/\n\s*\n/)
+                .map((para) => para.trim())
+                .filter(Boolean)
+                .map((para, i) => (
+                  <p key={i} className="mt-3 leading-relaxed text-ink/70">
+                    {para}
+                  </p>
+                ))}
             </section>
           )}
 
