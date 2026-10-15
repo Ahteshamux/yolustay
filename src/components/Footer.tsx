@@ -36,6 +36,16 @@ export default async function Footer() {
                 Call +92 302 3142826
               </a>
             </div>
+            <div className="mt-5 flex items-center gap-3">
+              <SocialLink href={site.socials.instagram} label="Yolu Stay on Instagram">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+              </SocialLink>
+              <SocialLink href={site.socials.facebook} label="Yolu Stay on Facebook">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </SocialLink>
+            </div>
           </div>
 
           {/* Real landing pages rather than ?bedrooms= filters: the filters
@@ -113,6 +123,23 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
       <h3 className="text-sm font-semibold uppercase tracking-widest text-brand-on-dark">{title}</h3>
       <ul className="mt-4 space-y-2.5">{children}</ul>
     </div>
+  );
+}
+
+function SocialLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      title={label}
+      className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/60 transition hover:border-brand-on-dark hover:text-brand-on-dark"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]" aria-hidden="true">
+        {children}
+      </svg>
+    </a>
   );
 }
 
