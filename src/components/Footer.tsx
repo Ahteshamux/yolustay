@@ -73,8 +73,8 @@ export default async function Footer() {
 
           <FooterCol title="Contact">
             <li className="text-sm text-white/60">
-              <span className="mb-1 block text-white">Based in</span>
-              {site.address}
+              <span className="mb-1 block text-white">Service area</span>
+              {site.serviceArea}
             </li>
             <li className="text-sm text-white/60">
               <span className="mb-1 block text-white">WhatsApp</span>

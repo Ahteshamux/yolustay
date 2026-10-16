@@ -86,8 +86,8 @@ export default function ContactPage() {
           </InfoCard>
 
           {/* Not "Office": there is no walk-in desk, and the label promised one. */}
-          <InfoCard title="Based in">
-            <p className="text-sm leading-relaxed text-ink/70">{site.address}</p>
+          <InfoCard title="Service area">
+            <p className="text-sm leading-relaxed text-ink/70">{site.serviceArea}</p>
             <p className="mt-1 text-sm text-ink/60">No walk-in office — bookings are by WhatsApp or phone.</p>
           </InfoCard>
 

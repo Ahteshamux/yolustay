@@ -27,7 +27,13 @@ export const site = {
   phoneDisplay: "+92 302 314 2826",
 
   email: "hello@yolu.pk",
-  address: "DHA Phase 5, Lahore, Punjab, Pakistan",
+  /**
+   * Where the business works, not where it is run from. The business is run
+   * from a private residence with no walk-in office, so no street or phase is
+   * published anywhere — the Business Profile hides its address, and the site
+   * says the same thing every listing will: the areas served.
+   */
+  serviceArea: "DHA, Gulberg and Johar Town, Lahore",
 
   /** Used for canonical URLs and Open Graph. */
   url: "https://yolustay.com",

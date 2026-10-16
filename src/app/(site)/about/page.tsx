@@ -76,8 +76,8 @@ export default async function AboutPage() {
               <dd className="mt-1">{site.name}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Based in</dt>
-              <dd className="mt-1">{site.address}</dd>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Service area</dt>
+              <dd className="mt-1">{site.serviceArea}</dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Email</dt>
