@@ -16,7 +16,16 @@ const BUCKET = process.env.SUPABASE_BUCKET || "yolu";
 
 export async function POST(request: Request) {
   if (!(await isAuthenticated())) {
-    return NextResponse.json({ error: "Not authorised" }, { status: 401 });
+    // Nearly always a 12-hour session that ran out while a form sat open: the
+    // page still renders, only the upload is refused. Both uploaders print
+    // this verbatim, so say what to do rather than just "Not authorised".
+    return NextResponse.json(
+      {
+        error:
+          "Your sign-in has expired. Sign in again at /admin/login in a new tab, then come back and choose the photos again — nothing on this page is lost.",
+      },
+      { status: 401 },
+    );
   }
 
   const url = process.env.SUPABASE_URL;
