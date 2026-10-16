@@ -96,6 +96,64 @@ where a listing appears:
 
 Saving updates the live site straight away. The first photo is the cover.
 
+### Adding apartments from Slack
+
+Post the photos in Slack with the title and price as the caption, and the
+apartment is saved as a draft:
+
+> Gold Crest Blue 1 bed, 15000
+
+Send all the photos in one message (Slack allows ten). `18k` means 18,000. If
+the title names a building, a bedroom count (`studio`, `2 bed`, `3BHK`) or a
+size (`1100 sqft`), those are filled in too. The bot replies in the thread
+with a link to the draft. Open it in the admin, write the description (or ask
+Claude Code to, with the `apartment-description` skill), and switch on
+**Published**.
+
+Nothing goes live on its own: every Slack apartment is unpublished until you
+publish it.
+
+**One-time setup**
+
+1. Go to <https://api.slack.com/apps> → **Create New App** → **From a
+   manifest**, pick your workspace, and paste:
+
+   ```yaml
+   display_information:
+     name: Yolu Apartments
+   features:
+     bot_user:
+       display_name: Yolu Apartments
+       always_online: true
+   oauth_config:
+     scopes:
+       bot: [channels:history, groups:history, im:history, chat:write, files:read]
+   settings:
+     event_subscriptions:
+       request_url: https://yolustay.com/api/slack
+       bot_events: [message.channels, message.groups, message.im]
+   ```
+
+2. **Install to Workspace**. Copy the **Bot User OAuth Token** (`xoxb-…`)
+   from *OAuth & Permissions* and the **Signing Secret** from *Basic
+   Information*.
+3. In Hostinger, add these environment variables and redeploy:
+
+   | Variable | Value |
+   |---|---|
+   | `SLACK_BOT_TOKEN` | the `xoxb-…` token |
+   | `SLACK_SIGNING_SECRET` | the signing secret |
+   | `SLACK_ALLOWED_USERS` | Slack member IDs allowed to add apartments, comma-separated |
+   | `SLACK_CHANNEL_ID` | optional: only listen in this channel (DMs always work) |
+
+   If you don't know your member ID, leave `SLACK_ALLOWED_USERS` empty, send
+   the bot a photo, and it will reply with your ID.
+4. Slack only checks the Request URL once the site is live with the new
+   variables. If the manifest step said the URL wasn't verified, go to *Event
+   Subscriptions* and press **Retry**.
+5. Create a channel such as `#new-apartments` and type `/invite @Yolu Apartments`.
+   Or just DM the bot.
+
 **Blog** — the twenty planned posts are already loaded with their briefs
 (audience, keywords, key points) visible beside the editor. Write the body as
 simple HTML, switch **Status** to Published, and save.

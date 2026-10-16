@@ -71,6 +71,13 @@ export default function ApartmentForm({
               className="h-11 w-full rounded-xl border border-line/25 bg-white px-3 text-sm
                          focus:border-ink focus:outline-none"
             >
+              {/* Slack drafts whose caption named no building arrive without
+                  one. Showing the first building instead would look chosen. */}
+              {!buildingSlug && (
+                <option value="" disabled>
+                  Choose a building
+                </option>
+              )}
               {buildings.map((b) => (
                 <option key={b.slug} value={b.slug}>
                   {b.name} — {b.area}
