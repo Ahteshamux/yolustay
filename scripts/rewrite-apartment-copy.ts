@@ -41,7 +41,7 @@ type Copy = {
   description: string;
 };
 
-const COPY: Record<string, Copy> = {
+export const COPY: Record<string, Copy> = {
   /* ── Gold Crest, DHA Phase 4 ── */
 
   "2-bhk-gold-crest-apartment": {
@@ -416,6 +416,31 @@ Penta Square is the DHA Phase 5 complex with the mall in its own block, and our 
 
 Penta Square sits in DHA Phase 5, with the mall in a separate block and our apartments on the quieter residential floors above. Families in town for a wedding, relatives visiting from abroad and groups who would otherwise book two hotel rooms can all stay under one roof, short-term or by the month. Housekeeping is daily, parking is covered, and the generator keeps every room's AC running.`,
   },
+
+  /* Added 16 Oct 2026: the two Penta Square drafts, published by
+   * scripts/publish-penta-drafts.ts. */
+
+  "penta-square-one-bed-apartment-dha": {
+    seoFocusKeyword: "furnished 1 bed apartment penta square dha",
+    seoDescription:
+      "Furnished 1-bed apartment in Penta Square, DHA Phase 5: gold-flecked walls, a quilted bed, a bay-window lounge and a washing machine. Daily or monthly.",
+    summary:
+      "Gold-flecked wallpaper, a quilted headboard with brass inlays and a bay window: the compact Penta Square one-bed.",
+    description: `Gold-flecked wallpaper runs through the whole flat and sets the look: a cream quilted headboard with thin brass inlays, gold lamps either side of the bed, a cream dressing table with a framed mirror, and an arched floor mirror by the window. The bedroom is a separate room with wood floors. The lounge has a grey velvet L-shaped sofa around a glass-and-gold coffee table, tucked into a bay window, and the speckled granite kitchen counter doubles as a breakfast bar for two. There is a ceramic hob, a water dispenser and a washing machine, and the bathroom has a vessel basin and a glass shower.
+
+At 797 sq ft it is the smaller of our two Penta Square one-bedrooms, sized for a couple or a solo guest rather than a family. Penta Square is in DHA Phase 5, with its own mall on the ground and second floors, so food and groceries do not need a car. The washing machine makes it a practical monthly rental in DHA; housekeeping is still daily, reception is staffed around the clock, and the generator keeps the AC on through load-shedding.`,
+  },
+
+  "studio-penta-square": {
+    seoFocusKeyword: "studio apartment penta square dha lahore",
+    seoDescription:
+      "Studio apartment in Penta Square, DHA Lahore: a black-and-gold bed, tub chairs at a checkerboard table and a Smeg hob, with a mall in the complex.",
+    summary:
+      "Green floral bedding, a black-and-gold headboard and two tub chairs at a checkerboard table: our only Penta Square studio.",
+    description: `One long room, laid out in zones. At one end is the bed, with a black headboard trimmed in gold, green floral bedding, two spiral pendant lights and a red waterfall painting above. In the middle, two black tub chairs face each other across a checkerboard side table under a brass arc lamp, beside a walnut slatted panel and a floating TV shelf. The kitchen runs along the opposite wall: granite counters, a Smeg ceramic hob and a washing machine. The bathroom has marble-look walls, a glass shower and a vessel basin.
+
+This is our only studio in Penta Square, the DHA Phase 5 complex with a mall on its ground and second floors. It suits one person or a couple, for a short stay, a work trip or a month in DHA, and the washing machine means a longer booking does not involve a laundry run. Reception is staffed around the clock, parking is covered, housekeeping comes daily, and a message to us gets a reply within five minutes.`,
+  },
 };
 
 /* ── Checks: the script refuses to write copy that breaks the skill's rules. ── */
@@ -423,7 +448,7 @@ Penta Square sits in DHA Phase 5, with the mall in a separate block and our apar
 const BANNED = /\b(modern|contemporary|stylish|elegant|thoughtfully|welcoming|ideal|perfect|nestled|boasts|premium|state-of-the-art)\b/i;
 const opener = (s: string) => s.toLowerCase().split(/\s+/).slice(0, 2).join(" ");
 
-function check() {
+export function check() {
   const problems: string[] = [];
   const openers = new Map<string, string>();
   for (const [slug, c] of Object.entries(COPY)) {
@@ -499,4 +524,5 @@ async function main() {
   process.exit(0);
 }
 
-main();
+// Only when run directly, so other scripts can import COPY and check().
+if (process.argv[1]?.endsWith("rewrite-apartment-copy.ts")) main();
