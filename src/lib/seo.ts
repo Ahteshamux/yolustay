@@ -202,8 +202,8 @@ export function postDefaults(input: { title: string; excerpt: string }): SeoDefa
 
 /**
  * The URL as Google renders it in a result — host first, then the path in
- * breadcrumbs. `https://yolu.pk/apartments/penta-studio-suite` becomes
- * "yolu.pk › apartments › penta-studio-suite".
+ * breadcrumbs. `https://yolustay.com/apartments/penta-studio-suite` becomes
+ * "yolustay.com › apartments › penta-studio-suite".
  */
 export function breadcrumbUrl(path: string) {
   const host = site.url.replace(/^https?:\/\//, "").replace(/\/$/, "");

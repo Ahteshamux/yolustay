@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
 import PageHeader from "@/components/PageHeader";
 import { site } from "@/data/site";
+import { CookieSettingsLink } from "@/components/CookieConsent";
+
+/** Google's own page on what it does with data from sites using Analytics.
+ * Linking it is how its terms ask sites to explain the processing. */
+const GOOGLE_PARTNER_SITES = "https://policies.google.com/technologies/partner-sites";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/privacy-policy");
 }
 
-const lastUpdated = "23 September 2026";
+const lastUpdated = "17 October 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -45,13 +50,17 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>Site usage data</strong> — pages viewed, general location (city-level),
-              device type and how you arrived at the site, collected automatically through
-              Google Analytics.
+              device type, how you arrived at the site, and whether you tapped a WhatsApp or
+              phone link. This is collected by Google Analytics: a script on each page sends it
+              to Google, using a cookie that holds a random ID for your browser so repeat visits
+              can be counted. It does not include your name, phone number or anything you type
+              to us.
             </li>
             <li>
-              <strong>Advertising data</strong> — if you arrive from a Google ad, Google
-              records which ad and keyword led to your visit and whether you went on to
-              message us, so we can measure which ads are working.
+              <strong>Advertising data</strong> — we advertise on Google, and our Google
+              Analytics account is linked to our Google Ads account. If you arrive from one of
+              our ads, Google records which ad and keyword led to your visit and whether you went
+              on to message us, so we can measure which ads are working.
             </li>
           </ul>
         </section>
@@ -77,21 +86,55 @@ export default function PrivacyPolicyPage() {
             governing how it handles data:
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li><strong>Google Analytics</strong> — site usage measurement.</li>
-            <li><strong>Google Ads</strong> — ad performance measurement.</li>
+            <li>
+              <strong>Google Analytics</strong> — site usage measurement. See{" "}
+              <a href={GOOGLE_PARTNER_SITES} className="font-semibold hover:underline" target="_blank" rel="noopener noreferrer">
+                How Google uses information from sites or apps that use our services
+              </a>
+              .
+            </li>
+            <li><strong>Google Ads</strong> — ad performance measurement, through the linked Analytics account.</li>
             <li><strong>WhatsApp Business</strong> — booking conversations, governed by WhatsApp/Meta&apos;s own privacy policy.</li>
             <li><strong>Hotel Eye (Punjab Police)</strong> — legally mandated guest registration.</li>
           </ul>
         </section>
 
-        <section>
+        <section id="cookies" className="scroll-mt-24">
           <h2 className="text-xl font-extrabold text-ink">5. Cookies</h2>
           <p className="mt-3">
-            This site uses cookies set by Google Analytics and Google Ads to measure traffic
-            and ad performance. These do not identify you personally. You can disable cookies
-            in your browser settings at any time; the site will still work, though we won&apos;t
-            be able to measure your visit.
+            This site uses cookies set by Google Analytics to measure traffic and ad performance.
+            They hold a random identifier for your browser, not your name or contact details. We
+            set no other cookies.
           </p>
+          <p className="mt-3">
+            <strong>Visitors in the European Economic Area, the UK and Switzerland:</strong> these
+            cookies stay off unless you allow them in the banner shown on your first visit.
+          </p>
+          <p className="mt-3">You can change your mind or opt out at any time:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <CookieSettingsLink className="font-semibold hover:underline" /> — reopen the banner
+              and allow or decline. The link is also at the bottom of every page.
+            </li>
+            <li>
+              Install the{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout" className="font-semibold hover:underline" target="_blank" rel="noopener noreferrer">
+                Google Analytics opt-out browser add-on
+              </a>
+              , which stops Google Analytics on every site.
+            </li>
+            <li>
+              Turn off personalised ads from Google in{" "}
+              <a href="https://myadcenter.google.com" className="font-semibold hover:underline" target="_blank" rel="noopener noreferrer">
+                My Ad Center
+              </a>
+              .
+            </li>
+            <li>
+              Block or delete cookies in your browser settings. The site works the same without
+              them; we just can&apos;t measure your visit.
+            </li>
+          </ul>
         </section>
 
         <section>

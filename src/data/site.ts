@@ -26,7 +26,7 @@ export const site = {
    */
   phoneDisplay: "+92 302 314 2826",
 
-  email: "hello@yolu.pk",
+  email: "info@yolustay.com",
   /**
    * Where the business works, not where it is run from. The business is run
    * from a private residence with no walk-in office, so no street or phase is

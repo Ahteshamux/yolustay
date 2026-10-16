@@ -3,6 +3,8 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import CookieConsent from "./CookieConsent";
+import { CONSENT_KEY, CONSENT_REGIONS, consentState } from "@/lib/consent";
 
 /**
  * The live GA4 property. A measurement ID is public — it ships in the page
@@ -98,8 +100,12 @@ export default function Analytics() {
 
   if (!GA_ID) return null;
 
+  // Consent comes before config. Europe and the UK default to denied (Google
+  // reads the country from the IP); everywhere else keeps working as before.
+  // A saved choice from the banner then overrides either default.
   return (
     <>
+      <CookieConsent />
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         strategy="afterInteractive"
@@ -107,6 +113,14 @@ export default function Analytics() {
       <Script id="ga-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', ${JSON.stringify({ ...consentState("denied"), region: CONSENT_REGIONS, wait_for_update: 500 })});
+gtag('consent', 'default', ${JSON.stringify(consentState("granted"))});
+try {
+  var choice = localStorage.getItem('${CONSENT_KEY}');
+  if (choice === 'granted' || choice === 'denied') {
+    gtag('consent', 'update', { ad_storage: choice, ad_user_data: choice, ad_personalization: choice, analytics_storage: choice });
+  }
+} catch (e) {}
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
       </Script>

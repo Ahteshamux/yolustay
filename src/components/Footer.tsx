@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 
 import WhatsAppButton from "./WhatsAppButton";
+import { CookieSettingsLink } from "./CookieConsent";
 import { getCachedBuildingsWithInventory } from "@/db/cached";
 
 export default async function Footer() {
@@ -109,6 +110,7 @@ export default async function Footer() {
           <div className="flex items-center gap-4">
             <Link href="/about" className="hover:text-white/70">About</Link>
             <Link href="/privacy-policy" className="hover:text-white/70">Privacy policy</Link>
+            <CookieSettingsLink className="hover:text-white/70" />
             <span>{site.city}</span>
           </div>
         </div>
