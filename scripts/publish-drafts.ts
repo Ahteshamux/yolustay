@@ -1,7 +1,9 @@
 /**
- * Publishes the two Penta Square drafts added in the admin on 16 Oct 2026.
+ * Publishes apartment drafts that were added in the admin with prices and
+ * photos only. Drafts already published are skipped, so the file doubles as a
+ * record of what each one was given and why.
  *
- * They arrived with prices and photos only. This fills the rest:
+ * 16 Oct 2026, the two Penta Square drafts:
  *   - copy from scripts/rewrite-apartment-copy.ts (written from the photos,
  *     per .claude/skills/apartment-description)
  *   - sizes from content/buildings-reference.md. Penta Square studios are
@@ -15,10 +17,20 @@
  *   - the one-bed's draft slug said "luxury-studio". It had never been
  *     published, so the address can still change without a redirect.
  *
+ * 17 Oct 2026, a Zameen Opal two-bed and the first Defence View (DVA) unit:
+ *   - Opal: launch inventory lists two-beds at 885 sq ft (1,053 with a maid's
+ *     room). Our other Opal two-beds are 1,202 with two bathrooms; this one
+ *     has one bathroom, which fits the 885 layout.
+ *   - DVA studio: the live Zameen rentals list DVA studios at 625–640 sq ft.
+ *     Its copy does not claim a generator or reception, which the owner has
+ *     not yet confirmed for DVA, so its amenities leave those out too.
+ *   - both draft slugs ("2-bed-in-zameen-opal", "studio-in-defence-view-
+ *     apartment-price") were never published, so they are renamed freely.
+ *
  * Prices are left exactly as entered.
  *
- *   npx tsx --env-file-if-exists=.env.local scripts/publish-penta-drafts.ts          # dry run
- *   npx tsx --env-file-if-exists=.env.local scripts/publish-penta-drafts.ts --apply
+ *   npx tsx --env-file-if-exists=.env.local scripts/publish-drafts.ts          # dry run
+ *   npx tsx --env-file-if-exists=.env.local scripts/publish-drafts.ts --apply
  */
 import { writeFileSync } from "node:fs";
 import { eq } from "drizzle-orm";
@@ -79,6 +91,39 @@ const DRAFTS: Record<string, Partial<typeof apartments.$inferInsert> & { slug: s
       ...STANDARD,
     ],
   },
+  "2-bed-in-zameen-opal": {
+    slug: "zameen-opal-2bhk-gallery",
+    name: "Zameen Opal 2BHK Gallery",
+    seoTitle: "2-Bed Flat for Rent in Zameen Opal, Johar Town Lahore",
+    seoH1: "Zameen Opal 2BHK Gallery",
+    bedrooms: 2,
+    bathrooms: 1,
+    guests: 4,
+    area: 885,
+    amenities: ["Two bedrooms", "Lounge with gallery wall", "Wardrobe wall", "Full-length lit mirror", ...STANDARD],
+  },
+  "studio-in-defence-view-apartment-price": {
+    slug: "dva-cinema-studio",
+    name: "DVA Cinema Studio",
+    seoTitle: "Cinema Studio Apartment in Defence View (DVA), Lahore",
+    seoH1: "DVA Cinema Studio",
+    bedrooms: 0,
+    bathrooms: 1,
+    guests: 2,
+    area: 625,
+    amenities: [
+      "Projector with pull-down screen",
+      "Starlit ceiling",
+      "Blackout curtains",
+      "L-shaped kitchen",
+      "Gas hob",
+      "Microwave",
+      "Fridge",
+      "High-speed Wi-Fi",
+      "Air conditioning",
+      "Daily housekeeping",
+    ],
+  },
 };
 
 async function main() {
@@ -95,11 +140,10 @@ async function main() {
 
   for (const [draftSlug, facts] of Object.entries(DRAFTS)) {
     const row = rows.find((r) => r.slug === draftSlug);
-    if (!row) {
-      console.log(`${draftSlug}: not found (already published?), skipped`);
+    if (!row || row.published) {
+      console.log(`${draftSlug}: ${row ? "already published" : "not found (renamed on publish)"}, skipped`);
       continue;
     }
-    if (row.published) throw new Error(`${draftSlug} is already published; this script only touches drafts`);
     if (facts.slug !== draftSlug && taken.has(facts.slug)) throw new Error(`${facts.slug} is already in use`);
     const copy = COPY[facts.slug];
     if (!copy) throw new Error(`no copy for ${facts.slug} in rewrite-apartment-copy.ts`);
@@ -125,7 +169,7 @@ async function main() {
   }
   if (!updates.length) process.exit(0);
 
-  const file = `scripts/publish-penta-drafts.backup-${Date.now()}.json`;
+  const file = `scripts/publish-drafts.backup-${Date.now()}.json`;
   writeFileSync(file, JSON.stringify(backup, null, 2));
   console.log(`\nBackup of previous values: ${file}`);
   for (const run of updates) await run();

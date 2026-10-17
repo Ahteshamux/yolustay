@@ -35,8 +35,13 @@ const slug = "defence-view-apartments-dva";
 const next = {
   // The pipe in "Defence View Apartments | DVA" ended up in every default
   // title and breadcrumb built from the name.
-  name: "Defence View Apartments (DVA)",
-  area: "Shanghai Road, opp. DHA Phase 4",
+  // 17 Oct: shortened again. Name and area print side by side on every card
+  // and in the search filters ("DEFENCE VIEW (DVA) · SHANGHAI ROAD"). The
+  // area must not start with "DHA": src/lib/areas.ts would then put DVA on
+  // the DHA page, which it is not part of. The full name stays in the title,
+  // H1 and about text, where people searching for it will see it.
+  name: "Defence View (DVA)",
+  area: "Shanghai Road",
   blurb: "Studios to three-bedrooms in five towers on Shanghai Road, directly opposite DHA Phase 4.",
   about:
     "Defence View Apartments, known locally as DVA, is a residential complex of five towers, each ground plus seven floors, built by Dupak Developers in KK Block on Shanghai Road, directly across from DHA Phase 4. Layouts run from studios to three-bedrooms, and the flats are roomier than the price band suggests: studios here are typically around 625 sq ft and two-bedrooms about 1,230. Lahore Ring Road is close by, which makes it a practical base for anyone splitting time between DHA and the rest of the city.",

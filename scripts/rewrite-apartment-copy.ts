@@ -441,6 +441,30 @@ At 797 sq ft it is the smaller of our two Penta Square one-bedrooms, sized for a
 
 This is our only studio in Penta Square, the DHA Phase 5 complex with a mall on its ground and second floors. It suits one person or a couple, for a short stay, a work trip or a month in DHA, and the washing machine means a longer booking does not involve a laundry run. Reception is staffed around the clock, parking is covered, housekeeping comes daily, and a message to us gets a reply within five minutes.`,
   },
+
+  /* Added 17 Oct 2026, published by scripts/publish-drafts.ts. */
+
+  "zameen-opal-2bhk-gallery": {
+    seoFocusKeyword: "2 bed flat for rent in johar town",
+    seoDescription:
+      "2-bed flat for rent in Johar Town at Zameen Opal: a gallery-wall lounge, a cream scalloped bedroom and a sage one. Sleeps four, booked on WhatsApp.",
+    summary:
+      "A gallery wall of framed art over a taupe bubble sofa, then two bedrooms in cream and sage.",
+    description: `Four framed pieces hang in a row like a small gallery above a deep taupe sofa built from soft rounded cushions, with a round marble table in front and a wall-mounted TV against dark stone. Mocha curtains run floor to ceiling. The two bedrooms are a step lighter. One has a cream scalloped bed under a backlit arched panel, a white wardrobe wall and a full-length mirror outlined in light; the other has sage walls, a banana-leaf panel set into an arch behind the headboard, and a glass pendant lamp.
+
+At around 885 sq ft, with two bedrooms and one bathroom for up to four guests, it is the most compact of our Zameen Opal two-beds, and a sensible pick for a family or friends who would rather spend on the trip than on floor space. Zameen Opal is in Johar Town, close to the Expo Centre, Emporium Mall and the hospitals on Khayaban-e-Firdousi. Staffed reception, lifts and covered parking are in the building, housekeeping comes daily, and the generator keeps the AC running through load-shedding.`,
+  },
+
+  "dva-cinema-studio": {
+    seoFocusKeyword: "studio apartment defence view lahore",
+    seoDescription:
+      "Studio apartment in Defence View (DVA), Lahore, opposite DHA Phase 4: a projector screen, a starlit ceiling and black bubble sofas. Daily or monthly.",
+    summary:
+      "A pull-down cinema screen, a starlit ceiling and black bubble sofas: a DVA studio built for film nights.",
+    description: `The main wall of this studio is a pull-down projector screen, and the room is arranged around it: black bubble sofas with cream cushions, a round black-and-gold coffee table, floor lamps for low light, and a ceiling set with fibre-optic stars. Blackout curtains close the room off completely, so a film at 3pm looks like a film at midnight. The bed sits at the far end under a black tufted headboard, and the kitchen is an L of dark wood and granite with a two-burner gas hob, an extractor hood, a microwave and a fridge.
+
+Studios at Defence View Apartments run to about 625 sq ft, generous for two. The building stands on Shanghai Road directly opposite DHA Phase 4, with Lahore Ring Road close by, so it is an easy short-term rental for anyone who wants DHA within reach without paying DHA tower rates. Housekeeping comes daily, and a message to us on WhatsApp gets a reply within five minutes, at any hour.`,
+  },
 };
 
 /* ── Checks: the script refuses to write copy that breaks the skill's rules. ── */
