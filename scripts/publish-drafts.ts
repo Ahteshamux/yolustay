@@ -29,9 +29,8 @@
  *
  * 18 Oct 2026, a Gold Crest one-bed sent in through the Slack bot:
  *   - 1,120 sq ft, given by the owner for this unit.
- *   - no bathroom photo, so it keeps the draft's one bathroom and the copy
- *     doesn't mention bathrooms. Correct it in the admin if it has two, as
- *     most of our Gold Crest one-beds do.
+ *   - one bathroom, confirmed by the owner (there is no bathroom photo, so
+ *     the copy doesn't describe it).
  *   - checked against the Dark Theme and Cozy listings: a different flat.
  *
  * Prices are left exactly as entered.
