@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BuildingForm from "@/components/admin/BuildingForm";
-import { getBuildingById } from "@/db/queries";
+import { getBuildingById, getPublishedApartments } from "@/db/queries";
+import { liveFiguresFor } from "@/lib/seo";
 
 export const metadata = { title: "Edit building" };
 export const dynamic = "force-dynamic";
@@ -12,6 +13,10 @@ export default async function EditBuildingPage({ params }: Props) {
   const { id } = await params;
   const building = await getBuildingById(id);
   if (!building) notFound();
+
+  // Uncached, like everything in the admin: the preview should reflect a unit
+  // published a second ago, not an hour ago.
+  const units = (await getPublishedApartments()).filter((a) => a.buildingSlug === building.slug);
 
   return (
     <>
@@ -32,7 +37,7 @@ export default async function EditBuildingPage({ params }: Props) {
         </Link>
       </div>
 
-      <BuildingForm building={building} />
+      <BuildingForm building={building} liveFigures={liveFiguresFor(units)} />
     </>
   );
 }

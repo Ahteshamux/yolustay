@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { getCachedApartments, getCachedBuildings } from "@/db/cached";
+import { getCachedApartments, getCachedBuildings, getCachedBuildingsWithInventory } from "@/db/cached";
 import ApartmentCard from "@/components/ApartmentCard";
 import FaqList from "@/components/FaqList";
 import PageHeader from "@/components/PageHeader";
@@ -25,9 +25,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 60;
 
 export default async function DailyRentalPage() {
-  const [apartments, buildings] = await Promise.all([
+  const [apartments, buildings, buildingsWithInventory] = await Promise.all([
     getCachedApartments(),
     getCachedBuildings(),
+    // The list below links to building pages; one with nothing to book would
+    // be a dead end for someone looking for tonight.
+    getCachedBuildingsWithInventory(),
   ]);
 
   const buildingMap = Object.fromEntries(buildings.map((b) => [b.slug, b]));
@@ -93,7 +96,7 @@ export default async function DailyRentalPage() {
       <section className="section pb-14">
         <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Where a nightly stay makes sense</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {buildings.map((b) => (
+          {buildingsWithInventory.map((b) => (
             <Link
               key={b.slug}
               href={`/buildings/${b.slug}`}

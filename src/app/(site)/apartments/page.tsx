@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { getCachedApartments, getCachedBuildings } from "@/db/cached";
+import { getCachedApartments, getCachedBuildingsWithInventory } from "@/db/cached";
 import { Suspense } from "react";
 import ApartmentFilters from "@/components/ApartmentFilters";
 import FaqList from "@/components/FaqList";
@@ -22,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ApartmentsPage() {
   const [apartments, buildings] = await Promise.all([
     getCachedApartments(),
-    getCachedBuildings(),
+    // The "Where to?" filter offers only buildings with something to book.
+    getCachedBuildingsWithInventory(),
   ]);
 
   return (

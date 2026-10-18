@@ -57,7 +57,8 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero buildings={buildings} />
+      {/* Only buildings with something to book: "Opus" with no units led to an empty search. */}
+      <Hero buildings={buildingsWithInventory} />
       <TrustStrip />
 
       {/* Featured apartments */}

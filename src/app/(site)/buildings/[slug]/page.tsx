@@ -17,10 +17,12 @@ import { site } from "@/data/site";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
   buildingDefaults,
+  liveFiguresFor,
   resolveH1,
   resolveImageAlt,
   resolveSeoDescription,
   resolveTitleMetadata,
+  withLiveFigures,
 } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -40,9 +42,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const defaults = buildingDefaults(building);
   const units = await getCachedApartmentsByBuilding(building.slug);
 
+  // {count} and {from} in the stored text are filled from the same units the
+  // page lists, so the snippet can never quote a price the page doesn't show.
+  const figures = liveFiguresFor(units);
+  const seo = {
+    seoTitle: withLiveFigures(building.seoTitle, figures),
+    seoDescription: withLiveFigures(building.seoDescription, figures),
+  };
+
   return {
-    title: resolveTitleMetadata(building, defaults.title),
-    description: resolveSeoDescription(building, defaults.description),
+    title: resolveTitleMetadata(seo, defaults.title),
+    description: resolveSeoDescription(seo, defaults.description),
     alternates: { canonical: `/buildings/${building.slug}` },
     // Nothing to book means nothing worth ranking. The page still works for
     // anyone who has the link, and is indexable again once a unit goes live.
@@ -56,7 +66,7 @@ export default async function BuildingPage({ params }: Props) {
   if (!building) notFound();
 
   const units = await getCachedApartmentsByBuilding(building.slug);
-  const from = units.length ? Math.min(...units.map((u) => u.pricePkr)) : 0;
+  const { from } = liveFiguresFor(units);
 
   return (
     <>

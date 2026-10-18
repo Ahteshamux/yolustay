@@ -97,6 +97,44 @@ export function resolveSeoDescription(
   return firstOf(seo.seoDescription, fallback);
 }
 
+/* ── Live figures ─────────────────────────────────────────────────── */
+
+/**
+ * A building's live inventory, for SEO text that quotes it.
+ *
+ * Google Ads compares the ad with the landing page, so a meta description
+ * that says "13 apartments from PKR 13,999" while the page lists 10 from
+ * 13,900 is a mismatch, and the account was suspended once already. A number
+ * typed into the description goes stale the first time a unit is added or
+ * repriced, so the description carries a placeholder instead and the page
+ * fills it on every render:
+ *
+ *   {count}  how many apartments are live in the building   → "10"
+ *   {from}   the lowest nightly price among them             → "13,900"
+ */
+export type LiveFigures = { count: number; from: number };
+
+/**
+ * Fills {count} and {from}. Text that uses them with nothing live to count
+ * comes back empty, so the caller falls back to the default rather than
+ * publishing "0 apartments from PKR 0".
+ */
+export function withLiveFigures(text: string, figures: LiveFigures | undefined) {
+  if (!/\{(count|from)\}/.test(text)) return text;
+  if (!figures || figures.count === 0) return "";
+  return text.replace(/\{(count|from)\}/g, (_, key: "count" | "from") =>
+    key === "count" ? String(figures.count) : figures.from.toLocaleString("en-US"),
+  );
+}
+
+/** The figures for one building, from its published units. */
+export function liveFiguresFor(units: { pricePkr: number }[]): LiveFigures {
+  return {
+    count: units.length,
+    from: units.length ? Math.min(...units.map((u) => u.pricePkr)) : 0,
+  };
+}
+
 /**
  * The on-page `<h1>`.
  *

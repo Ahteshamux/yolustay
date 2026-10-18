@@ -5,12 +5,19 @@ import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { saveBuildingAction } from "@/app/admin/actions";
 import type { BuildingRow } from "@/db/schema";
-import { buildingDefaults } from "@/lib/seo";
+import { buildingDefaults, type LiveFigures } from "@/lib/seo";
 import { Area, Card, Field, Num } from "./Fields";
 import ImageUploader from "./ImageUploader";
 import SeoCard from "./SeoCard";
 
-export default function BuildingForm({ building }: { building?: BuildingRow }) {
+export default function BuildingForm({
+  building,
+  liveFigures,
+}: {
+  building?: BuildingRow;
+  /** Live unit count and lowest price, for {count}/{from} in the SEO preview. */
+  liveFigures?: LiveFigures;
+}) {
   const action = saveBuildingAction.bind(null, building?.id ?? null);
   const [state, formAction] = useActionState(action, null);
 
@@ -110,6 +117,7 @@ export default function BuildingForm({ building }: { building?: BuildingRow }) {
             imageAlts: building?.imageAlts ?? [],
           }}
           fallbacks={defaults}
+          liveFigures={liveFigures ?? { count: 0, from: 0 }}
         />
       </div>
 

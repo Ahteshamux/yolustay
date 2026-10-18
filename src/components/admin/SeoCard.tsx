@@ -12,6 +12,8 @@ import {
   resolveTitleText,
   truncateForPreview,
   type CounterTone,
+  withLiveFigures,
+  type LiveFigures,
 } from "@/lib/seo";
 import { Card, Field } from "./Fields";
 
@@ -51,6 +53,12 @@ type Props = {
   };
   /** The listing's photos, live from the uploader above. */
   images: string[];
+  /**
+   * Buildings only: the live unit count and lowest price, so the preview fills
+   * {count} and {from} exactly as the page will. Absent elsewhere, where the
+   * placeholders have no meaning.
+   */
+  liveFigures?: LiveFigures;
 };
 
 export default function SeoCard({
@@ -61,6 +69,7 @@ export default function SeoCard({
   fallbacks,
   defaults,
   images,
+  liveFigures,
 }: Props) {
   const [title, setTitle] = useState(defaults.seoTitle);
   const [description, setDescription] = useState(defaults.seoDescription);
@@ -76,9 +85,14 @@ export default function SeoCard({
   // A brand-new listing has no live URL to break yet.
   const slugChanged = Boolean(savedSlug) && effectiveSlug !== savedSlug;
 
-  const previewTitle = resolveTitleText({ seoTitle: title }, fallbacks.title);
+  // With {count}/{from} filled, as the building page will render them. The
+  // counters below measure the same filled text, since that is what Google
+  // truncates.
+  const filledTitle = liveFigures ? withLiveFigures(title, liveFigures) : title;
+  const filledDescription = liveFigures ? withLiveFigures(description, liveFigures) : description;
+  const previewTitle = resolveTitleText({ seoTitle: filledTitle }, fallbacks.title);
   const previewDescription = resolveSeoDescription(
-    { seoDescription: description },
+    { seoDescription: filledDescription },
     fallbacks.description,
   );
 
@@ -116,7 +130,7 @@ export default function SeoCard({
           placeholder={truncateForPreview(fallbacks.title, 60)}
           className={seoInputClass}
         />
-        <Counter value={title} limit={SEO_LIMITS.title} fallbackNote="Using the default title" />
+        <Counter value={filledTitle} limit={SEO_LIMITS.title} fallbackNote="Using the default title" />
       </Field>
 
       <Field
@@ -155,7 +169,11 @@ export default function SeoCard({
 
       <Field
         label="Meta description"
-        hint="The grey text under the link. Aim for 150–160 characters."
+        hint={
+          liveFigures
+            ? "The grey text under the link. Aim for 150–160 characters. Write {count} and {from} instead of typing a unit count or price: the page fills them from the live apartments, so the snippet always matches the page and the ads."
+            : "The grey text under the link. Aim for 150–160 characters."
+        }
       >
         <textarea
           name="seoDescription"
@@ -167,7 +185,7 @@ export default function SeoCard({
                      focus:border-ink focus:outline-none"
         />
         <Counter
-          value={description}
+          value={filledDescription}
           limit={SEO_LIMITS.description}
           fallbackNote="Using the default description"
         />
