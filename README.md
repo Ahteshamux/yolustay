@@ -125,6 +125,9 @@ publish it.
      bot_user:
        display_name: Yolu Apartments
        always_online: true
+     app_home:
+       messages_tab_enabled: true
+       messages_tab_read_only_enabled: false
    oauth_config:
      scopes:
        bot: [channels:history, groups:history, im:history, chat:write, files:read]

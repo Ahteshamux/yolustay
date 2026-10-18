@@ -27,6 +27,13 @@
  *   - both draft slugs ("2-bed-in-zameen-opal", "studio-in-defence-view-
  *     apartment-price") were never published, so they are renamed freely.
  *
+ * 18 Oct 2026, a Gold Crest one-bed sent in through the Slack bot:
+ *   - 1,120 sq ft, given by the owner for this unit.
+ *   - no bathroom photo, so it keeps the draft's one bathroom and the copy
+ *     doesn't mention bathrooms. Correct it in the admin if it has two, as
+ *     most of our Gold Crest one-beds do.
+ *   - checked against the Dark Theme and Cozy listings: a different flat.
+ *
  * Prices are left exactly as entered.
  *
  *   npx tsx --env-file-if-exists=.env.local scripts/publish-drafts.ts          # dry run
@@ -122,6 +129,24 @@ const DRAFTS: Record<string, Partial<typeof apartments.$inferInsert> & { slug: s
       "High-speed Wi-Fi",
       "Air conditioning",
       "Daily housekeeping",
+    ],
+  },
+  "one-bed-in-gold-crest-price": {
+    slug: "gold-crest-1bhk-charcoal",
+    name: "Gold Crest 1BHK Charcoal",
+    seoTitle: "Charcoal 1-Bed Apartment in Gold Crest, DHA Phase 4",
+    seoH1: "Gold Crest 1BHK Charcoal",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 1120,
+    amenities: [
+      "Separate bedroom",
+      "L-shaped sofa",
+      "Round dining table",
+      "Open kitchen with breakfast counter",
+      "Hob and built-in oven",
+      ...STANDARD,
     ],
   },
 };

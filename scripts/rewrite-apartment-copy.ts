@@ -465,6 +465,19 @@ At around 885 sq ft, with two bedrooms and one bathroom for up to four guests, i
 
 Studios at Defence View Apartments run to about 625 sq ft, generous for two. The building stands on Shanghai Road directly opposite DHA Phase 4, with Lahore Ring Road close by, so it is an easy short-term rental for anyone who wants DHA within reach without paying DHA tower rates. Housekeeping comes daily, and a message to us on WhatsApp gets a reply within five minutes, at any hour.`,
   },
+
+  /* Added 18 Oct 2026, published by scripts/publish-drafts.ts. */
+
+  "gold-crest-1bhk-charcoal": {
+    seoFocusKeyword: "1 bedroom apartment in dha phase 4",
+    seoDescription:
+      "1 bedroom apartment in DHA Phase 4: 1,120 sq ft in Gold Crest with charcoal walls, a cream L-shaped sofa and an open kitchen. Daily or monthly stays.",
+    summary:
+      "Charcoal walls with everything light against them: a cream L-sofa, white lilies and a round timber table in Gold Crest.",
+    description: `Every wall in the lounge is charcoal, and everything set against it is light: a cream L-shaped sofa piled with grey and sand cushions, white lilies in tall black vases, and framed abstract art in green and gold. A round timber dining table with two black velvet chairs sits between the sofa and the open kitchen, which has a breakfast counter, a hob and a built-in oven. The bedroom keeps the dark wall behind a grey tufted headboard, with a gold-framed painting of figures under umbrellas above it, a velvet bench at the foot of the bed and floor-length striped curtains.
+
+At 1,120 sq ft for one bedroom, it gives a couple far more room than a hotel suite, and where our Dark Theme flat goes dark on the furniture too, this one keeps it pale. Gold Crest Mall is directly downstairs and DHA Phase 4's commercial area about three minutes away. The kitchen makes it a good monthly rental, not only a weekend base. Housekeeping comes daily, and the basement generator keeps the AC on when the grid drops.`,
+  },
 };
 
 /* ── Checks: the script refuses to write copy that breaks the skill's rules. ── */
