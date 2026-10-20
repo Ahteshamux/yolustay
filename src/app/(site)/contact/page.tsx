@@ -100,6 +100,28 @@ export default function ContactPage() {
             </p>
           </InfoCard>
 
+          <InfoCard title="Stayed with us?">
+            <a
+              href={site.google.review}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-base font-bold hover:underline"
+            >
+              Leave a review on Google
+            </a>
+            <p className="mt-1 text-sm text-ink/60">
+              It takes a minute and helps the next guest decide.{" "}
+              <a
+                href={site.google.profile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-ink"
+              >
+                Read our reviews
+              </a>
+            </p>
+          </InfoCard>
+
           <div className="rounded-card bg-ink p-6 text-white">
             <h3 className="text-sm font-bold uppercase tracking-wider text-brand-on-dark">
               Corporate &amp; long stays

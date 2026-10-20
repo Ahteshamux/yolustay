@@ -80,6 +80,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             sameAs: [
               site.socials.instagram,
               site.socials.facebook,
+              site.google.profile,
             ].filter((url) => url && !url.endsWith(".com/")),
           }),
         }}

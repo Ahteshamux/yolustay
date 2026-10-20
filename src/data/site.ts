@@ -42,6 +42,17 @@ export const site = {
     instagram: "https://www.instagram.com/yolustay/",
     facebook: "https://www.facebook.com/profile.php?id=61567618155173",
   },
+
+  /**
+   * The Google Business Profile. `review` is the link Google hands out for
+   * collecting reviews (g.page/r/…/review) and opens the write-a-review box.
+   * `profile` is the same listing by its Maps CID, decoded from that link —
+   * the stable form, so it is the one structured data points at.
+   */
+  google: {
+    profile: "https://maps.google.com/?cid=13055212903874295850",
+    review: "https://g.page/r/CSr4hXL3bi21EBM/review",
+  },
 } as const;
 
 /** The business's node in structured data, so other graphs can refer to it by id. */

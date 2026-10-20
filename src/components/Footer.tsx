@@ -46,6 +46,9 @@ export default async function Footer() {
               <SocialLink href={site.socials.facebook} label="Yolu Stay on Facebook">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </SocialLink>
+              <SocialLink href={site.google.profile} label="Yolu Stay reviews on Google">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </SocialLink>
             </div>
           </div>
 
@@ -95,6 +98,16 @@ export default async function Footer() {
                 className="hover:text-brand-on-dark font-semibold"
               >
                 {site.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.google.review}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-white/60 transition hover:text-brand-on-dark"
+              >
+                Review us on Google
               </a>
             </li>
             <FooterLink href="/rent-a-car">Rent a car</FooterLink>
