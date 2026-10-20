@@ -16,6 +16,10 @@
  *     that never did. They now name real units and use {price:…} tokens, which
  *     the blog page fills with the current rate (src/lib/postFigures.ts).
  *
+ *   - 1bhk-zameen-aurum description: "comparing an Airbnb in Lahore" →
+ *     "an Airbnb-style rental", so the copy never reads as Airbnb itself.
+ *     The two descriptions that already say "Airbnb-style" are left alone.
+ *
  * The "🔥Most booked" and "🔥TRENDING" badges stay: the owner confirmed them.
  *
  * Post updatedAt is left alone, as tidy-listing-seo.ts did: the prices are
@@ -45,6 +49,14 @@ const unit = (slug: string, label: string) =>
 
 const row = (slug: string, label: string, note: string) =>
   `<tr><td><a href="/apartments/${slug}">${label}</a></td><td>PKR {price:${slug}}</td><td>PKR {nights:${slug}:10}</td><td>${note}</td></tr>`;
+
+/** Apartment slug → [exact old text, new text] in its description. */
+const APARTMENT_DESCRIPTIONS: Record<string, [string, string]> = {
+  "1bhk-zameen-aurum": [
+    "If you are comparing an Airbnb in Lahore with a serviced apartment",
+    "If you are comparing an Airbnb-style rental in Lahore with a serviced apartment",
+  ],
+};
 
 /** slug → field → [exact old text, new text]. Each old text must occur exactly once. */
 const POSTS: Record<string, Partial<Record<"body" | "excerpt", [string, string][]>>> = {
@@ -116,6 +128,18 @@ async function main() {
   console.log(`PAGE /buildings seoTitle\n    - ${page.seoTitle}\n    + ${PAGE_TITLE.seoTitle}`);
   backup.pageSeo = { path: page.path, seoTitle: page.seoTitle };
   writes.push(() => db.update(pageSeo).set({ seoTitle: PAGE_TITLE.seoTitle, updatedAt: new Date() }).where(eq(pageSeo.path, PAGE_TITLE.path)));
+
+  backup.apartments = [];
+  for (const [slug, [from, to]] of Object.entries(APARTMENT_DESCRIPTIONS)) {
+    const [apt] = await db.select().from(apartments).where(eq(apartments.slug, slug));
+    if (!apt) throw new Error(`apartment ${slug} not found`);
+    const n = apt.description.split(from).length - 1;
+    if (n !== 1) throw new Error(`${slug}.description: expected the old text once, found ${n}`);
+    console.log(`APT ${slug} description\n    - ${from}\n    + ${to}`);
+    (backup.apartments as unknown[]).push({ slug, description: apt.description });
+    const description = apt.description.replace(from, to);
+    writes.push(() => db.update(apartments).set({ description, updatedAt: new Date() }).where(eq(apartments.id, apt.id)));
+  }
 
   backup.posts = [];
   for (const [slug, fields] of Object.entries(POSTS)) {
