@@ -64,8 +64,8 @@ export default async function HomePage() {
       {/* Featured apartments */}
       <section className="section py-16 sm:py-20">
         <SectionHeading
-          title="Handpicked stays in Lahore's best towers"
-          subtitle="Every unit is managed by us, cleaned daily and priced per night. No agents, no deposits — confirm on WhatsApp and the keys are ready"
+          title="Handpicked private apartments in well-known Lahore towers"
+          subtitle="We look after every apartment ourselves, cleaned daily and priced per night. No agents, and no deposit on standard stays — confirm on WhatsApp and the keys are ready"
           href="/apartments"
           linkLabel="View all apartments"
         />

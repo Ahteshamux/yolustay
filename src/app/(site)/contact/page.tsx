@@ -128,7 +128,7 @@ export default function ContactPage() {
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/65">
               Housing a team in Lahore? We do monthly rates, invoicing and
-              multi-unit blocks across our buildings.
+              multi-unit blocks across the buildings we have apartments in.
             </p>
             <WhatsAppButton
               message={`Hi ${site.name}! I'd like to discuss a corporate / long-stay booking in Lahore.`}

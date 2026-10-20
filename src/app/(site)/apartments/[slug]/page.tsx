@@ -281,7 +281,7 @@ export default async function ApartmentPage({ params }: Props) {
 
             <ul className="mt-6 space-y-2.5 border-t border-line/15 pt-5 text-sm text-ink/65">
               <Perk>Instant confirmation on WhatsApp</Perk>
-              <Perk>No booking fee, no deposit</Perk>
+              <Perk>No booking fee, no deposit on standard stays</Perk>
               <Perk>Free cancellation up to 48h before</Perk>
               <Perk>Airport pickup available</Perk>
             </ul>

@@ -58,7 +58,7 @@ export const sitePages: SitePage[] = [
     note: "The nightly-stay landing page — targets 'daily'/'per night' searches, which nothing else on the site did before this.",
     title: "Daily Rental Apartments Lahore — from PKR 9,500",
     description:
-      "Furnished apartments in Lahore on a nightly basis — no lease, no deposit, no agent. Studios to 3-bed across DHA, Gulberg and Johar Town. Booked on WhatsApp.",
+      "Furnished apartments in Lahore by the night — no lease, no agent, no deposit on standard stays. Studios to 3-bed across DHA, Gulberg and Johar Town.",
   },
   {
     key: "monthly-rental",
@@ -103,7 +103,7 @@ export const sitePages: SitePage[] = [
     note: "One of three bedroom-count landing pages. Built once real studio inventory was confirmed (several were miscoded as 1-bed until 11 Sep).",
     title: "Studio Apartments Lahore — from PKR 9,500",
     description:
-      "Furnished studio apartments in Lahore, nightly and monthly, at Zameen Opal and Park House — booked on WhatsApp, no deposit.",
+      "Furnished studio apartments in Lahore, nightly and monthly, at Zameen Opal and Park House — booked on WhatsApp, no deposit on standard stays.",
   },
   {
     key: "1-bedroom-apartments",
@@ -128,9 +128,9 @@ export const sitePages: SitePage[] = [
     path: "/buildings",
     label: "Buildings listing",
     note: "The index of towers. Each tower has its own SEO under Buildings.",
-    title: "Apartment Buildings We Manage in Lahore",
+    title: "Apartment Buildings in Lahore",
     description:
-      "Gold Crest, Penta Square, Zameen Opal and the other towers across DHA, Gulberg and Johar Town where Yolu manages serviced apartments.",
+      "Gold Crest, Penta Square, Zameen Opal and the other Lahore towers where Yolu rents out its own private, serviced apartments.",
   },
   {
     key: "rent-a-car",

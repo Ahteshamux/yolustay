@@ -31,8 +31,8 @@ export default async function GulbergApartmentsPage() {
       buildings={buildings}
       notice={aurum && <ZameenDisclaimer building={aurum} />}
       intro={[
-        "Gulberg is central Lahore. Main Boulevard and Liberty Market are a few minutes from each of our buildings here, and MM Alam Road's restaurants and cafes are close by.",
-        "Park House was built as studios and one-bedrooms only, so its apartments are compact by design, and it is the most affordable of our Gulberg buildings. Zameen Aurum is a fifteen-level tower near Main Boulevard, with Gaddafi Stadium a short drive away. Indigo Heights is a twenty-two-level hotel and suites building close to the commercial area.",
+        "Gulberg is central Lahore. Main Boulevard and Liberty Market are a few minutes from each building we have apartments in here, and MM Alam Road's restaurants and cafes are close by.",
+        "Park House was built as studios and one-bedrooms only, so its apartments are compact by design, and they are our most affordable in Gulberg. Zameen Aurum is a fifteen-level tower near Main Boulevard, with Gaddafi Stadium a short drive away. Indigo Heights is a twenty-two-level hotel and suites building close to the commercial area.",
         "Whichever you choose, the booking is the same: message us the dates on WhatsApp, and bring a CNIC or passport to check in.",
       ]}
     />

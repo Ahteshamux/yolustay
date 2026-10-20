@@ -16,7 +16,8 @@ import { site } from "@/data/site";
  * the literal business model. Every other page either lists inventory
  * (/apartments) or documents a policy (/contact, the FAQ). This one exists
  * to rank for the search itself — "daily rental apartments Lahore" — and to
- * say plainly that a single night needs no lease, no deposit, no agent.
+ * say plainly that a single night needs no lease and no agent, and no
+ * deposit on a standard stay.
  */
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/daily-rental-apartments-lahore");
@@ -44,7 +45,7 @@ export default async function DailyRentalPage() {
     <>
       <PageHeader
         title="Daily rental apartments in Lahore"
-        subtitle="Furnished apartments booked by the night — no lease, no deposit, no agent. Studios to 3-bedrooms across DHA, Gulberg and Johar Town, confirmed on WhatsApp in minutes."
+        subtitle="Furnished apartments booked by the night — no lease, no deposit on standard stays, no agent. Studios to 3-bedrooms across DHA, Gulberg and Johar Town, confirmed on WhatsApp in minutes."
       />
 
       <section className="section py-12">
@@ -55,7 +56,7 @@ export default async function DailyRentalPage() {
           </div>
           <div>
             <p className="text-3xl font-extrabold tracking-tight">No deposit</p>
-            <p className="mt-1.5 text-sm text-ink/60">on standard bookings. Just a CNIC or passport at check-in.</p>
+            <p className="mt-1.5 text-sm text-ink/60">on standard stays. Just a CNIC or passport at check-in.</p>
           </div>
           {lowest && (
             <div>
@@ -63,7 +64,7 @@ export default async function DailyRentalPage() {
                 PKR {lowest.pricePkr.toLocaleString()}
               </p>
               <p className="mt-1.5 text-sm text-ink/60">
-                is the lowest nightly rate on the site, at {lowestBuilding?.name ?? "one of our buildings"}.
+                is the lowest nightly rate on the site, at {lowestBuilding?.name ?? "one of the buildings we have apartments in"}.
               </p>
             </div>
           )}

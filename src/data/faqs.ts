@@ -167,7 +167,7 @@ export function apartmentDetailFaqs(input: {
 export const studioApartmentsFaqs: Faq[] = [
   {
     q: "How much space does a studio apartment in Lahore actually have?",
-    a: "One open room with the bed, seating and kitchenette together, rather than a separate bedroom. Each listing states its own floor size — check that rather than assuming, since studios vary from around 400 to 600 sqft across our buildings.",
+    a: "One open room with the bed, seating and kitchenette together, rather than a separate bedroom. Each listing states its own floor size — check that rather than assuming, since studios vary from around 400 to 600 sqft across the buildings we have apartments in.",
   },
   {
     q: "Is a studio apartment enough for two people?",
@@ -252,7 +252,7 @@ export const dailyRentalFaqs: Faq[] = [
   },
   {
     q: "What's the cheapest nightly rate in Lahore with Yolu Stay?",
-    a: "Zameen Opal in Johar Town starts from PKR 9,500 a night for a studio — our lowest tier. Gold Crest, Penta Square, and our Gulberg buildings run higher, depending on unit size.",
+    a: "Zameen Opal in Johar Town starts from PKR 9,500 a night for a studio — our lowest tier. Gold Crest, Penta Square, and our Gulberg apartments run higher, depending on unit size.",
   },
   {
     q: "Do I need to sign a lease for a one-night or few-night stay?",

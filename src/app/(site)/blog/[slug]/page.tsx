@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCachedPostBySlug, getCachedPosts } from "@/db/cached";
+import {
+  getCachedApartments,
+  getCachedBuildingsWithInventory,
+  getCachedPostBySlug,
+  getCachedPosts,
+} from "@/db/cached";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { DEFAULT_OG_IMAGES } from "@/lib/pageMetadata";
+import { countWord } from "@/lib/format";
+import { fillPostFigures } from "@/lib/postFigures";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
   postDefaults,
@@ -62,8 +69,14 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getCachedPostBySlug(slug);
   if (!post) notFound();
 
-  const all = await getCachedPosts();
+  const [all, apartments, buildings] = await Promise.all([
+    getCachedPosts(),
+    getCachedApartments(),
+    getCachedBuildingsWithInventory(),
+  ]);
   const more = all.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // {price:slug} and friends become the unit's current rate; see postFigures.
+  const body = fillPostFigures(post.body ?? "", apartments, buildings.length);
 
   return (
     <>
@@ -118,14 +131,16 @@ export default async function BlogPostPage({ params }: Props) {
                      [&_p]:mt-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5
                      [&_figure]:my-8 [&_figcaption]:mt-2 [&_figcaption]:text-sm [&_figcaption]:text-ink/50
                      [&_img]:w-full [&_img]:rounded-card [&_img]:bg-paper-2"
-          dangerouslySetInnerHTML={{ __html: post.body ?? "" }}
+          dangerouslySetInnerHTML={{ __html: body }}
         />
 
         <aside className="mt-12 rounded-card bg-brand p-6 sm:p-8">
           <h2 className="text-xl font-extrabold text-white">Staying in Lahore?</h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/80">
-            We manage serviced apartments across five DHA towers. Send us your
-            dates and we&rsquo;ll come back with what&rsquo;s free and what it costs.
+            {/* The count is live: this once said "five DHA towers" when there were two. */}
+            We rent out our own private apartments in {countWord(buildings.length).toLowerCase()}{" "}
+            buildings across Lahore. Send us your dates and we&rsquo;ll come back with
+            what&rsquo;s free and what it costs.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <WhatsAppButton

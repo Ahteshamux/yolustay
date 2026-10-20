@@ -30,9 +30,11 @@ export default async function BuildingsPage() {
     <>
       <PageHeader
         title={`${countWord(buildings.length)} towers. One standard of service`}
-        subtitle={`We manage apartments inside ${
-          areas.size > 1 ? "recognisable towers across DHA, Gulberg and Johar Town" : "one of Lahore's most recognisable towers"
-        }. Pick a building to see everything available in it`}
+        // "We manage" read as managing the buildings, which is what got the Ads
+        // account suspended. We look after our own apartments inside them.
+        subtitle={`Our private apartments are inside ${
+          areas.size > 1 ? "recognisable towers across Lahore" : "one of Lahore's most recognisable towers"
+        }. We look after the apartments; each building is run by its own management. Pick a building to see everything available in it`}
       />
 
       <div className="section space-y-6 py-10">
