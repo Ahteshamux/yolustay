@@ -33,12 +33,30 @@
  *     the copy doesn't describe it).
  *   - checked against the Dark Theme and Cozy listings: a different flat.
  *
+ * 22 Oct 2026, twelve units posted in the Slack channel on 19 Oct and drafted
+ * by "catch up". Copy written from each unit's photos. Sizes, until the owner
+ * gives each unit's own figure:
+ *   - Gold Crest: studio 756 (reference schedule); one-beds 980, the middle of
+ *     our other Gold Crest one-beds (954–991); 2-bed 1,237 and 3-bed 2,264,
+ *     as our other Gold Crest 2- and 3-beds. The "2.5 bed": 1,600 sq ft and
+ *     three bathrooms, confirmed by the owner.
+ *   - Penta Square one-bed: 1,130, the middle published layout (797, 1,130,
+ *     1,239). It is not called our largest: 1bhk-penta-square (1,203) is.
+ *   - Zameen Aurum one-beds: 640 and 642, the published one-bed layouts.
+ *   - Park House one-beds: 534, the top of the published one-bed range.
+ *   Bathrooms stay at one unless a photo or the owner says more. Not published from the
+ *   same batch: one-bed-in-zameen-aurum-3 (re-photographed 1bhk-zameen-aurum),
+ *   one-bed-in-park-house-4 (a forward of one-bed-in-park-house-2) and
+ *   two-bed-room-in-zameen-opal (zameen-opal-2bhk-gallery).
+ *
  * Prices are left exactly as entered.
  *
  *   npx tsx --env-file-if-exists=.env.local scripts/publish-drafts.ts          # dry run
  *   npx tsx --env-file-if-exists=.env.local scripts/publish-drafts.ts --apply
  */
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import { db } from "../src/db/index";
 import { apartments } from "../src/db/schema";
@@ -148,6 +166,138 @@ const DRAFTS: Record<string, Partial<typeof apartments.$inferInsert> & { slug: s
       ...STANDARD,
     ],
   },
+  "studio-apartment-in-gold-crest": {
+    slug: "gold-crest-studio-monochrome",
+    name: "Gold Crest Studio Monochrome",
+    seoTitle: "Black-and-White Studio Apartment in Gold Crest, DHA Phase 4",
+    seoH1: "Gold Crest Studio Monochrome",
+    bedrooms: 0,
+    bathrooms: 1,
+    guests: 2,
+    area: 756,
+    amenities: ["Open-plan studio", "Kitchen island with induction hob", "Built-in oven", "Round dining table", "Black velvet sofas", "City view", ...STANDARD],
+  },
+  "one-bed-in-gold-crest": {
+    slug: "gold-crest-1bhk-balcony",
+    name: "Gold Crest 1BHK Balcony",
+    seoTitle: "1-Bed Apartment with Balcony in Gold Crest, DHA Phase 4",
+    seoH1: "Gold Crest 1BHK Balcony",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 980,
+    amenities: ["Separate bedroom", "Balcony with artificial turf", "Breakfast bar with two stools", "Built-in microwave", "Walk-in shower", ...STANDARD],
+  },
+  "one-bed-in-gold-crest-2": {
+    slug: "gold-crest-1bhk-forest-green",
+    name: "Gold Crest 1BHK Forest Green",
+    seoTitle: "Forest Green 1-Bed Apartment in Gold Crest, DHA Phase 4",
+    seoH1: "Gold Crest 1BHK Forest Green",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 980,
+    amenities: ["Separate bedroom", "Sage-green L-shaped sofa", "Two leather lounge chairs", "Kitchen with hob and built-in microwave", "Walnut wardrobe", ...STANDARD],
+  },
+  "2-bhk-in-gold-crest": {
+    slug: "gold-crest-2bhk-champagne",
+    name: "Gold Crest 2BHK Champagne",
+    seoTitle: "2-Bed Apartment in Gold Crest, DHA Phase 4",
+    seoH1: "Gold Crest 2BHK Champagne",
+    bedrooms: 2,
+    bathrooms: 1,
+    guests: 4,
+    area: 1237,
+    amenities: ["Two bedrooms", "Champagne velvet lounge", "Breakfast bar with two stools", "Built-in microwave", "Glass shower", ...STANDARD],
+  },
+  "2-5-bed-in-gold-crest": {
+    slug: "gold-crest-2-5-bed-slate",
+    name: "Gold Crest 2.5 Bed Slate",
+    seoTitle: "2.5-Bed Apartment with City View in Gold Crest, DHA Phase 4",
+    seoH1: "Gold Crest 2.5 Bed Slate",
+    bedrooms: 2,
+    bathrooms: 3,
+    guests: 4,
+    area: 1600,
+    amenities: ["Two bedrooms", "Balcony", "Dining table for four by the window", "L-shaped kitchen", "Induction hob", "Built-in oven", ...STANDARD],
+  },
+  "3-bhk-in-gold-crest": {
+    slug: "gold-crest-3bhk-olive",
+    name: "Gold Crest 3BHK Olive",
+    seoTitle: "3-Bed Apartment in Gold Crest, DHA Phase 4",
+    seoH1: "Gold Crest 3BHK Olive",
+    bedrooms: 3,
+    bathrooms: 1,
+    guests: 6,
+    area: 2264,
+    amenities: ["Three bedrooms", "Olive velvet L-shaped sofa", "Dressing table with lit mirror", "Kitchen with induction hob", "Microwave", ...STANDARD],
+  },
+  "one-bed-in-penta-square": {
+    slug: "penta-square-1bhk-marble",
+    name: "Penta Square 1BHK Marble",
+    seoTitle: "Marble 1-Bed Apartment in Penta Square, DHA Phase 5",
+    seoH1: "Penta Square 1BHK Marble",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 1130,
+    amenities: ["Separate bedroom", "Marble dining table for six", "Grey L-shaped sofa", "Induction hob", "Built-in oven and microwave", "Dishwasher", "Walk-in shower", ...STANDARD],
+  },
+  "one-bed-in-zameen-aurum": {
+    slug: "zameen-aurum-1bhk-black-gold",
+    name: "Zameen Aurum 1BHK Black & Gold",
+    seoTitle: "Black and Gold 1-Bed Apartment in Zameen Aurum, Gulberg",
+    seoH1: "Zameen Aurum 1BHK Black & Gold",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 640,
+    amenities: ["Separate bedroom", "Bouclé sofas", "Breakfast bar with two stools", "Three-burner gas hob", "Glass shower", ...STANDARD],
+  },
+  "one-bed-in-zameen-aurum-2": {
+    slug: "zameen-aurum-1bhk-panelled",
+    name: "Zameen Aurum 1BHK Panelled",
+    seoTitle: "Panelled 1-Bed Apartment in Zameen Aurum, Gulberg",
+    seoH1: "Zameen Aurum 1BHK Panelled",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 642,
+    amenities: ["Separate bedroom", "L-shaped sofa", "Dining table for four", "Gas hob", "Copper vessel basin", ...STANDARD],
+  },
+  "one-bed-in-park-house": {
+    slug: "park-house-stone-wall-one-bed",
+    name: "Stone Wall One Bed",
+    seoTitle: "Dark Theme 1-Bed Flat in Park House, Gulberg",
+    seoH1: "Stone Wall One Bed",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 534,
+    amenities: ["Separate bedroom", "Backlit stone feature wall", "Velvet sofa and armchair", "Two-ring induction hob", "Microwave", ...STANDARD],
+  },
+  "one-bed-in-park-house-2": {
+    slug: "park-house-taupe-one-bed",
+    name: "Taupe One Bed",
+    seoTitle: "Furnished 1-Bed Apartment in Park House, Gulberg",
+    seoH1: "Taupe One Bed",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 3,
+    area: 534,
+    amenities: ["Separate bedroom", "Sofa bed", "Separate sitting room", "Two-ring induction hob", "Water dispenser", ...STANDARD],
+  },
+  "one-bed-in-park-house-3": {
+    slug: "park-house-hexagon-one-bed",
+    name: "Hexagon One Bed",
+    seoTitle: "1-Bed Flat for Rent in Park House, Gulberg",
+    seoH1: "Hexagon One Bed",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 534,
+    amenities: ["Velvet sofa", "Dining nook for two", "Galley kitchen", "Induction hob", "Wall-mounted TV", ...STANDARD],
+  },
 };
 
 async function main() {
@@ -193,7 +343,10 @@ async function main() {
   }
   if (!updates.length) process.exit(0);
 
-  const file = `scripts/publish-drafts.backup-${Date.now()}.json`;
+  // Backups live outside the repo, with the other database backups.
+  const dir = join(homedir(), "Desktop", "Yolu Assets", "db-backups");
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `publish-drafts.backup-${Date.now()}.json`);
   writeFileSync(file, JSON.stringify(backup, null, 2));
   console.log(`\nBackup of previous values: ${file}`);
   for (const run of updates) await run();

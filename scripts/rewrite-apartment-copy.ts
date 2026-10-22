@@ -478,6 +478,139 @@ Studios at Defence View Apartments run to about 625 sq ft, generous for two. The
 
 At 1,120 sq ft for one bedroom, it gives a couple far more room than a hotel suite, and where our Dark Theme flat goes dark on the furniture too, this one keeps it pale. Gold Crest Mall is directly downstairs and DHA Phase 4's commercial area about three minutes away. The kitchen makes it a good monthly rental, not only a weekend base. Housekeeping comes daily, and the basement generator keeps the AC on when the grid drops.`,
   },
+  /* Added 22 Oct 2026 from the Slack channel (catch up), published by scripts/publish-drafts.ts. */
+
+  "gold-crest-studio-monochrome": {
+    seoFocusKeyword: "studio apartment in gold crest dha",
+    seoDescription:
+      "Studio apartment in Gold Crest DHA: 756 sq ft in black and white, with velvet sofas, an island kitchen and night views. Mall downstairs, daily or monthly.",
+    summary:
+      "Black velvet sofas, houndstooth cushions and a moulded black wall: a Gold Crest studio in strict black and white.",
+    description: `Black and white, and nothing in between. The wall behind the bed is black with white picture-frame mouldings, the grey channelled headboard sits against it, and the lounge in front is four black velvet sofas and armchairs dressed in houndstooth and chevron cushions around a carved black coffee table. It is one open room, so the bed, the sofas and the kitchen share the same lit ceiling. The kitchen is an island with a white counter, an induction hob and three cone pendants, plus a built-in oven, and a round timber table with four stools tucked beneath it seats four. The bathroom has a glass shower and a granite vanity.
+
+At 756 sq ft it is a generous studio, and from this height the window looks out over the lights of DHA at night. Gold Crest Mall is directly downstairs and DHA Phase 4's commercial area about three minutes away. As a studio apartment in DHA it suits one guest or a couple, for a few nights or a month. Housekeeping comes daily and reception is staffed around the clock.`,
+  },
+
+  "gold-crest-1bhk-balcony": {
+    seoFocusKeyword: "gold crest apartment with balcony",
+    seoDescription:
+      "Gold Crest apartment with balcony in DHA Phase 4: a one-bed with a turfed balcony, a breakfast bar and a walk-in shower. Mall below, booked on WhatsApp.",
+    summary:
+      "Sliding glass from the bedroom onto a turfed balcony, a navy-cushioned bed and a breakfast bar with two black stools.",
+    description: `A run of sliding glass opens the bedroom onto the balcony, a strip of green artificial turf with a potted palm and the neighbouring towers beyond. Inside, the bed has a caramel channelled headboard and navy cushions on wood floors, with a full-height walnut wardrobe beside it. A hallway hung with framed prints leads past the kitchen, where white cabinets and a microwave sit over a breakfast counter laid for two, with two black swivel stools. The lounge has white panelled walls, navy velvet armchairs, a pair of black tub chairs and a palm in the corner. The bathroom is a walk-in glass shower against white sculpted tiles.
+
+Of our Gold Crest one-bedrooms, this is the one for guests who want outside air: coffee on the balcony in the morning, fresh air at the end of the day. Gold Crest Mall is directly below, Packages Mall about twenty minutes away and the airport about thirty-five, so it works as a short-stay apartment in DHA between flights or meetings. Housekeeping comes daily, and a WhatsApp message gets a reply within five minutes, at any hour.`,
+  },
+
+  "gold-crest-1bhk-forest-green": {
+    seoFocusKeyword: "furnished 1 bed flat in gold crest",
+    seoDescription:
+      "Furnished 1-bed flat in Gold Crest, DHA Phase 4: forest-green panelling, a sage L-sofa and leather lounge chairs. Mall downstairs, daily or monthly stays.",
+    summary:
+      "Forest-green panelled walls, a white bed against a tan headboard and a sage L-sofa: the green Gold Crest one-bed.",
+    description: `Forest green runs through this flat on panelled feature walls, arched in the lounge and squared off in the bedroom. The bedroom pairs a white upholstered bed with a tan headboard, two tan leather sling chairs by sliding glass doors, and a parquet floor laid in mixed browns, with a walnut wardrobe along one wall. In the lounge, a sage-green L-shaped sofa faces a walnut-and-black coffee table and a long black TV unit, beside a rattan-fronted sideboard and a framed portrait of a man in a flat cap and overcoat. The kitchen is white, with a hob, a built-in microwave and a counter facing the room.
+
+It is the calmest of our Gold Crest one-bedrooms, and the colour does most of that work. Gold Crest Mall is downstairs, so groceries and dinner are a lift ride away, and DHA Phase 4's commercial area is about three minutes out. As a 1-bedroom apartment in DHA it suits a weekend or a few weeks. Reception and security are staffed around the clock, housekeeping comes daily, and the basement generator keeps the AC running when the grid drops.`,
+  },
+
+  "gold-crest-2bhk-champagne": {
+    seoFocusKeyword: "2 bhk apartment in dha phase 4",
+    seoDescription:
+      "2 BHK apartment in DHA Phase 4 at Gold Crest: champagne velvet sofas, gold leaf art and a breakfast bar. Sleeps four, with the mall downstairs.",
+    summary:
+      "Champagne velvet, teal cushions and gold metal leaves on the wall: a soft-toned Gold Crest two-bed with a breakfast bar.",
+    description: `Everything here is in champagne and cream. The lounge has channel-tufted champagne velvet sofas and armchairs with teal cushions around a marble-and-gold coffee table, a marble-effect TV wall, and a lit sculpture of gold rings hanging over a potted monstera. The main bedroom has a tall channelled velvet headboard, gold metal leaves spread across the wall beside it and geometric brass pendants either side of the bed, with long curtains to the window. The kitchen is open to the room, white and pale oak, with a hob, a built-in microwave and a breakfast bar with two black stools, and the bathroom has a glass shower in warm beige stone.
+
+With two bedrooms in 1,237 sq ft, it suits a family of four or two couples travelling together, and it is softer in tone than our other Gold Crest two-beds. Gold Crest Mall is directly below, DHA Phase 4's commercial area about three minutes away and Packages Mall about twenty. As a 2-bedroom apartment in DHA it works for a weekend or a month. Housekeeping is daily, and the only spare key stays with the host.`,
+  },
+
+  "gold-crest-2-5-bed-slate": {
+    seoFocusKeyword: "gold crest 2.5 bed apartment dha",
+    seoDescription:
+      "Gold Crest 2.5 bed apartment in DHA Phase 4: slate-blue walls, curved grey sofas and a dining table at a city-view window. Sleeps four; daily or monthly.",
+    summary:
+      "Slate-blue walls, curved grey sofas and a round dining table at a high window over Lahore: a Gold Crest flat with a view.",
+    description: `Slate blue and soft grey set the tone. The lounge has curved grey sofas and a matching tub chair around a faceted black coffee table, a walnut floating TV unit against a slate-blue wall, and a round black dining table with four tan and cream chairs set against tall windows over the city. One bedroom has a curved grey upholstered bed, two grey armchairs and a zebra blind; the other has a navy headboard against a navy panelled wall and its own door to the balcony. The kitchen is an L of walnut and white with an induction hob and a built-in oven, and a wavy black mirror hangs in the long hallway.
+
+The window table is where its 1,600 sq ft shows: four can eat with Lahore laid out below, and three bathrooms mean nobody queues in the morning. Gold Crest Mall is directly downstairs, DHA Phase 4's commercial area about three minutes away and the airport about thirty-five. It suits a family or small team as a monthly rental. Housekeeping comes daily, and the generator takes over within about thirty seconds of a power cut.`,
+  },
+
+  "gold-crest-3bhk-olive": {
+    seoFocusKeyword: "3 bhk apartment gold crest dha",
+    seoDescription:
+      "3 BHK apartment in Gold Crest, DHA Phase 4: an olive velvet lounge and three individually styled bedrooms, with the mall downstairs. Sleeps six.",
+    summary:
+      "Olive velvet, black shell chairs and three bedrooms, one dressed entirely in navy: our colourful Gold Crest 3-bed.",
+    description: `Olive-green velvet runs the length of the lounge on a long sofa, with two black scalloped shell chairs, round wooden coffee tables, a white TV wall framed in slatted oak and a large abstract in gold and teal. The three bedrooms are each done differently. One has a tan leather bed and a matching leather armchair on parquet floors; one has a grey channelled bed, a white lounge chair and floor-length grey curtains; and the third is in navy, with a velvet channelled headboard between slatted oak panels and caged pendant lights, a navy armchair and a dressing table under a wavy lit mirror. The kitchen is white, with an induction hob and a microwave.
+
+Where our other Gold Crest three-bed is grey and gallery-like, this one is warmer and more colourful, and it sleeps a family or group of six. Gold Crest Mall is directly below, DHA Phase 4's commercial area about three minutes away and the airport about thirty-five. It works as a 3-bedroom apartment in DHA for a holiday or a longer stay. Housekeeping is daily, and we answer WhatsApp within five minutes at any hour.`,
+  },
+
+  "penta-square-1bhk-marble": {
+    seoFocusKeyword: "luxury 1 bedroom apartment penta square",
+    seoDescription:
+      "Luxury 1 bedroom apartment in Penta Square, DHA Phase 5: grey marble walls, a dining table for six and a kitchen with a dishwasher. Daily or monthly.",
+    summary:
+      "Grey marble with gold inlay, a dining table for six and a painted golden tree: the grandest of our Penta Square one-beds.",
+    description: `Grey marble covers the main walls, cut with thin gold strips, and a painting of a glowing blue-and-yellow tree hangs in a gold frame over the dining table. The table seats six on cream bouclé tub chairs, and beyond it a grey L-shaped sofa sits under a brass globe chandelier by a white latticed window, facing a walnut-slatted TV wall. The bedroom has a cream curved bed and its own latticed window. The kitchen is fully fitted, with an induction hob, a built-in oven and microwave, a dishwasher and an integrated fridge, and the bathroom is white marble with a walk-in glass shower and a vessel basin.
+
+This is the one-bed to book when guests are coming over, since few one-bedrooms have a table for six. Penta Square is in DHA Phase 5, with its own mall in the complex, cafés on the ground floor and the Main Boulevard about two minutes away. It is a luxury apartment in DHA without a second bedroom to pay for. Housekeeping comes daily, reception is staffed around the clock, and the generator keeps the AC on through load-shedding.`,
+  },
+
+  "zameen-aurum-1bhk-black-gold": {
+    seoFocusKeyword: "luxury 1 bed apartment zameen aurum gulberg",
+    seoDescription:
+      "Luxury 1-bed apartment in Zameen Aurum, Gulberg: a gold-pleated headboard, black glass, bouclé sofas and a lakeside mural. Near Liberty Market.",
+    summary:
+      "A gold-pleated headboard, black glass and a lakeside mural behind cream bouclé sofas: Zameen Aurum in black and gold.",
+    description: `Gold and black, carried all the way through. The bed sits against a pleated cream headboard crossed by a polished gold bar, flanked by black glass panels trimmed in gold and loop pendant lights, with black bedding and a bronze bull on the nightstand. In the lounge, curved cream bouclé sofas and black velvet poufs gather round a glass coffee table on a black panther base, in front of a wall-sized mural of a lake at sunset. The kitchen has brown marble walls, a three-burner gas hob and a breakfast bar with two teal velvet stools, and the bathroom carries the same brown marble into a glass shower.
+
+It is the most dramatic of our Zameen Aurum one-beds, for a couple who want somewhere memorable rather than plain. Zameen Aurum is in Gulberg, a few minutes from Main Boulevard and Liberty Market, with Gaddafi Stadium a short drive away. Reception, lifts, backup power and basement parking are in the building, so it works as a short-term rental apartment in Lahore for a night or a week. Housekeeping comes daily.`,
+  },
+
+  "zameen-aurum-1bhk-panelled": {
+    seoFocusKeyword: "zameen aurum apartment gulberg lahore",
+    seoDescription:
+      "Zameen Aurum apartment in Gulberg, Lahore: a panelled one-bed with rust velvet dining chairs, mustard curtains and a copper basin. Near Liberty Market.",
+    summary:
+      "White Parisian wall mouldings, rust velvet dining chairs and mustard linen curtains: a warm, panelled Zameen Aurum one-bed.",
+    description: `Raised Parisian-style mouldings line the white bedroom walls, around a cream channel-tufted bed with black bedding and a wall of tall white wardrobes. The lounge is warmer: a cream channel-tufted L-shaped sofa with chocolate cushions, a round marble table, mustard linen curtains floor to ceiling and three geometric lantern pendants. A round marble dining table seats four on rust velvet tulip chairs. The kitchen is an L in grey and brown marble with a gas hob and a red glass fridge, and the bathroom has a copper vessel basin under a brown marble wall, with a glass shower.
+
+With a proper table for four and a separate bedroom, it is the Zameen Aurum one-bed for guests who cook and eat in. Zameen Aurum is in Gulberg, a few minutes from Main Boulevard and Liberty Market, with reception, lifts and basement parking in the building. It is a 1-bedroom apartment in Gulberg with room to live in, for a short stay or a long one. Housekeeping comes daily, and a WhatsApp message gets an answer within five minutes, at any hour.`,
+  },
+
+  "park-house-stone-wall-one-bed": {
+    seoFocusKeyword: "dark theme 1 bedroom flat gulberg",
+    seoDescription:
+      "Dark theme 1 bedroom flat in Gulberg at Park House: a backlit stone wall, charcoal velvet sofas and a screen fireplace. Near Liberty Market.",
+    summary:
+      "A backlit stone-textured wall behind the bed, charcoal velvet sofas and a screen fireplace: Park House after dark.",
+    description: `Dim the lights and the wall behind the bed glows: a backlit panel of rough, rock-textured plaster above a cream padded headboard, with black bedding below. The rest of the flat stays dark on purpose. The walls are charcoal, the sitting room has a charcoal velvet sofa and armchair with brass candlesticks on the coffee table, a carved leaf panel hangs on the wall, and the TV sits inside a black stepped frame with shelving, where a fireplace video looks the part. The kitchen is a black counter with a two-ring induction hob, a microwave and a sink, and the bathroom has grey stone-look tiles and a floating marble basin.
+
+It is the darkest of our Park House one-bedrooms, made for late nights and slow mornings rather than bright days. Park House is in Gulberg, minutes from Main Boulevard and Liberty Market, and was built as studios and one-bedrooms, so the flats are compact by design. As a short-stay apartment in Gulberg it suits a couple or a solo traveller for a night or a week. Housekeeping comes daily, and the generator keeps the AC on through load-shedding.`,
+  },
+
+  "park-house-taupe-one-bed": {
+    seoFocusKeyword: "furnished 1 bed apartment park house gulberg",
+    seoDescription:
+      "Furnished 1-bed apartment in Park House, Gulberg: a taupe bedroom with a sofa bed, a separate sitting room and a kitchenette. Sleeps three.",
+    summary:
+      "Taupe linen, a channelled headboard under gold discs and a tufted sofa in its own sitting room: the soft Park House one-bed.",
+    description: `Taupe, cream and brushed gold, kept quiet. The bed has a tall channelled taupe headboard under a sculpture of gold discs, with a taupe cover, a cream throw and a tray of rolled towels and candles waiting at the foot. The bedroom also has a dark brown sofa bed, a cream dresser with a mirror and a wall-mounted TV. Through the doorway is a separate sitting room with a button-tufted taupe sofa and matching armchair, nested marble-and-gold side tables, a floor lamp and a small framed painting. The kitchen is an L of beige cabinets with a black counter, a two-ring induction hob, a kettle and a water dispenser.
+
+The sofa bed means a third person can stay without crowding the sitting room. Park House is in Gulberg, minutes from Main Boulevard and Liberty Market, so food and shopping are a short walk or ride away. It works as a daily rental apartment in Lahore or as a base for a few weeks in Gulberg. Housekeeping comes daily, the only spare key is held by the host, and we reply on WhatsApp within five minutes.`,
+  },
+
+  "park-house-hexagon-one-bed": {
+    seoFocusKeyword: "1 bhk flat for rent in gulberg lahore",
+    seoDescription:
+      "1 BHK flat for rent in Gulberg, Lahore at Park House: hexagon mirrors, a navy velvet sofa and a dining nook for two. Daily housekeeping, near Liberty Market.",
+    summary:
+      "Hexagon mirrors on teal-grey wallpaper, a navy velvet sofa and a dining nook: the most colourful Park House one-bed.",
+    description: `Three hexagon mirrors hang on teal-grey textured wallpaper above the bed, which has a padded beige headboard and matching footboard and a navy throw. Opposite is a navy tufted velvet sofa, a wall-mounted TV and a tall gold-framed mirror wound with trailing ivy. In the corner, a small dining nook has two rattan-seated chairs, a round black-and-gold table, a patterned kilim ottoman and a black cage pendant overhead. The galley kitchen runs along one wall with a sink, an induction hob and a kettle, and the bathroom has grey stone-look tiles, an open shower and a floating marble basin. At night the window looks down on the lights of the traffic below.
+
+The dining nook makes it easy to eat in rather than order every meal. Park House is in Gulberg, minutes from Main Boulevard and Liberty Market and the restaurants around them, so it suits a short stay or a few weeks. Housekeeping comes daily, reception and security are staffed around the clock, and the generator takes over within about thirty seconds of a power cut.`,
+  },
 };
 
 /* ── Checks: the script refuses to write copy that breaks the skill's rules. ── */
