@@ -37,7 +37,24 @@ type SlackMessageEvent = {
   ts: string;
   thread_ts?: string;
   files?: SlackFile[];
+  /** A forwarded message arrives here, with its own text and files. */
+  attachments?: { is_share?: boolean; text?: string; fallback?: string; files?: SlackFile[] }[];
 };
+
+/**
+ * Photos and caption from the message and from anything forwarded in it.
+ * Forwarding keeps the original's files and text inside an attachment, and
+ * the message itself carries only what was typed while forwarding (often
+ * nothing), so reading only the top level saw no photos and no title.
+ * Typed text comes first: it is the newer word on what the flat is called.
+ */
+function collect(event: SlackMessageEvent) {
+  const shared = event.attachments ?? [];
+  return {
+    files: [...(event.files ?? []), ...shared.flatMap((a) => a.files ?? [])],
+    caption: [event.text, ...shared.map((a) => a.text || a.fallback)].filter(Boolean).join("\n"),
+  };
+}
 
 export async function POST(request: Request) {
   const raw = await request.text();
@@ -98,12 +115,23 @@ async function handleMessage(event: SlackMessageEvent) {
     return;
   }
 
-  const files = event.files ?? [];
+  const { files, caption } = collect(event);
   const [buildings, existing] = await Promise.all([getBuildings(), getAllApartments()]);
-  const parsed = parseCaption(event.text ?? "", buildings);
+  const parsed = parseCaption(caption, buildings);
 
   if (!files.length || !parsed.name) {
-    await say(HELP);
+    // The shape, not the content, so the host's logs show what Slack sent.
+    console.log("Slack bot: nothing usable", {
+      subtype: event.subtype,
+      files: event.files?.length ?? 0,
+      attachments: event.attachments?.map((a) => ({ files: a.files?.length ?? 0, text: Boolean(a.text) })),
+      text: Boolean(event.text),
+    });
+    await say(
+      files.length
+        ? `I got ${files.length} photo${files.length === 1 ? "" : "s"} but no title. ${HELP}`
+        : `I didn't find any photos in that message. ${HELP}`,
+    );
     return;
   }
 
