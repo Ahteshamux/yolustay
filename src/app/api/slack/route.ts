@@ -5,6 +5,9 @@ import { parseCaption } from "@/lib/apartmentDraft";
 import { slugify } from "@/lib/format";
 import {
   downloadSlackFile,
+  fetchHistory,
+  fetchMessage,
+  fetchReplies,
   replyInThread,
   verifySlackSignature,
   type SlackFile,
@@ -92,19 +95,40 @@ const HELP = [
   "> Gold Crest Blue 1 bed, 15000",
 ].join("\n");
 
+/** Typed in the thread of an earlier message to run it again. */
+const RETRY = /^\s*(retry|try again|redo)\b/i;
+/** Typed as a message to process every earlier photo message not yet saved. */
+const CATCH_UP = /^\s*catch\s*up\b/i;
+
+type Say = (text: string) => Promise<void>;
+
 async function handleMessage(event: SlackMessageEvent) {
-  // Only people's top-level messages: not the bot's own replies, not edits or
-  // deletions, and not conversation in a thread.
+  // People's messages only: not the bot's own replies, not edits or deletions.
   if (event.bot_id || (event.subtype && event.subtype !== "file_share")) return;
-  if (event.thread_ts && event.thread_ts !== event.ts) return;
 
-  const channel = process.env.SLACK_CHANNEL_ID;
-  if (channel && event.channel !== channel && event.channel_type !== "im") return;
+  // SLACK_CHANNEL_ID is the team's shared upload channel. Anyone in it may
+  // post photos, and chat there is left alone. Commands, direct messages and
+  // any other channel need SLACK_ALLOWED_USERS.
+  const home = process.env.SLACK_CHANNEL_ID;
+  const inHome = Boolean(home) && event.channel === home;
+  if (home && !inHome && event.channel_type !== "im") return;
 
-  const say = (text: string) => replyInThread(event.channel, event.ts, text);
+  const text = event.text ?? "";
+  const command = RETRY.test(text) ? "retry" : CATCH_UP.test(text) ? "catch-up" : null;
+
+  // Conversation in a thread is ignored, except "retry", which processes the
+  // message the thread hangs off: photos sent before a fix, or refused for a
+  // reason since solved, get a second go without resending.
+  const isReply = Boolean(event.thread_ts && event.thread_ts !== event.ts);
+  if (isReply && command !== "retry") return;
+  if (inHome && !command && !collect(event).files.length) return;
+
+  const say: Say = (reply) => replyInThread(event.channel, event.thread_ts ?? event.ts, reply);
 
   const allowed = (process.env.SLACK_ALLOWED_USERS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  if (!event.user || !allowed.includes(event.user)) {
+  const listed = Boolean(event.user && allowed.includes(event.user));
+  if (!listed && !(inHome && !command)) {
+    if (inHome) return;
     // Naming the sender's ID is what lets the owner finish setup: there is
     // no other easy place to find it.
     await say(
@@ -115,24 +139,82 @@ async function handleMessage(event: SlackMessageEvent) {
     return;
   }
 
-  const { files, caption } = collect(event);
+  if (command === "catch-up" && !isReply) {
+    await catchUp(event.channel, event.ts, say);
+    return;
+  }
+
+  if (isReply) {
+    const original = await fetchMessage<SlackMessageEvent>(event.channel, event.thread_ts!);
+    if (!original) {
+      await say("I couldn't find the message this thread belongs to.");
+      return;
+    }
+    await processMessage(original, say);
+    return;
+  }
+
+  await processMessage(event, say);
+}
+
+/**
+ * Every earlier photo message in the conversation that never became a draft,
+ * oldest first, each answered in its own thread. Messages the bot already
+ * saved are recognised by its "Saved … as a draft" reply and skipped, so
+ * running it twice doesn't duplicate anything. Photos posted before the bot
+ * joined a channel are exactly what this is for.
+ */
+async function catchUp(channel: string, before: string, say: Say) {
+  const history = await fetchHistory<SlackMessageEvent & { reply_count?: number }>(channel, before);
+  const pending: SlackMessageEvent[] = [];
+  for (const message of history.reverse()) {
+    if (message.bot_id || (message.subtype && message.subtype !== "file_share")) continue;
+    if (!collect(message).files.length) continue;
+    if (message.reply_count) {
+      const replies = await fetchReplies<SlackMessageEvent>(channel, message.ts);
+      if (replies.some((r) => r.bot_id && /as a draft/.test(r.text ?? ""))) continue;
+    }
+    pending.push(message);
+  }
+
+  if (!pending.length) {
+    await say("Nothing to catch up on: every photo message here already has a draft.");
+    return;
+  }
+  await say(`Found ${pending.length} photo message${pending.length === 1 ? "" : "s"} without a draft. Saving them now; each gets a reply in its own thread.`);
+
+  let saved = 0;
+  for (const message of pending) {
+    const reply: Say = (text) => replyInThread(channel, message.ts, text);
+    try {
+      if (await processMessage(message, reply)) saved++;
+    } catch (error) {
+      await reply(`Something went wrong: ${(error as Error).message}`);
+    }
+  }
+  await say(`Done: ${saved} of ${pending.length} saved as drafts. Review them in ${site.url}/admin/apartments`);
+}
+
+/** Turns one message into a draft. Returns whether a draft was made. */
+async function processMessage(message: SlackMessageEvent, say: Say) {
+  const { files, caption } = collect(message);
   const [buildings, existing] = await Promise.all([getBuildings(), getAllApartments()]);
   const parsed = parseCaption(caption, buildings);
 
   if (!files.length || !parsed.name) {
     // The shape, not the content, so the host's logs show what Slack sent.
     console.log("Slack bot: nothing usable", {
-      subtype: event.subtype,
-      files: event.files?.length ?? 0,
-      attachments: event.attachments?.map((a) => ({ files: a.files?.length ?? 0, text: Boolean(a.text) })),
-      text: Boolean(event.text),
+      subtype: message.subtype,
+      files: message.files?.length ?? 0,
+      attachments: message.attachments?.map((a) => ({ files: a.files?.length ?? 0, text: Boolean(a.text) })),
+      text: Boolean(message.text),
     });
     await say(
       files.length
         ? `I got ${files.length} photo${files.length === 1 ? "" : "s"} but no title. ${HELP}`
         : `I didn't find any photos in that message. ${HELP}`,
     );
-    return;
+    return false;
   }
 
   // Photos, one at a time to keep memory flat.
@@ -157,7 +239,7 @@ async function handleMessage(event: SlackMessageEvent) {
 
   if (!images.length) {
     await say(`No photos could be saved, so no draft was made.\n• ${skipped.join("\n• ")}`);
-    return;
+    return false;
   }
 
   // A second "Gold Crest 1 bed" becomes gold-crest-1-bed-2 rather than failing.
@@ -186,6 +268,7 @@ async function handleMessage(event: SlackMessageEvent) {
   if (!parsed.building) notes.push("Pick the building in the admin.");
   for (const s of skipped) notes.push(`Skipped ${s}`);
 
+  // catchUp() recognises a finished message by "as a draft" in this reply.
   await say(
     [
       `Saved *${parsed.name}* as a draft with ${images.length} photo${images.length === 1 ? "" : "s"}${
@@ -197,6 +280,7 @@ async function handleMessage(event: SlackMessageEvent) {
       .filter(Boolean)
       .join("\n"),
   );
+  return true;
 }
 
 /**

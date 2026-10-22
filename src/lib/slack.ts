@@ -57,6 +57,57 @@ export async function replyInThread(channel: string, threadTs: string, text: str
   await slackApi("chat.postMessage", { channel, thread_ts: threadTs, text });
 }
 
+/** A read-only Web API call. Reads take query parameters, not JSON. */
+async function slackGet<T>(method: string, params: Record<string, string>): Promise<T> {
+  const res = await fetch(`https://slack.com/api/${method}?${new URLSearchParams(params)}`, {
+    headers: { Authorization: `Bearer ${process.env.SLACK_BOT_TOKEN}` },
+  });
+  const json = (await res.json()) as { ok: boolean; error?: string } & T;
+  if (!json.ok) throw new Error(`Slack ${method} failed: ${json.error}`);
+  return json;
+}
+
+type Page<T> = { messages?: T[]; response_metadata?: { next_cursor?: string } };
+
+/*
+ * Reading history needs the history scopes (channels:history, groups:history,
+ * im:history), which the bot already has to receive messages at all.
+ */
+
+/** One earlier message, for "retry" in its thread. */
+export async function fetchMessage<T extends { ts: string }>(channel: string, ts: string) {
+  const page = await slackGet<Page<T>>("conversations.history", {
+    channel,
+    latest: ts,
+    inclusive: "true",
+    limit: "1",
+  });
+  return page.messages?.find((m) => m.ts === ts);
+}
+
+/** Top-level messages before `before`, newest first, for "catch up". */
+export async function fetchHistory<T>(channel: string, before: string, max = 1000) {
+  const messages: T[] = [];
+  let cursor = "";
+  do {
+    const page = await slackGet<Page<T>>("conversations.history", {
+      channel,
+      latest: before,
+      limit: "200",
+      ...(cursor && { cursor }),
+    });
+    messages.push(...(page.messages ?? []));
+    cursor = page.response_metadata?.next_cursor ?? "";
+  } while (cursor && messages.length < max);
+  return messages;
+}
+
+/** The replies in one thread (the first entry is the parent). */
+export async function fetchReplies<T>(channel: string, ts: string) {
+  const page = await slackGet<Page<T>>("conversations.replies", { channel, ts, limit: "200" });
+  return page.messages ?? [];
+}
+
 /** Fills in a file whose event payload left out the download URL. */
 async function fileInfo(file: SlackFile): Promise<SlackFile> {
   if (file.url_private_download && file.mimetype) return file;

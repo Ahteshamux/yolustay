@@ -37,9 +37,11 @@ export function parseCaption(caption: string, buildings: BuildingRow[]): ParsedC
   });
 
   // The price is the largest amount of 1,000 or more: "2 bed" and "Phase 5"
-  // stay part of the name. "18k" means 18,000.
+  // stay part of the name. "18k" means 18,000. A "price" or "rent" label in
+  // front goes with it, so "One bed in gold crest price 18500" isn't titled
+  // "… price".
   let pricePkr = 0;
-  const PRICE = /(?:pkr|rs\.?)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k)?\b(?:\s*(?:pkr|rs|\/-|per\s*night|\/\s*night|a\s*night))*/gi;
+  const PRICE = /(?:\b(?:price|rent)\b\s*:?\s*)?(?:pkr|rs\.?)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k)?\b(?:\s*(?:pkr|rs|\/-|per\s*night|\/\s*night|a\s*night))*/gi;
   const withoutPrice = withoutArea.replace(PRICE, (match, n: string, k: string | undefined) => {
     const value = Math.round(Number(n.replace(/,/g, "")) * (k ? 1000 : 1));
     if (value < 1000) return match;
@@ -62,8 +64,12 @@ export function parseCaption(caption: string, buildings: BuildingRow[]): ParsedC
 
   let bedrooms: number | undefined;
   if (/\bstudio\b/i.test(text)) bedrooms = 0;
-  const beds = text.match(/(\d)\s*-?\s*(?:bed(?:room)?s?|bhk|br)\b/i);
-  if (beds) bedrooms = Number(beds[1]);
+  // "2.5 bed" (two bedrooms and a study) is 2, not the "5" after the dot.
+  const beds = text.match(/(\d+(?:\.\d)?)\s*-?\s*(?:bed(?:room)?s?|bhk|br)\b/i);
+  if (beds) bedrooms = Math.floor(Number(beds[1]));
+  const WORDS = ["one", "two", "three", "four", "five"];
+  const worded = text.match(/\b(one|two|three|four|five)\s*-?\s*(?:bed(?:room)?s?|bhk|br)\b/i);
+  if (!beds && worded) bedrooms = WORDS.indexOf(worded[1].toLowerCase()) + 1;
 
   return { name, pricePkr, building, bedrooms, area };
 }
