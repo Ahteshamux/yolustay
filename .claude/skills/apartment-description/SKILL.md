@@ -35,6 +35,7 @@ Contrast within a building is gold: "the darker of our Gold Crest one-bedrooms",
 - **Banned words** (the script rejects them): modern, contemporary, stylish, elegant, thoughtfully, welcoming, ideal, perfect, nestled, boasts, premium, state-of-the-art.
 - **Template sentences**: "offering a comfortable stay", "designed for comfort and convenience", "creates a warm atmosphere", "an ideal choice for families, couples and business travellers", "Book your apartment with YoluStay."
 - **The same opening two words** as any other listing's summary or description. The script checks this.
+- **Long or spaced dashes** (—, –, " - "). They read as AI-generated text, and the owner had them removed site-wide on 23 Oct 2026. Use a comma, colon, full stop or brackets instead, "|" in titles, and "to" in ranges ("2 to 3 guests"). Hyphens inside words ("three-bedroom", "Wi-Fi") are fine.
 - **Claims nothing confirms.** No "most guests book…", no washing machine because a seeded amenity list says so, no "duplex" unless a photo shows stairs, no distances that aren't already in a building's copy. If the photos contradict the record (bed count, size), write what's certain and flag the mismatch to the user. Don't silently pick one.
 - **Exact prices** in `description`. They change. A price band is OK in `seoDescription` only if it's true today ("under PKR 10,000 a night").
 
