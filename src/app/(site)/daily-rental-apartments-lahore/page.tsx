@@ -45,14 +45,14 @@ export default async function DailyRentalPage() {
     <>
       <PageHeader
         title="Daily rental apartments in Lahore"
-        subtitle="Furnished apartments booked by the night — no lease, no deposit on standard stays, no agent. Studios to 3-bedrooms across DHA, Gulberg and Johar Town, confirmed on WhatsApp in minutes."
+        subtitle="Furnished apartments booked by the night. No lease, no deposit on standard stays, no agent. Studios to 3-bedrooms across DHA, Gulberg and Johar Town, confirmed on WhatsApp in minutes."
       />
 
       <section className="section py-12">
         <div className="grid gap-8 sm:grid-cols-3">
           <div>
             <p className="text-3xl font-extrabold tracking-tight">1 night</p>
-            <p className="mt-1.5 text-sm text-ink/60">is the minimum stay — no lease, no monthly minimum.</p>
+            <p className="mt-1.5 text-sm text-ink/60">is the minimum stay. No lease, no monthly minimum.</p>
           </div>
           <div>
             <p className="text-3xl font-extrabold tracking-tight">No deposit</p>
@@ -72,13 +72,13 @@ export default async function DailyRentalPage() {
 
         <div className="mt-10 max-w-3xl space-y-4 text-sm leading-relaxed text-ink/70">
           <p>
-            A nightly booking here works the same way a month-long one does — you message us the
+            A nightly booking here works the same way a month-long one does: you message us the
             dates and the apartment you want, and we confirm the price in the same WhatsApp
             thread. There is no separate process for one night versus thirty, and no agent
             standing between you and the unit.
           </p>
           <p>
-            Check-in is one verification at reception — a CNIC or passport, original or a clear
+            Check-in is one verification at reception: a CNIC or passport, original or a clear
             copy, nothing else. It is a legal requirement under Hotel Eye, the Punjab Police
             guest-registration system, not a house policy, and it is the same for every stay
             length. After that the apartment is yours privately for however many nights you have

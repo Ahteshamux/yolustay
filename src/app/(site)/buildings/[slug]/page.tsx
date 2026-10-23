@@ -159,7 +159,7 @@ export default async function BuildingPage({ params }: Props) {
             <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
               <p className="text-base font-semibold">Nothing listed here right now</p>
               <p className="mt-2 text-sm text-ink/60">
-                Message us — we often have units before they go on the site.
+                Message us. We often have units before they go on the site.
               </p>
             </div>
           )}

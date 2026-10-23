@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: resolveTitleMetadata(
         apartment,
-        building ? `${apartment.name} — ${building.name}, Lahore` : `${apartment.name} — Lahore`,
+        building ? `${apartment.name} | ${building.name}, Lahore` : `${apartment.name} | Lahore`,
       ),
       description,
       images: apartment.images.slice(0, 1),

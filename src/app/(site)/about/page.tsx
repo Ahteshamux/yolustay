@@ -21,15 +21,15 @@ export default async function AboutPage() {
     <>
       <PageHeader
         title="Who runs Yolu Stay"
-        subtitle="An independent apartment management and booking service in Lahore — not a developer, not a real estate portal, and not affiliated with either."
+        subtitle="An independent apartment management and booking service in Lahore, not a developer, not a real estate portal, and not affiliated with either."
       />
 
       <div className="section max-w-3xl space-y-8 py-12 text-sm leading-relaxed text-ink/75 sm:text-base">
         <section>
           <h2 className="text-xl font-extrabold text-ink">What we do</h2>
           <p className="mt-3">
-            {site.name} manages furnished apartments across Lahore — DHA, Gulberg and Johar
-            Town — and rents them out for nightly, weekly and monthly stays. We handle
+            {site.name} manages furnished apartments across Lahore (DHA, Gulberg and Johar
+            Town) and rents them out for nightly, weekly and monthly stays. We handle
             everything from cleaning and maintenance to check-in and guest support. Booking
             happens directly over WhatsApp: no platform fee, and no deposit on standard
             stays.
@@ -40,7 +40,7 @@ export default async function AboutPage() {
           <h2 className="text-xl font-extrabold text-ink">Independence from the buildings we operate in</h2>
           <p className="mt-3">
             Our apartments sit inside privately developed residential towers, and some of
-            those towers carry the name of their original developer — including Zameen Opal
+            those towers carry the name of their original developer, including Zameen Opal
             and Zameen Aurum. {site.name} is <strong>not Zameen.com</strong>, is not owned by
             or affiliated with Zameen.com or any building&apos;s developer, and does not act
             on their behalf in any capacity. We are an independent operator who manages and
@@ -51,7 +51,7 @@ export default async function AboutPage() {
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {buildings.map((b) => (
               <li key={b.slug} className="rounded-card border border-line/15 bg-paper-2 px-4 py-2.5 text-sm">
-                {b.name} — {b.area}
+                {b.name}, {b.area}
               </li>
             ))}
           </ul>
@@ -60,7 +60,7 @@ export default async function AboutPage() {
         <section>
           <h2 className="text-xl font-extrabold text-ink">How check-in works</h2>
           <p className="mt-3">
-            Every guest checks in with a CNIC or passport — original or a clear copy, nothing
+            Every guest checks in with a CNIC or passport, original or a clear copy, nothing
             else required. This is registered through Hotel Eye, the Punjab Police
             guest-registration system, as required under the Punjab Information of Temporary
             Residents Act 2015. It is a legal requirement we comply with for every booking, not

@@ -18,7 +18,7 @@ export const securityServices: SecurityService[] = [
     slug: "event-bouncers",
     name: "Event Bouncers",
     description:
-      "Crowd control and door management for weddings, launches and private functions — trained to de-escalate first.",
+      "Crowd control and door management for weddings, launches and private functions, trained to de-escalate first.",
     points: [
       "Guest list and door management",
       "Crowd control for 50 to 5,000 guests",

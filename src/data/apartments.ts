@@ -66,7 +66,7 @@ export const apartments: Apartment[] = [
     priceUsd: 79,
     summary: "One-bedroom with a separate living area and city outlook.",
     description:
-      "A proper one-bedroom rather than an open plan — separate living room, king bed, and a kitchen you can actually cook in. Popular with business travellers staying a week or more.",
+      "A proper one-bedroom rather than an open plan: separate living room, king bed, and a kitchen you can actually cook in. Popular with business travellers staying a week or more.",
     amenities: [...CORE, "Full kitchen", "Separate living room", "Iron & board"],
     images: [
       "/images/apartments/penta-exec-1.jpg",
@@ -211,7 +211,7 @@ export const apartments: Apartment[] = [
     priceUsd: 118,
     summary: "Corner unit with dual-aspect windows and a long balcony.",
     description:
-      "A corner residence on a high floor — light from two sides, three bedrooms, and a living room big enough to host. Best suited to families staying a month or longer.",
+      "A corner residence on a high floor, with light from two sides, three bedrooms, and a living room big enough to host. Best suited to families staying a month or longer.",
     amenities: [
       ...CORE,
       "Corner unit",
@@ -382,7 +382,7 @@ export const apartments: Apartment[] = [
     priceUsd: 61,
     summary: "Low-floor one-bedroom overlooking the garden courtyard.",
     description:
-      "On the third floor facing the internal courtyard — greenery instead of traffic. King bed, separate living area and a full kitchen.",
+      "On the third floor facing the internal courtyard, with greenery instead of traffic. King bed, separate living area and a full kitchen.",
     amenities: [...CORE, "Full kitchen", "Courtyard view"],
     images: [
       "/images/apartments/aurum-garden-1bed-1.jpg",

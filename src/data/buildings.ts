@@ -14,10 +14,10 @@ export const buildings: Building[] = [
     about:
       "Penta Square is a complex rather than a single tower. Block A is the main sixteen-storey residential building over three basements, Blocks C to F are lower residential blocks, and Block B holds the mall. Our apartments are on the upper residential floors, away from the mall traffic, with reception, lift access and covered parking.",
     nearby: [
-      "Penta Square Mall — same building",
-      "DHA Phase 5 Main Boulevard — 2 min",
-      "Cafés and restaurants — ground floor",
-      "Allama Iqbal International Airport — 30 min",
+      "Penta Square Mall, same building",
+      "DHA Phase 5 Main Boulevard, 2 min",
+      "Cafés and restaurants, ground floor",
+      "Allama Iqbal International Airport, 30 min",
     ],
     image: "/images/buildings/penta-square.jpg",
   },
@@ -30,10 +30,10 @@ export const buildings: Building[] = [
     about:
       "Gold Crest Mall & Residency runs to fourteen floors above ground over four basements, with the apartments on floors five to fourteen. Layouts go from studio to three-bedroom, and the mall sits directly below, so shops and food do not involve going outside.",
     nearby: [
-      "Gold Crest Mall — same building",
-      "DHA Phase 4 commercial area — 3 min",
-      "Packages Mall — 20 min",
-      "Allama Iqbal International Airport — 35 min",
+      "Gold Crest Mall, same building",
+      "DHA Phase 4 commercial area, 3 min",
+      "Packages Mall, 20 min",
+      "Allama Iqbal International Airport, 35 min",
     ],
     image: "/images/buildings/gold-crest.jpg",
   },

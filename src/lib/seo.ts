@@ -197,7 +197,7 @@ export function apartmentDefaults(input: {
       `${input.bedroomLabel} serviced apartment at ${where}. Daily housekeeping, backup power and 24/7 security, booked on WhatsApp.`,
     h1: name,
     alt: (index) =>
-      index === 0 ? `${name} at ${where}` : `${name} at ${where} — photo ${index + 1}`,
+      index === 0 ? `${name} at ${where}` : `${name} at ${where}, photo ${index + 1}`,
   };
 }
 
@@ -213,10 +213,10 @@ export function buildingDefaults(input: {
   const where = [area, city].filter(Boolean).join(", ");
 
   return {
-    title: `${name} apartments for rent — ${where}`,
+    title: `${name} apartments for rent | ${where}`,
     description:
       clean(
-        [input.blurb, `Serviced apartments in ${name}, ${where} — nightly and monthly rates, booked on WhatsApp.`]
+        [input.blurb, `Serviced apartments in ${name}, ${where}. Nightly and monthly rates, booked on WhatsApp.`]
           .filter(Boolean)
           .join(" "),
       ),

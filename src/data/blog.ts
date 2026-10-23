@@ -159,14 +159,14 @@ export const posts: Post[] = [
 
 <h2>Sources and reader-question research</h2>
 <ul>
-<li><a href="https://www.reddit.com/r/pakistan/comments/1q9d33o/hotels_and_airbnb_in_lahore/">Reddit: Hotels and Airbnb in Lahore</a> - used for reader questions around hotel versus Airbnb and areas to stay.</li>
-<li><a href="https://www.reddit.com/r/airbnbpakistan/comments/1sytqll/lf_apartment_in_lahore_3_nights_in_or_around/">Reddit: apartment around Gulberg for family</a> - used for questions about legitimacy, family suitability, and building choice.</li>
-<li><a href="https://www.reddit.com/r/airbnbpakistan/comments/1vliusd/hotel_stay_in_lahore/">Reddit: hotel/stay in Lahore</a> - used for safety, cleanliness, location, and scam-concern language.</li>
-<li><a href="https://www.reddit.com/r/Lahore/comments/1sq5g4t/best_and_budget_under_15k_hotels_in_lahore_for/">Reddit: budget couple hotel in Lahore</a> - used for comfort, cleanliness, peaceful environment, and DHA/Gulberg decision language.</li>
-<li><a href="https://pitb.gov.pk/hotel_eye">PITB Hotel Eye</a> - official background on hotel check-in logging in Punjab.</li>
-<li><a href="https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=102085">Punjab Information of Temporary Residents Act 2015</a> - legal background for temporary resident information.</li>
-<li><a href="https://www.airbnb.com/help/article/209">Airbnb off-platform policy</a> and <a href="https://www.airbnb.com/help/article/3061">Airbnb camera policy</a> - platform-specific booking and privacy rules, not Lahore law.</li>
-<li><a href="https://bookings.pchotels.com/?chain=SEP&amp;hotel=PCNPK&amp;locale=en-US">Arena by Pearl Continental booking page</a> and <a href="https://nishathotels.com/room-listing/gulberg/">Nishat Gulberg room page</a> - public hotel-rate references checked for the cost example.</li>
+<li><a href="https://www.reddit.com/r/pakistan/comments/1q9d33o/hotels_and_airbnb_in_lahore/">Reddit: Hotels and Airbnb in Lahore</a>: used for reader questions around hotel versus Airbnb and areas to stay.</li>
+<li><a href="https://www.reddit.com/r/airbnbpakistan/comments/1sytqll/lf_apartment_in_lahore_3_nights_in_or_around/">Reddit: apartment around Gulberg for family</a>: used for questions about legitimacy, family suitability, and building choice.</li>
+<li><a href="https://www.reddit.com/r/airbnbpakistan/comments/1vliusd/hotel_stay_in_lahore/">Reddit: hotel/stay in Lahore</a>: used for safety, cleanliness, location, and scam-concern language.</li>
+<li><a href="https://www.reddit.com/r/Lahore/comments/1sq5g4t/best_and_budget_under_15k_hotels_in_lahore_for/">Reddit: budget couple hotel in Lahore</a>: used for comfort, cleanliness, peaceful environment, and DHA/Gulberg decision language.</li>
+<li><a href="https://pitb.gov.pk/hotel_eye">PITB Hotel Eye</a>: official background on hotel check-in logging in Punjab.</li>
+<li><a href="https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=102085">Punjab Information of Temporary Residents Act 2015</a>: legal background for temporary resident information.</li>
+<li><a href="https://www.airbnb.com/help/article/209">Airbnb off-platform policy</a> and <a href="https://www.airbnb.com/help/article/3061">Airbnb camera policy</a>: platform-specific booking and privacy rules, not Lahore law.</li>
+<li><a href="https://bookings.pchotels.com/?chain=SEP&amp;hotel=PCNPK&amp;locale=en-US">Arena by Pearl Continental booking page</a> and <a href="https://nishathotels.com/room-listing/gulberg/">Nishat Gulberg room page</a>: public hotel-rate references checked for the cost example.</li>
 </ul>`,
   },
   {
@@ -226,7 +226,7 @@ export const posts: Post[] = [
     slug: "renting-out-your-empty-dha-apartment",
     title: "Your DHA apartment is empty eleven months a year. Here's the maths.",
     excerpt:
-      "For overseas owners: what nightly management actually returns versus a yearly tenant, minus the parts nobody mentions — wear, voids, and the 3am phone call.",
+      "For overseas owners: what nightly management actually returns versus a yearly tenant, minus the parts nobody mentions: wear, voids, and the 3am phone call.",
     headKeyword: "rent out apartment DHA Lahore",
     longTailKeywords: [
       "property management DHA Lahore overseas owner",
@@ -277,7 +277,7 @@ export const posts: Post[] = [
     slug: "corporate-housing-lahore-vs-per-diem-hotels",
     title: "Moving a team to Lahore: corporate housing versus per-diem hotels",
     excerpt:
-      "What finance departments actually care about — one invoice, filed receipts, predictable monthly cost — and where hotel per-diems quietly lose the argument.",
+      "What finance departments actually care about (one invoice, filed receipts, predictable monthly cost) and where hotel per-diems quietly lose the argument.",
     headKeyword: "corporate housing Lahore",
     longTailKeywords: [
       "corporate apartments Lahore monthly invoice",
@@ -417,7 +417,7 @@ export const posts: Post[] = [
     slug: "working-remotely-from-lahore",
     title: "Working a European shift from Lahore: wifi, power and where to take calls",
     excerpt:
-      "Real upload speeds, what happens to a Zoom call when the generator kicks in, and the cafés that survive a 4pm–midnight working day.",
+      "Real upload speeds, what happens to a Zoom call when the generator kicks in, and the cafés that survive a 4pm to midnight working day.",
     headKeyword: "remote work Lahore",
     longTailKeywords: [
       "internet speed DHA Lahore apartment",
@@ -451,7 +451,7 @@ export const posts: Post[] = [
     slug: "day-trips-from-lahore-with-a-driver",
     title: "Three day trips from Lahore that are worth the early start",
     excerpt:
-      "Khewra, Katas Raj and Nankana Sahib — honest drive times, what it costs with a driver, and when to leave so you're not coming back in the dark.",
+      "Khewra, Katas Raj and Nankana Sahib: honest drive times, what it costs with a driver, and when to leave so you're not coming back in the dark.",
     headKeyword: "day trips from Lahore",
     longTailKeywords: [
       "Lahore to Khewra salt mine day trip",

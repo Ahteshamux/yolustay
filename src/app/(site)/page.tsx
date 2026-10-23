@@ -65,7 +65,7 @@ export default async function HomePage() {
       <section className="section py-16 sm:py-20">
         <SectionHeading
           title="Handpicked private apartments in well-known Lahore towers"
-          subtitle="We look after every apartment ourselves, cleaned daily and priced per night. No agents, and no deposit on standard stays — confirm on WhatsApp and the keys are ready"
+          subtitle="We look after every apartment ourselves, cleaned daily and priced per night. No agents, and no deposit on standard stays. Confirm on WhatsApp and the keys are ready"
           href="/apartments"
           linkLabel="View all apartments"
         />
@@ -210,7 +210,7 @@ function BuildingStrip({ buildings }: { buildings: BuildingRow[] }) {
       <div className="section">
         <SectionHeading
           title={`${countWord(buildings.length)} addresses, one standard`}
-          subtitle={`Pick the tower that suits your plans — ${areaLabel}`}
+          subtitle={`Pick the tower that suits your plans in ${areaLabel}`}
           href="/buildings"
           linkLabel="All buildings"
         />
@@ -252,7 +252,7 @@ function Features() {
     { title: "Covered parking", body: "Secure basement or covered bays reserved for your stay." },
     { title: "Security systems", body: "CCTV, access control and guards on the residential floors." },
     { title: "Grocery & food court", body: "Supermarkets and restaurants downstairs or a minute's walk away." },
-    { title: "Backup power", body: "Generator and UPS cover — the AC and Wi-Fi never drop." },
+    { title: "Backup power", body: "Generator and UPS cover, so the AC and Wi-Fi never drop." },
     { title: "Housekeeping", body: "Daily cleaning with fresh linen and towels included in the rate." },
   ];
 
@@ -296,7 +296,7 @@ function SecurityTeaser({ photos }: { photos: Record<string, string> }) {
           </h2>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
             Licensed armed guards, event bouncers and close protection details
-            across Lahore. Tailored to your needs, timeline and budget — with
+            across Lahore. Tailored to your needs, timeline and budget, with
             trained, vetted personnel and up-to-date equipment.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">

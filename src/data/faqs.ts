@@ -14,31 +14,31 @@ export type Faq = { q: string; a: string };
 export const homeFaqs: Faq[] = [
   {
     q: "Is a nikah nama or marriage certificate required to book an apartment in Lahore?",
-    a: "No. Yolu Stay does not require a nikah nama or marriage certificate for any apartment booking in Lahore. We only ask for a valid CNIC or passport at check-in, so married couples, families, and solo guests can book any flat — Gold Crest, Penta Square, Zameen Opal, or Zameen Aurum — with just their ID card.",
+    a: "No. Yolu Stay does not require a nikah nama or marriage certificate for any apartment booking in Lahore. We only ask for a valid CNIC or passport at check-in, so married couples, families, and solo guests can book any flat (Gold Crest, Penta Square, Zameen Opal, or Zameen Aurum) with just their ID card.",
   },
   {
     q: "How do I book an apartment in Lahore with Yolu Stay?",
-    a: "Booking a Yolu Stay apartment in Lahore is simple. Message us on WhatsApp with your dates and the flat you're interested in — Gold Crest, Penta Square, Zameen Opal, or any of our DHA and Gulberg apartments — and we'll confirm availability and the final price in the same chat. No forms, no account, no booking fee.",
+    a: "Booking a Yolu Stay apartment in Lahore is simple. Message us on WhatsApp with your dates and the flat you're interested in (Gold Crest, Penta Square, Zameen Opal, or any of our DHA and Gulberg apartments) and we'll confirm availability and the final price in the same chat. No forms, no account, no booking fee.",
   },
   {
     q: "What documents do I need at check-in?",
-    a: "Just one document — a CNIC for Pakistani guests or a passport for foreign guests. An original or a clear photo or scan copy is accepted. This is the complete list for every Yolu Stay apartment, whether you're booking a Gold Crest flat or a Zameen Opal studio.",
+    a: "Just one document: a CNIC for Pakistani guests or a passport for foreign guests. An original or a clear photo or scan copy is accepted. This is the complete list for every Yolu Stay apartment, whether you're booking a Gold Crest flat or a Zameen Opal studio.",
   },
   {
     q: "Is self check-in available at Yolu Stay apartments?",
-    a: "Yes. Guests complete a one-time ID verification at reception, and after that the apartment is used privately with no daily check-ins or monitoring. It's a semi self check-in model — quick verification once, then full privacy for the rest of your stay.",
+    a: "Yes. Guests complete a one-time ID verification at reception, and after that the apartment is used privately with no daily check-ins or monitoring. It's a semi self check-in model: quick verification once, then full privacy for the rest of your stay.",
   },
   {
     q: "Are there cameras inside the apartments?",
-    a: "No. Yolu Stay apartments in Gold Crest, Penta Square, Zameen Opal, and Zameen Aurum never have cameras installed inside the unit — not in the bedroom, living room, kitchen, or bathroom. This is a standing policy across every building we operate in.",
+    a: "No. Yolu Stay apartments in Gold Crest, Penta Square, Zameen Opal, and Zameen Aurum never have cameras installed inside the unit, not in the bedroom, living room, kitchen, or bathroom. This is a standing policy across every building we operate in.",
   },
   {
     q: "Can I book an apartment for a month or six months in Lahore?",
-    a: "Yes. Every Yolu Stay flat is available on a monthly or six-month basis at a discounted rate — a flat 10 to 15 percent off the standard nightly price. Six-month bookings come with two options: with utility bills included, or without. Message us for the exact long-stay rate on your preferred apartment.",
+    a: "Yes. Every Yolu Stay flat is available on a monthly or six-month basis at a discounted rate, a flat 10 to 15 percent off the standard nightly price. Six-month bookings come with two options: with utility bills included, or without. Message us for the exact long-stay rate on your preferred apartment.",
   },
   {
     q: "How far is Gold Crest from Lahore airport?",
-    a: "The Gold Crest apartments in DHA Phase 4 sit roughly 5 to 6 kilometers from Allama Iqbal International Airport, about a 10 to 15 minute drive — one of the closest Yolu Stay locations to the airport.",
+    a: "The Gold Crest apartments in DHA Phase 4 sit roughly 5 to 6 kilometers from Allama Iqbal International Airport, about a 10 to 15 minute drive, one of the closest Yolu Stay locations to the airport.",
   },
   {
     q: "Are Yolu Stay apartments family-friendly?",
@@ -46,7 +46,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Is parking included with a Yolu Stay apartment?",
-    a: "Yes. Every building — Gold Crest, Penta Square, Zameen Opal, and our Gulberg apartments — includes free double-basement parking for guests.",
+    a: "Yes. Every building (Gold Crest, Penta Square, Zameen Opal, and our Gulberg apartments) includes free double-basement parking for guests.",
   },
   {
     q: "Can I get airport pickup with my apartment booking?",
@@ -57,30 +57,30 @@ export const homeFaqs: Faq[] = [
 export const apartmentsFaqs: Faq[] = [
   {
     q: "Can I get a flat in Lahore without a marriage certificate?",
-    a: "Yes. A marriage certificate has never been part of our booking requirements. Whether you're booking a one-bedroom in Gold Crest or a studio in Zameen Opal, all we ask for is a CNIC or passport — the same ID requirement every guest meets.",
+    a: "Yes. A marriage certificate has never been part of our booking requirements. Whether you're booking a one-bedroom in Gold Crest or a studio in Zameen Opal, all we ask for is a CNIC or passport, the same ID requirement every guest meets.",
   },
   {
-    q: "Which area should I stay in — Gold Crest, Penta Square, Zameen Opal, or Gulberg?",
-    a: "It depends on your trip. Gold Crest in DHA Phase 4 sits above a mall and close to the airport. Penta Square in DHA Phase 5 is quieter, with its own mall on the ground and second floor. Zameen Opal in Johar Town is our most budget-friendly option. Our Gulberg apartments — Zameen Aurum, Opus, and Park House — sit near MM Alam Road, one of Lahore's best-known dining and shopping streets.",
+    q: "Which area should I stay in: Gold Crest, Penta Square, Zameen Opal, or Gulberg?",
+    a: "It depends on your trip. Gold Crest in DHA Phase 4 sits above a mall and close to the airport. Penta Square in DHA Phase 5 is quieter, with its own mall on the ground and second floor. Zameen Opal in Johar Town is our most budget-friendly option. Our Gulberg apartments (Zameen Aurum, Opus, and Park House) sit near MM Alam Road, one of Lahore's best-known dining and shopping streets.",
   },
   {
     q: "What's the cheapest apartment option in Lahore with Yolu Stay?",
-    a: "Zameen Opal in Johar Town is our lowest-priced tier, with studio and one-bedroom flats starting from PKR 9,500 a night — the most budget-friendly Yolu Stay apartment in Lahore.",
+    a: "Zameen Opal in Johar Town is our lowest-priced tier, with studio and one-bedroom flats starting from PKR 9,500 a night, the most budget-friendly Yolu Stay apartment in Lahore.",
   },
   {
     q: "Is a soft copy of my ID accepted, or does it need to be original?",
-    a: "A soft copy — a clear photo or scan of your CNIC or passport — is accepted at check-in for any Yolu Stay apartment. The original works too; either is fine.",
+    a: "A soft copy (a clear photo or scan of your CNIC or passport) is accepted at check-in for any Yolu Stay apartment. The original works too; either is fine.",
   },
 ];
 
 export const contactFaqs: Faq[] = [
   {
     q: "Can a student book a Zameen Opal flat without a guardian?",
-    a: "Yes. Any guest 18 or older can book directly with a valid CNIC — no guardian or family member needed, including students booking a Zameen Opal studio or one-bedroom in Johar Town.",
+    a: "Yes. Any guest 18 or older can book directly with a valid CNIC, no guardian or family member needed, including students booking a Zameen Opal studio or one-bedroom in Johar Town.",
   },
   {
     q: "Do you offer a discount for a monthly or six-month booking?",
-    a: "Yes — a flat 10 to 15 percent discount applies to monthly and six-month apartment bookings across Gold Crest, Penta Square, Zameen Opal, and our Gulberg flats. Six-month stays are available with utility bills included or without. Message us for the exact rate on your apartment and dates.",
+    a: "Yes, a flat 10 to 15 percent discount applies to monthly and six-month apartment bookings across Gold Crest, Penta Square, Zameen Opal, and our Gulberg flats. Six-month stays are available with utility bills included or without. Message us for the exact rate on your apartment and dates.",
   },
   {
     q: "Do you ask any extra questions at check-in besides ID?",
@@ -94,7 +94,7 @@ export const buildingFaqs: Record<string, Faq[]> = {
   "gold-crest": [
     {
       q: "Is there a mall or supermarket near the Gold Crest apartments?",
-      a: "Yes. The Gold Crest apartments sit directly above Gold Crest Mall in DHA Phase 4, which has a food court, shops, and covered parking — all accessible without leaving the building.",
+      a: "Yes. The Gold Crest apartments sit directly above Gold Crest Mall in DHA Phase 4, which has a food court, shops, and covered parking, all accessible without leaving the building.",
     },
   ],
   "penta-square": [
@@ -139,7 +139,7 @@ export function apartmentDetailFaqs(input: {
   return [
     {
       q: `What do I need to check in to ${name}?`,
-      a: `A CNIC or passport, original or a clear copy — nothing else. Verification happens once at reception, registered through Hotel Eye as Punjab law requires, and after that ${name} is yours privately for the stay.`,
+      a: `A CNIC or passport, original or a clear copy, nothing else. Verification happens once at reception, registered through Hotel Eye as Punjab law requires, and after that ${name} is yours privately for the stay.`,
     },
     {
       q: `Is a deposit required for ${name}?`,
@@ -147,11 +147,11 @@ export function apartmentDetailFaqs(input: {
     },
     {
       q: `Can I book ${name} for just one night?`,
-      a: `Yes — one night is the minimum stay, at PKR ${pricePkr.toLocaleString()}. The same booking process applies whether it's one night or a month.`,
+      a: `Yes, one night is the minimum stay, at PKR ${pricePkr.toLocaleString()}. The same booking process applies whether it's one night or a month.`,
     },
     {
       q: `Is there a discount for a longer stay at ${buildingName}?`,
-      a: `Yes — monthly and six-month bookings get a flat 10 to 15 percent off the nightly rate. Message us for the exact figure on ${name}.`,
+      a: `Yes, monthly and six-month bookings get a flat 10 to 15 percent off the nightly rate. Message us for the exact figure on ${name}.`,
     },
     {
       q: `Are there cameras inside ${name}?`,
@@ -167,15 +167,15 @@ export function apartmentDetailFaqs(input: {
 export const studioApartmentsFaqs: Faq[] = [
   {
     q: "How much space does a studio apartment in Lahore actually have?",
-    a: "One open room with the bed, seating and kitchenette together, rather than a separate bedroom. Each listing states its own floor size — check that rather than assuming, since studios vary from around 400 to 600 sqft across the buildings we have apartments in.",
+    a: "One open room with the bed, seating and kitchenette together, rather than a separate bedroom. Each listing states its own floor size, so check that rather than assuming, since studios vary from around 400 to 600 sqft across the buildings we have apartments in.",
   },
   {
     q: "Is a studio apartment enough for two people?",
-    a: "Yes, for a short stay — most sleep 2. For anything past a couple of nights, a one-bedroom gives you a door between the bed and everything else, which is worth the price difference.",
+    a: "Yes, for a short stay. Most sleep 2. For anything past a couple of nights, a one-bedroom gives you a door between the bed and everything else, which is worth the price difference.",
   },
   {
     q: "Do studio apartments have a full kitchen?",
-    a: "Most have a kitchenette — hob, fridge, sink — built into the same room rather than a separate full kitchen. Ask us for the specifics of the unit you're considering.",
+    a: "Most have a kitchenette (hob, fridge, sink) built into the same room rather than a separate full kitchen. Ask us for the specifics of the unit you're considering.",
   },
   {
     q: "Which buildings have studio apartments?",
@@ -183,7 +183,7 @@ export const studioApartmentsFaqs: Faq[] = [
   },
   {
     q: "What's the cheapest studio apartment in Lahore with Yolu Stay?",
-    a: "Zameen Opal's studios start from PKR 9,500 a night — the lowest tier on the whole site.",
+    a: "Zameen Opal's studios start from PKR 9,500 a night, the lowest tier on the whole site.",
   },
 ];
 
@@ -194,11 +194,11 @@ export const oneBedroomApartmentsFaqs: Faq[] = [
   },
   {
     q: "How many guests does a one-bedroom apartment sleep?",
-    a: "Most sleep 2 to 3, depending on the unit — check the individual listing for the exact guest limit.",
+    a: "Most sleep 2 to 3, depending on the unit. Check the individual listing for the exact guest limit.",
   },
   {
     q: "Which area has the most one-bedroom apartments?",
-    a: "Zameen Opal in Johar Town and Gold Crest in DHA Phase 4 both carry deep one-bedroom inventory — this is our single largest category by unit count.",
+    a: "Zameen Opal in Johar Town and Gold Crest in DHA Phase 4 both carry deep one-bedroom inventory. This is our single largest category by unit count.",
   },
   {
     q: "Can I book a one-bedroom apartment for just one night?",
@@ -206,18 +206,18 @@ export const oneBedroomApartmentsFaqs: Faq[] = [
   },
   {
     q: "Is parking included with a one-bedroom apartment?",
-    a: "Yes — free double-basement parking at every building.",
+    a: "Yes, free double-basement parking at every building.",
   },
 ];
 
 export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
   {
     q: "How many people can a 2 or 3-bedroom apartment sleep?",
-    a: "Typically 5 to 7 depending on the unit — check the individual listing for the exact guest limit, since it varies by layout.",
+    a: "Typically 5 to 7 depending on the unit. Check the individual listing for the exact guest limit, since it varies by layout.",
   },
   {
     q: "Are 2 and 3-bedroom apartments good for families or groups?",
-    a: "Yes — this is the category most families and travelling groups book. A full kitchen and a separate living room are standard at this size, not an upgrade.",
+    a: "Yes, this is the category most families and travelling groups book. A full kitchen and a separate living room are standard at this size, not an upgrade.",
   },
   {
     q: "Is a 2-bedroom apartment cheaper than booking two separate units?",
@@ -225,11 +225,11 @@ export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
   },
   {
     q: "Which buildings have 2 or 3-bedroom apartments?",
-    a: "Gold Crest, Penta Square, and Zameen Opal all carry larger units — availability shifts, so message us for the current list.",
+    a: "Gold Crest, Penta Square, and Zameen Opal all carry larger units. Availability shifts, so message us for the current list.",
   },
   {
     q: "Do larger apartments come with more parking?",
-    a: "Parking is free and included at every building regardless of unit size, typically one space per booking — ask us if your group needs more than one car.",
+    a: "Parking is free and included at every building regardless of unit size, typically one space per booking. Ask us if your group needs more than one car.",
   },
 ];
 
@@ -244,15 +244,15 @@ export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
 export const dailyRentalFaqs: Faq[] = [
   {
     q: "Can I really book an apartment in Lahore for just one night?",
-    a: "Yes. One night is the minimum stay on every Yolu apartment — there's no lease, no monthly minimum, and no agent to go through. Message us your one date and we'll confirm the same way as a month-long booking.",
+    a: "Yes. One night is the minimum stay on every Yolu apartment. There's no lease, no monthly minimum, and no agent to go through. Message us your one date and we'll confirm the same way as a month-long booking.",
   },
   {
     q: "Is a security deposit required for a nightly booking?",
-    a: "No. Standard nightly bookings carry no deposit. For events or larger groups we may ask for a refundable amount, and we'll say so before you confirm — never after.",
+    a: "No. Standard nightly bookings carry no deposit. For events or larger groups we may ask for a refundable amount, and we'll say so before you confirm, never after.",
   },
   {
     q: "What's the cheapest nightly rate in Lahore with Yolu Stay?",
-    a: "Zameen Opal in Johar Town starts from PKR 9,500 a night for a studio — our lowest tier. Gold Crest, Penta Square, and our Gulberg apartments run higher, depending on unit size.",
+    a: "Zameen Opal in Johar Town starts from PKR 9,500 a night for a studio, our lowest tier. Gold Crest, Penta Square, and our Gulberg apartments run higher, depending on unit size.",
   },
   {
     q: "Do I need to sign a lease for a one-night or few-night stay?",
@@ -260,11 +260,11 @@ export const dailyRentalFaqs: Faq[] = [
   },
   {
     q: "Can I extend a nightly booking once I've already checked in?",
-    a: "Yes, subject to availability — message us on the same WhatsApp thread and we'll confirm if the unit is free for extra nights.",
+    a: "Yes, subject to availability. Message us on the same WhatsApp thread and we'll confirm if the unit is free for extra nights.",
   },
   {
     q: "Is there a discount if I end up staying longer than planned?",
-    a: "Yes. If a nightly stay turns into a month or more, ask us for the long-stay rate — a flat 10 to 15 percent off, with six-month bookings available with or without utility bills included.",
+    a: "Yes. If a nightly stay turns into a month or more, ask us for the long-stay rate: a flat 10 to 15 percent off, with six-month bookings available with or without utility bills included.",
   },
   {
     q: "How is a nightly apartment booking different from renting through an agent?",
@@ -295,7 +295,7 @@ export const dhaApartmentsFaqs: Faq[] = [
     a: "Yes. Gold Crest and Penta Square both include free covered basement parking for guests.",
   },
   {
-    q: "Gold Crest or Penta Square — which DHA building should I choose?",
+    q: "Gold Crest or Penta Square: which DHA building should I choose?",
     a: "Gold Crest is the busier of the two, with the mall right below. Penta Square is quieter, with the apartments on the upper residential floors away from the mall traffic. Our guide to choosing between them goes through it in detail.",
   },
 ];
@@ -322,7 +322,7 @@ export const gulbergApartmentsFaqs: Faq[] = [
 export const joharTownApartmentsFaqs: Faq[] = [
   {
     q: "Where are your Johar Town apartments?",
-    a: "In Zameen Opal, Johar Town — handy for the Expo Centre, Emporium Mall, and the hospitals and offices along Khayaban-e-Firdousi.",
+    a: "In Zameen Opal, Johar Town, handy for the Expo Centre, Emporium Mall, and the hospitals and offices along Khayaban-e-Firdousi.",
   },
   {
     q: "Is Johar Town cheaper than DHA or Gulberg?",

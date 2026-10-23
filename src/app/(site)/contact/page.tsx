@@ -20,7 +20,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="One message is all it takes"
-        subtitle="We run everything on WhatsApp — availability, photos, prices and confirmation, all in one chat. Usually answered within minutes"
+        subtitle="We run everything on WhatsApp: availability, photos, prices and confirmation, all in one chat. Usually answered within minutes"
       />
 
       <div className="section grid gap-6 py-12 lg:grid-cols-[1.2fr_minmax(280px,1fr)] lg:items-start">
@@ -88,7 +88,7 @@ export default function ContactPage() {
           {/* Not "Office": there is no walk-in desk, and the label promised one. */}
           <InfoCard title="Service area">
             <p className="text-sm leading-relaxed text-ink/70">{site.serviceArea}</p>
-            <p className="mt-1 text-sm text-ink/60">No walk-in office — bookings are by WhatsApp or phone.</p>
+            <p className="mt-1 text-sm text-ink/60">No walk-in office. Bookings are by WhatsApp or phone.</p>
           </InfoCard>
 
           <InfoCard title="Email">

@@ -12,7 +12,7 @@ const sans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Luxury Serviced Apartments in Lahore`,
+    default: `${site.name} | Luxury Serviced Apartments in Lahore`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     locale: "en_PK",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Luxury Serviced Apartments in Lahore`,
+    title: `${site.name} | Luxury Serviced Apartments in Lahore`,
     description: site.description,
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: `${site.name} — Luxury Serviced Apartments in Lahore`,
+        alt: `${site.name} | Luxury Serviced Apartments in Lahore`,
       },
     ],
   },

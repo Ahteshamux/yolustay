@@ -25,7 +25,7 @@ export default async function BlogPage() {
     <>
       <PageHeader
         title="Guides to staying in Lahore"
-        subtitle="Written by the people who actually run the buildings — what things cost, which phase to pick, and what to expect when you land"
+        subtitle="Written by the people who actually run the buildings: what things cost, which phase to pick, and what to expect when you land"
       />
 
       <div className="section py-10">
@@ -86,7 +86,7 @@ export default async function BlogPage() {
           <div className="rounded-card border border-dashed border-line/30 px-6 py-16 text-center">
             <p className="text-lg font-bold">The first guides are being written</p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink/60">
-              We&rsquo;re putting together honest guides to staying in DHA — what
+              We&rsquo;re putting together honest guides to staying in DHA: what
               things cost, which phase suits you, and what to expect when you
               land. In the meantime, just ask us directly.
             </p>

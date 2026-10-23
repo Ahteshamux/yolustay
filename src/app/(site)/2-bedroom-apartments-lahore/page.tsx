@@ -27,7 +27,7 @@ export default async function TwoBedroomApartmentsPage() {
   return (
     <ApartmentTypeLanding
       title="2 & 3-bedroom apartments in Lahore"
-      subtitle="Full kitchen, separate living room, room for a family or a group — sized for more than a couple of nights."
+      subtitle="Full kitchen, separate living room, room for a family or a group, sized for more than a couple of nights."
       statLabel="2 & 3-bedroom apartments listed"
       units={units}
       buildingMap={buildingMap}

@@ -37,7 +37,7 @@ function dateRange(from: string, to: string) {
   if (!a) return b;
   const [, monthA] = a.split(" ");
   const [dayB, monthB] = b.split(" ");
-  return monthA === monthB ? `${a.split(" ")[0]} – ${dayB} ${monthB}` : `${a} – ${b}`;
+  return monthA === monthB ? `${a.split(" ")[0]} to ${dayB} ${monthB}` : `${a} to ${b}`;
 }
 
 export default function ApartmentFilters({
@@ -309,7 +309,7 @@ export default function ApartmentFilters({
         <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
           <p className="text-base font-semibold">Nothing matches those filters</p>
           <p className="mt-2 text-sm text-ink/60">
-            Try widening your search — or message us and we&rsquo;ll find something.
+            Try widening your search, or message us and we&rsquo;ll find something.
           </p>
           <button
             type="button"

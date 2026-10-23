@@ -23,7 +23,7 @@ export default async function StudioApartmentsPage() {
   return (
     <ApartmentTypeLanding
       title="Studio apartments in Lahore"
-      subtitle="One open room, done well — bed, seating and kitchenette together. Furnished, nightly or monthly, booked on WhatsApp."
+      subtitle="One open room, done well: bed, seating and kitchenette together. Furnished, nightly or monthly, booked on WhatsApp."
       statLabel="studio apartments listed"
       units={units}
       buildingMap={buildingMap}

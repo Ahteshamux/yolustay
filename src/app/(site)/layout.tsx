@@ -18,7 +18,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const published = await getCachedApartments();
   const prices = published.map((a) => a.pricePkr).filter((price) => price > 0);
   const priceRange = prices.length
-    ? `PKR ${Math.min(...prices).toLocaleString("en-US")} – ${Math.max(...prices).toLocaleString("en-US")} / night`
+    ? `PKR ${Math.min(...prices).toLocaleString("en-US")} to ${Math.max(...prices).toLocaleString("en-US")} / night`
     : undefined;
 
   return (

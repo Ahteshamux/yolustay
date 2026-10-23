@@ -39,7 +39,7 @@ export default function CardGallery({
   const [index, setIndex] = useState(0);
   const many = photos.length > 1;
 
-  const altFor = (i: number) => alts[i]?.trim() || (many ? `${alt} — photo ${i + 1}` : alt);
+  const altFor = (i: number) => alts[i]?.trim() || (many ? `${alt}, photo ${i + 1}` : alt);
 
   return (
     <div className="group/gallery relative h-full w-full overflow-hidden bg-ink-2">

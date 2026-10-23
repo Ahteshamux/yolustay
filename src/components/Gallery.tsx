@@ -29,7 +29,7 @@ export default function Gallery({
   const many = images.length > 1;
 
   const altFor = (index: number) =>
-    alts[index]?.trim() || (many ? `${alt} — photo ${index + 1}` : alt);
+    alts[index]?.trim() || (many ? `${alt}, photo ${index + 1}` : alt);
 
   return (
     <div>

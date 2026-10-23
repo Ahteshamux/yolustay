@@ -23,7 +23,7 @@ export default async function OneBedroomApartmentsPage() {
   return (
     <ApartmentTypeLanding
       title="1-bedroom apartments in Lahore"
-      subtitle="A separate bedroom with a door, a real living area, and a kitchen — our deepest category, across five buildings."
+      subtitle="A separate bedroom with a door, a real living area, and a kitchen. Our deepest category, across five buildings."
       statLabel="1-bedroom apartments listed"
       units={units}
       buildingMap={buildingMap}

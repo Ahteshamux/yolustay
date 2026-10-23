@@ -40,7 +40,7 @@ export const sitePages: SitePage[] = [
     title: "Luxury Serviced Apartments in Lahore | Yolu Stay",
     absoluteTitle: true,
     description:
-      "Serviced apartments in DHA, Gulberg & Johar Town, Lahore — Gold Crest, Penta Square, Zameen Opal & more. Nightly or monthly from PKR 9,500. Book on WhatsApp.",
+      "Serviced apartments in DHA, Gulberg & Johar Town, Lahore: Gold Crest, Penta Square, Zameen Opal & more. Nightly or monthly from PKR 9,500. Book on WhatsApp.",
   },
   {
     key: "apartments",
@@ -56,9 +56,9 @@ export const sitePages: SitePage[] = [
     path: "/daily-rental-apartments-lahore",
     label: "Daily rental apartments",
     note: "The nightly-stay landing page — targets 'daily'/'per night' searches, which nothing else on the site did before this.",
-    title: "Daily Rental Apartments Lahore — from PKR 9,500",
+    title: "Daily Rental Apartments Lahore | from PKR 9,500",
     description:
-      "Furnished apartments in Lahore by the night — no lease, no agent, no deposit on standard stays. Studios to 3-bed across DHA, Gulberg and Johar Town.",
+      "Furnished apartments in Lahore by the night. No lease, no agent, no deposit on standard stays. Studios to 3-bed across DHA, Gulberg and Johar Town.",
   },
   {
     key: "monthly-rental",
@@ -67,7 +67,7 @@ export const sitePages: SitePage[] = [
     note: "The pair to the daily page — monthly and six-month stays, 10–15% off the nightly rate.",
     title: "Monthly Rental Apartments in Lahore",
     description:
-      "Furnished, serviced apartments in Lahore by the month or for six months, 10–15% below the nightly rate. DHA, Gulberg and Johar Town, booked on WhatsApp.",
+      "Furnished, serviced apartments in Lahore by the month or for six months, 10 to 15% below the nightly rate. DHA, Gulberg and Johar Town, booked on WhatsApp.",
   },
   {
     key: "area-dha",
@@ -76,7 +76,7 @@ export const sitePages: SitePage[] = [
     note: "Area page — Gold Crest (Phase 4) and Penta Square (Phase 5). Buildings and units come from the data.",
     title: "Apartments for Rent in DHA Lahore",
     description:
-      "Furnished, serviced apartments in DHA Phase 4 and 5, Lahore — Gold Crest and Penta Square, each with a mall in the building. Nightly or monthly, on WhatsApp.",
+      "Furnished, serviced apartments in DHA Phase 4 and 5, Lahore: Gold Crest and Penta Square, each with a mall in the building. Nightly or monthly, on WhatsApp.",
   },
   {
     key: "area-gulberg",
@@ -101,9 +101,9 @@ export const sitePages: SitePage[] = [
     path: "/studio-apartments-lahore",
     label: "Studio apartments",
     note: "One of three bedroom-count landing pages. Built once real studio inventory was confirmed (several were miscoded as 1-bed until 11 Sep).",
-    title: "Studio Apartments Lahore — from PKR 9,500",
+    title: "Studio Apartments Lahore | from PKR 9,500",
     description:
-      "Furnished studio apartments in Lahore, nightly and monthly, at Zameen Opal and Park House — booked on WhatsApp, no deposit on standard stays.",
+      "Furnished studio apartments in Lahore, nightly and monthly, at Zameen Opal and Park House, booked on WhatsApp, no deposit on standard stays.",
   },
   {
     key: "1-bedroom-apartments",
@@ -121,7 +121,7 @@ export const sitePages: SitePage[] = [
     note: "Covers both 2-bed and 3-bed — 3-bed alone is too thin (2 units) for its own page.",
     title: "2 & 3-Bedroom Apartments for Rent in Lahore",
     description:
-      "Family-sized serviced apartments in Lahore — 2 and 3-bedroom units with full kitchens in DHA and Johar Town. Booked on WhatsApp.",
+      "Family-sized serviced apartments in Lahore: 2 and 3-bedroom units with full kitchens in DHA and Johar Town. Booked on WhatsApp.",
   },
   {
     key: "buildings",
@@ -137,7 +137,7 @@ export const sitePages: SitePage[] = [
     path: "/rent-a-car",
     label: "Rent a car",
     note: "The whole fleet sits on this one page — cars have no pages of their own.",
-    title: "Rent a car in Lahore — with driver",
+    title: "Rent a car in Lahore with driver",
     description:
       "Chauffeured car rental in Lahore: Civic, Corolla, Prado, Land Cruiser, Coaster and luxury cars including Rolls-Royce and Bentley. Daily rates with driver.",
   },
@@ -148,7 +148,7 @@ export const sitePages: SitePage[] = [
     note: "Armed guards, bouncers and close protection.",
     title: "Private armed security & bouncers in Lahore",
     description:
-      "Licensed armed guards, event bouncers and close protection details in Lahore. Trained, vetted personnel with modern equipment — quoted on WhatsApp.",
+      "Licensed armed guards, event bouncers and close protection details in Lahore. Trained, vetted personnel with modern equipment, quoted on WhatsApp.",
   },
   {
     key: "blog",
@@ -157,14 +157,14 @@ export const sitePages: SitePage[] = [
     note: "The list of guides. Each post has its own SEO under Blog.",
     title: "Guides to staying in Lahore",
     description:
-      "Practical guides to DHA Lahore from the people who manage the apartments — costs, neighbourhoods, arrivals, power, and the things nobody tells you.",
+      "Practical guides to DHA Lahore from the people who manage the apartments: costs, neighbourhoods, arrivals, power, and the things nobody tells you.",
   },
   {
     key: "contact",
     path: "/contact",
     label: "Contact",
     note: "Where the WhatsApp shortcuts live.",
-    title: "Contact Us — Lahore",
+    title: "Contact Us | Lahore",
     description:
       "Message Yolu Stay on WhatsApp to book an apartment, a car with driver, or private security in Lahore.",
   },
@@ -175,7 +175,7 @@ export const sitePages: SitePage[] = [
     note: "Business identity and the disclaimer that we're an independent operator, not the developer, of any building we list — added for both visitor trust and Google Ads policy review.",
     title: "About Us",
     description:
-      "Yolu Stay is an independent apartment management and booking service in Lahore — not a developer, not a real estate portal, and not affiliated with either.",
+      "Yolu Stay is an independent apartment management and booking service in Lahore, not a developer, not a real estate portal, and not affiliated with either.",
   },
   {
     key: "privacy-policy",

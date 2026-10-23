@@ -35,7 +35,7 @@ export default async function RentACarPage() {
         <div className="grid gap-4 sm:grid-cols-3">
           <Note title="Driver included">
             All rates are with a professional driver. Self-drive is available on
-            selected cars — ask us.
+            selected cars. Ask us.
           </Note>
           <Note title="Fuel & tolls">
             Quoted separately based on your route, so you’re never surprised by

@@ -52,5 +52,5 @@ export async function pageMetadata(
 
 /** The site-wide share card, for any page that has no image of its own. */
 export const DEFAULT_OG_IMAGES = [
-  { url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — serviced apartments in Lahore` },
+  { url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} | serviced apartments in Lahore` },
 ];

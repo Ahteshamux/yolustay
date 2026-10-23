@@ -38,18 +38,18 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">When you contact us or book with us, we collect:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
-              <strong>Contact and booking details</strong> you send us directly — name, phone
+              <strong>Contact and booking details</strong> you send us directly: name, phone
               number, check-in/check-out dates, and any preferences you share over WhatsApp,
               phone or email.
             </li>
             <li>
-              <strong>Identity verification</strong> at check-in — a CNIC or passport, which we
+              <strong>Identity verification</strong> at check-in: a CNIC or passport, which we
               are legally required to register through Hotel Eye, the Punjab Police
               guest-registration system, under the Punjab Information of Temporary Residents
               Act 2015.
             </li>
             <li>
-              <strong>Site usage data</strong> — pages viewed, general location (city-level),
+              <strong>Site usage data</strong>: pages viewed, general location (city-level),
               device type, how you arrived at the site, and whether you tapped a WhatsApp or
               phone link. This is collected by Google Analytics: a script on each page sends it
               to Google, using a cookie that holds a random ID for your browser so repeat visits
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
               to us.
             </li>
             <li>
-              <strong>Advertising data</strong> — we advertise on Google, and our Google
+              <strong>Advertising data</strong>: we advertise on Google, and our Google
               Analytics account is linked to our Google Ads account. If you arrive from one of
               our ads, Google records which ad and keyword led to your visit and whether you went
               on to message us, so we can measure which ads are working.
@@ -87,15 +87,15 @@ export default function PrivacyPolicyPage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
-              <strong>Google Analytics</strong> — site usage measurement. See{" "}
+              <strong>Google Analytics</strong>: site usage measurement. See{" "}
               <a href={GOOGLE_PARTNER_SITES} className="font-semibold hover:underline" target="_blank" rel="noopener noreferrer">
                 How Google uses information from sites or apps that use our services
               </a>
               .
             </li>
-            <li><strong>Google Ads</strong> — ad performance measurement, through the linked Analytics account.</li>
-            <li><strong>WhatsApp Business</strong> — booking conversations, governed by WhatsApp/Meta&apos;s own privacy policy.</li>
-            <li><strong>Hotel Eye (Punjab Police)</strong> — legally mandated guest registration.</li>
+            <li><strong>Google Ads</strong>: ad performance measurement, through the linked Analytics account.</li>
+            <li><strong>WhatsApp Business</strong>: booking conversations, governed by WhatsApp/Meta&apos;s own privacy policy.</li>
+            <li><strong>Hotel Eye (Punjab Police)</strong>: legally mandated guest registration.</li>
           </ul>
         </section>
 
@@ -113,7 +113,7 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">You can change your mind or opt out at any time:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
-              <CookieSettingsLink className="font-semibold hover:underline" /> — reopen the banner
+              <CookieSettingsLink className="font-semibold hover:underline" /> to reopen the banner
               and allow or decline. The link is also at the bottom of every page.
             </li>
             <li>

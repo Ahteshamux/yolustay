@@ -26,7 +26,7 @@ export async function GET() {
     const units = apartments.filter((a) => a.buildingSlug === b.slug);
     const from = Math.min(...units.map((a) => a.pricePkr));
     const to = Math.max(...units.map((a) => a.pricePkr));
-    const range = from === to ? pkr(from) : `${pkr(from)}–${pkr(to)}`;
+    const range = from === to ? pkr(from) : `${pkr(from)} to ${pkr(to)}`;
     return `- [${b.name}](${site.url}/buildings/${b.slug}): ${b.area}, ${b.city}. ${units.length} ${
       units.length === 1 ? "apartment" : "apartments"
     }, ${range} a night.`;
@@ -40,7 +40,7 @@ export async function GET() {
 
 ## Booking
 
-- Stays: nightly, weekly or monthly, one night minimum. Monthly bookings get 10–15% off the nightly rate. No lease.
+- Stays: nightly, weekly or monthly, one night minimum. Monthly bookings get 10 to 15% off the nightly rate. No lease.
 - Check-in needs a CNIC or passport (original or a clear copy) and nothing else. Guests are registered through Hotel Eye, the Punjab Police guest-registration system, as Punjab law requires.
 - No deposit on standard bookings.
 - WhatsApp / phone: ${site.whatsappDisplay}

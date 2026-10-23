@@ -45,6 +45,6 @@ export function fillPostFigures(html: string, units: Unit[], buildingCount: numb
       if (kind === "price") return pkr(price);
       if (kind === "nights") return pkr(price * Number(n ?? 1));
       const month = price * 30;
-      return `${pkr(nearest500(month * 0.85))}–${pkr(nearest500(month * 0.9))}`;
+      return `${pkr(nearest500(month * 0.85))} to ${pkr(nearest500(month * 0.9))}`;
     });
 }
