@@ -33,7 +33,7 @@ export const buildings: Building[] = [
       "Gold Crest Mall, same building",
       "DHA Phase 4 commercial area, 3 min",
       "Packages Mall, 20 min",
-      "Allama Iqbal International Airport, 35 min",
+      "Allama Iqbal International Airport, 15 min",
     ],
     image: "/images/buildings/gold-crest.jpg",
   },
