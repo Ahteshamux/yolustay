@@ -13,7 +13,7 @@ import Gallery from "@/components/Gallery";
 import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import ZameenDisclaimer from "@/components/ZameenDisclaimer";
+import BuildingDisclaimer from "@/components/BuildingDisclaimer";
 import { apartmentDetailFaqs } from "@/data/faqs";
 import { bedroomLabel } from "@/lib/format";
 import {
@@ -212,7 +212,7 @@ export default async function ApartmentPage({ params }: Props) {
             <section className="mt-10 rounded-card border border-line/15 bg-paper-2 p-6">
               <h2 className="text-xl font-bold">The building</h2>
               <p className="mt-3 text-sm leading-relaxed text-ink/70">{building.about}</p>
-              <ZameenDisclaimer building={building} className="mt-4 bg-white" />
+              <BuildingDisclaimer building={building} className="mt-4 bg-white" />
               <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-muted">
                 What’s nearby
               </h3>

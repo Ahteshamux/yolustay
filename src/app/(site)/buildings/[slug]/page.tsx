@@ -11,7 +11,7 @@ import FaqList from "@/components/FaqList";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import ZameenDisclaimer from "@/components/ZameenDisclaimer";
+import BuildingDisclaimer from "@/components/BuildingDisclaimer";
 import { buildingFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
 import { slugsForPrerender } from "@/lib/prerender";
@@ -118,44 +118,53 @@ export default async function BuildingPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="section grid gap-10 py-12 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start">
-        <div>
-          <h2 className="text-xl font-bold">About {building.name}</h2>
-          <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>
-          <ZameenDisclaimer building={building} className="mt-4" />
+      {/*
+       * On a phone the apartments come first: most visitors arrive from an ad
+       * and want to see what is available, and About plus What's nearby fill
+       * a whole screen. Desktop keeps the original order, where the two sit
+       * side by side.
+       */}
+      <div className="flex flex-col">
+        <div className="section grid gap-10 py-12 max-lg:pt-4 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start">
+          <div>
+            <h2 className="text-xl font-bold">About {building.name}</h2>
+            <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>
+            <BuildingDisclaimer building={building} className="mt-4" />
+          </div>
+          <div className="rounded-card border border-line/15 bg-paper-2 p-6">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-muted">What’s nearby</h2>
+            <ul className="mt-4 space-y-2.5">
+              {building.nearby.map((n) => (
+                <li key={n} className="flex items-start gap-2.5 text-sm text-ink/70">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand ring-1 ring-ink/20" />
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="rounded-card border border-line/15 bg-paper-2 p-6">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-muted">What’s nearby</h2>
-          <ul className="mt-4 space-y-2.5">
-            {building.nearby.map((n) => (
-              <li key={n} className="flex items-start gap-2.5 text-sm text-ink/70">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand ring-1 ring-ink/20" />
-                {n}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
 
-      <section className="section pb-10">
-        <h2 className="mb-6 text-2xl font-extrabold tracking-tight">
-          Apartments in {building.name}
-        </h2>
-        {units.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {units.map((a) => (
-              <ApartmentCard key={a.slug} apartment={a} building={building} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
-            <p className="text-base font-semibold">Nothing listed here right now</p>
-            <p className="mt-2 text-sm text-ink/60">
-              Message us — we often have units before they go on the site.
-            </p>
-          </div>
-        )}
-      </section>
+        <section className="section pb-10 max-lg:order-first max-lg:pt-10">
+          <h2 className="mb-6 text-2xl font-extrabold tracking-tight">
+            Apartments in {building.name}
+          </h2>
+          <BuildingDisclaimer building={building} short className="-mt-3 mb-6 lg:hidden" />
+          {units.length > 0 ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {units.map((a) => (
+                <ApartmentCard key={a.slug} apartment={a} building={building} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
+              <p className="text-base font-semibold">Nothing listed here right now</p>
+              <p className="mt-2 text-sm text-ink/60">
+                Message us — we often have units before they go on the site.
+              </p>
+            </div>
+          )}
+        </section>
+      </div>
 
       {buildingFaqs[building.slug] && (
         <section className="section pb-16">
