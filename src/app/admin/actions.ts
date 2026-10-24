@@ -14,6 +14,7 @@ import { z } from "zod";
 import { getSessionUsername, isAuthenticated } from "@/lib/auth";
 import { getSitePage } from "@/data/pages";
 import { slugify } from "@/lib/format";
+import { purgeCdn } from "@/lib/cdnPurge";
 import { hashPassword, verifyPassword, MIN_PASSWORD_LENGTH } from "@/lib/password";
 import {
   getAdminUser,
@@ -190,6 +191,7 @@ export async function saveBuildingAction(
   }
 
   updateTag(BUILDINGS_TAG);
+  purgeCdn();
   revalidatePath("/");
   revalidatePath("/buildings");
   revalidatePath(`/buildings/${parsed.data.slug}`);
@@ -207,6 +209,7 @@ export async function deleteBuildingAction(formData: FormData) {
 
   await deleteBuilding(id);
   updateTag(BUILDINGS_TAG);
+  purgeCdn();
   revalidatePath("/");
   revalidatePath("/buildings");
   revalidatePath("/sitemap.xml");
@@ -271,6 +274,7 @@ function revalidateApartment(slug: string, buildingSlug: string) {
   // tag is what makes a save visible; revalidating the paths alone would
   // rebuild them from the same stale list.
   updateTag(APARTMENTS_TAG);
+  purgeCdn();
   revalidatePath("/");
   revalidatePath("/apartments");
   revalidatePath(`/apartments/${slug}`);
@@ -404,6 +408,7 @@ export async function savePostAction(
   }
 
   updateTag(POSTS_TAG);
+  purgeCdn();
   revalidatePath("/blog");
   revalidatePath(`/blog/${data.slug}`);
   revalidatePath("/sitemap.xml");
@@ -419,6 +424,7 @@ export async function deletePostAction(formData: FormData) {
 
   await deletePost(id);
   updateTag(POSTS_TAG);
+  purgeCdn();
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
   revalidatePath("/sitemap.xml");
@@ -536,6 +542,7 @@ export async function saveCarAction(
   }
 
   updateTag(CARS_TAG);
+  purgeCdn();
   revalidatePath("/");
   revalidatePath("/rent-a-car");
   redirect("/admin/cars?saved=1");
@@ -549,6 +556,7 @@ export async function deleteCarAction(formData: FormData) {
 
   await deleteCar(id);
   updateTag(CARS_TAG);
+  purgeCdn();
   revalidatePath("/");
   revalidatePath("/rent-a-car");
   redirect("/admin/cars?deleted=1");
@@ -577,6 +585,7 @@ export async function saveSecurityPhotosAction(
   }
 
   updateTag(SECURITY_TAG);
+  purgeCdn();
   revalidatePath("/");
   revalidatePath("/security");
   return { ok: true };
@@ -625,6 +634,7 @@ export async function savePageSeoAction(
   }
 
   updateTag(PAGE_SEO_TAG);
+  purgeCdn();
   revalidatePath(page.path);
   redirect("/admin/pages?saved=1");
 }
