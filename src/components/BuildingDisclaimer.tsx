@@ -21,6 +21,10 @@ const notices: Record<string, { place: string; parties: string }> = {
     place: "Penta Square",
     parties: "Penta Square, Penta Square Mall, its developer or its building management",
   },
+  "park-house": {
+    place: "Park House",
+    parties: "Park House, its developer or its building management",
+  },
 };
 
 export default function BuildingDisclaimer({
