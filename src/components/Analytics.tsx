@@ -7,18 +7,22 @@ import CookieConsent from "./CookieConsent";
 import { CONSENT_KEY, CONSENT_REGIONS, consentState } from "@/lib/consent";
 
 /**
- * The live GA4 property. A measurement ID is public — it ships in the page
- * source of every site that uses one — so it is kept here rather than in the
- * host's environment settings, where forgetting it would silently mean no
- * analytics in production and no error to notice.
+ * The live GA4 and Google Ads properties. IDs are public — they ship in the
+ * page source of every site that uses them — so they are kept here rather than
+ * in the host's environment settings, where forgetting them would silently mean
+ * no analytics/ads measurement in production and no error to notice.
  *
  * Production only, so local work and preview deploys do not report into the
- * real property. NEXT_PUBLIC_GA_ID overrides it; set that to an empty string
- * to switch reporting off for an environment.
+ * real properties. NEXT_PUBLIC_GA_ID and NEXT_PUBLIC_GOOGLE_ADS_ID override
+ * them; set them to an empty string to switch reporting off for an environment.
  */
 const GA_ID =
   process.env.NEXT_PUBLIC_GA_ID ??
   (process.env.NODE_ENV === "production" ? "G-MBJJQ4CLKT" : undefined);
+
+const GOOGLE_ADS_ID =
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ??
+  (process.env.NODE_ENV === "production" ? "AW-374789185" : undefined);
 
 declare global {
   interface Window {
@@ -61,6 +65,7 @@ function messageFrom(href: string) {
  */
 export default function Analytics() {
   const pathname = usePathname();
+  const primaryId = GA_ID ?? GOOGLE_ADS_ID;
 
   // App Router navigations do not reload the page, so gtag's automatic
   // pageview only ever fires for the first one.
@@ -70,7 +75,7 @@ export default function Analytics() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!GA_ID) return;
+    if (!primaryId) return;
 
     function onClick(event: MouseEvent) {
       const link = (event.target as HTMLElement | null)?.closest?.("a");
@@ -96,9 +101,9 @@ export default function Analytics() {
     // down stops it propagating.
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [pathname]);
+  }, [pathname, primaryId]);
 
-  if (!GA_ID) return null;
+  if (!primaryId) return null;
 
   // Consent comes before config. Europe and the UK default to denied (Google
   // reads the country from the IP); everywhere else keeps working as before.
@@ -107,7 +112,7 @@ export default function Analytics() {
     <>
       <CookieConsent />
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${primaryId}`}
         strategy="afterInteractive"
       />
       <Script id="ga-init" strategy="afterInteractive">
@@ -122,7 +127,7 @@ try {
   }
 } catch (e) {}
 gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
+${GA_ID ? `gtag('config', '${GA_ID}');` : ""}${GOOGLE_ADS_ID ? `\ngtag('config', '${GOOGLE_ADS_ID}');` : ""}`}
       </Script>
     </>
   );
