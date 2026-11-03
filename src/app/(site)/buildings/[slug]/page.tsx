@@ -14,6 +14,8 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import BuildingDisclaimer from "@/components/BuildingDisclaimer";
 import { buildingFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
+import StayPlanningGuides from "@/components/StayPlanningGuides";
+import { buildingAreaLinks, guideSlugs } from "@/lib/internalLinking";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
   buildingDefaults,
@@ -67,6 +69,7 @@ export default async function BuildingPage({ params }: Props) {
 
   const units = await getCachedApartmentsByBuilding(building.slug);
   const { from } = liveFiguresFor(units);
+  const areaLink = buildingAreaLinks[building.slug];
 
   return (
     <>
@@ -129,6 +132,14 @@ export default async function BuildingPage({ params }: Props) {
           <div>
             <h2 className="text-xl font-bold">About {building.name}</h2>
             <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>
+            {areaLink && (
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                To compare other places in the same area, browse our{" "}
+                <Link href={areaLink.href} className="font-semibold underline underline-offset-4">
+                  {areaLink.label}
+                </Link>.
+              </p>
+            )}
             <BuildingDisclaimer building={building} className="mt-4" />
           </div>
           <div className="rounded-card border border-line/15 bg-paper-2 p-6">
@@ -165,6 +176,12 @@ export default async function BuildingPage({ params }: Props) {
           )}
         </section>
       </div>
+
+      <StayPlanningGuides
+        slugs={building.slug === "gold-crest" || building.slug === "penta-square"
+          ? [guideSlugs.comparison, guideSlugs.booking]
+          : [guideSlugs.safety, guideSlugs.booking]}
+      />
 
       {buildingFaqs[building.slug] && (
         <section className="section pb-16">

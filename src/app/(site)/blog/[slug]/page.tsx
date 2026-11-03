@@ -13,6 +13,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { DEFAULT_OG_IMAGES } from "@/lib/pageMetadata";
 import { countWord } from "@/lib/format";
 import { fillPostFigures } from "@/lib/postFigures";
+import { selectRelatedGuides } from "@/lib/internalLinking";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
   postDefaults,
@@ -74,7 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
     getCachedApartments(),
     getCachedBuildingsWithInventory(),
   ]);
-  const more = all.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const more = selectRelatedGuides(post.slug, all);
   // {price:slug} and friends become the unit's current rate; see postFigures.
   const body = fillPostFigures(post.body ?? "", apartments, buildings.length);
 

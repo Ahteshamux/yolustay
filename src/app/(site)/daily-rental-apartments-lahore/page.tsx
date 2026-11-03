@@ -9,6 +9,8 @@ import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { dailyRentalFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
+import StayPlanningGuides from "@/components/StayPlanningGuides";
+import { landingGuideSlugs } from "@/lib/internalLinking";
 
 /**
  * The gap flagged repeatedly across this project's SEO work: nothing on the
@@ -123,6 +125,8 @@ export default async function DailyRentalPage() {
           ))}
         </div>
       </section>
+
+      <StayPlanningGuides slugs={landingGuideSlugs["/daily-rental-apartments-lahore"]} />
 
       <section className="section pb-16">
         <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>

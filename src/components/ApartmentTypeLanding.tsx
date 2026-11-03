@@ -8,6 +8,8 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import type { Faq } from "@/data/faqs";
 import { site } from "@/data/site";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
+import StayPlanningGuides from "@/components/StayPlanningGuides";
+import { landingGuideSlugs } from "@/lib/internalLinking";
 
 /**
  * Shared shell for the three bedroom-count landing pages — 1-Bedroom,
@@ -151,6 +153,8 @@ export default function ApartmentTypeLanding({
           </div>
         )}
       </section>
+
+      {landingGuideSlugs[path] && <StayPlanningGuides slugs={landingGuideSlugs[path]} />}
 
       <section className="section pb-16">
         <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
