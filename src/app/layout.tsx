@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { site } from "@/data/site";
 
@@ -57,7 +58,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${sans.variable} antialiased`}>{children}</body>
+      <body className={`${sans.variable} antialiased`}>
+        {children}
+        <Script
+          src="https://datafa.st/js/script.js"
+          data-website-id="dfid_Neqa8wAVExcozqTzlYYmm"
+          data-domain="yolustay.com"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }
