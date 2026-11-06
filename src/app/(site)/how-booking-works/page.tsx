@@ -39,7 +39,7 @@ const included = [
   { term: "Booking fee", value: "None" },
   { term: "Deposit", value: "None on standard stays. For events or larger groups we may ask for a refundable amount, and we tell you before you confirm." },
   { term: "ID at check-in", value: "CNIC or passport only. Never a nikah nama." },
-  { term: "Long stays", value: "A flat 10 to 15 percent off on monthly and six-month bookings" },
+  { term: "Longer stays", value: "Stay as long as the apartment is free, at the same nightly rate" },
   { term: "Cameras", value: "None inside any apartment" },
   { term: "Visitors", value: HOUSE_RULES.visitors },
   { term: "Parties", value: HOUSE_RULES.parties },

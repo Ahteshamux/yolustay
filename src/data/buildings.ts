@@ -104,7 +104,7 @@ export const buildings: Building[] = [
     city: "Lahore",
     blurb: "Modern apartments with easy access to Gulberg's commercial hub.",
     about:
-      "Indigo offers contemporary studio to three-bedroom layouts in Gulberg, with lift access, 24/7 security and covered parking. A practical base for both short stays and monthly bookings.",
+      "Indigo offers contemporary studio to three-bedroom layouts in Gulberg, with lift access, 24/7 security and covered parking. A practical base for short stays and longer bookings.",
     nearby: [
       "Main Boulevard Gulberg",
       "Liberty Market",

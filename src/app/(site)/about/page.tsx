@@ -29,7 +29,7 @@ export default async function AboutPage() {
           <h2 className="text-xl font-semibold text-ink">What we do</h2>
           <p className="mt-3">
             {site.name} manages furnished apartments across Lahore (DHA, Gulberg and Johar
-            Town) and rents them out for nightly, weekly and monthly stays. We handle
+            Town) and rents them out for short stays, booked by the night. We handle
             everything from cleaning and maintenance to check-in and guest support. Booking
             happens directly over WhatsApp: no platform fee, and no deposit on standard
             stays.

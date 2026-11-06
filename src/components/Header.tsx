@@ -9,7 +9,6 @@ import WhatsAppButton from "./WhatsAppButton";
 const nav = [
   { href: "/apartments", label: "Apartments" },
   { href: "/buildings", label: "Buildings" },
-  { href: "/monthly-rental-apartments-lahore", label: "Monthly Stays" },
   { href: "/faq", label: "FAQ" },
   { href: "/blog", label: "Guides" },
   { href: "/contact", label: "Contact" },

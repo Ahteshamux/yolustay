@@ -43,7 +43,7 @@ export default function ContactPage() {
               variant="outline"
               className="w-full !py-4"
             >
-              Ask about monthly rates
+              Ask about a longer stay
             </WhatsAppButton>
           </div>
         </div>
@@ -110,10 +110,10 @@ export default function ContactPage() {
 
           <div className="rounded-[28px] bg-cool p-6">
             <h3 className="font-semibold text-ink">
-              Corporate &amp; long stays
+              Corporate stays
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
-              Housing a team in Lahore? We do monthly rates, invoicing and
+              Housing a team in Lahore? We do invoicing and
               multi-unit blocks across the buildings we have apartments in.
             </p>
             <WhatsAppButton

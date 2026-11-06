@@ -40,7 +40,7 @@ export const sitePages: SitePage[] = [
     title: "Luxury Serviced Apartments in Lahore | Yolu Stay",
     absoluteTitle: true,
     description:
-      "Serviced apartments in DHA, Gulberg & Johar Town, Lahore: Gold Crest, Penta Square, Zameen Opal & more. Nightly or monthly from PKR 9,500. Book on WhatsApp.",
+      "Serviced apartments in DHA, Gulberg & Johar Town, Lahore: Gold Crest, Penta Square, Zameen Opal & more. Nightly from PKR 9,500. Book on WhatsApp.",
   },
   {
     key: "apartments",
@@ -49,7 +49,7 @@ export const sitePages: SitePage[] = [
     note: "The browse-and-filter page, not an individual apartment.",
     title: "Apartments for rent in Lahore",
     description:
-      "Browse serviced studio, one, two and three-bedroom apartments in DHA, Gulberg and Johar Town, Lahore. Nightly and monthly rates, booked on WhatsApp.",
+      "Browse serviced studio, one, two and three-bedroom apartments in DHA, Gulberg and Johar Town, Lahore. Nightly rates, booked on WhatsApp.",
   },
   {
     key: "daily-rental",
@@ -61,22 +61,13 @@ export const sitePages: SitePage[] = [
       "Furnished apartments in Lahore by the night. No lease, no agent, no deposit on standard stays. Studios to 3-bed across DHA, Gulberg and Johar Town.",
   },
   {
-    key: "monthly-rental",
-    path: "/monthly-rental-apartments-lahore",
-    label: "Monthly rental apartments",
-    note: "The pair to the daily page — monthly and six-month stays, 10–15% off the nightly rate.",
-    title: "Monthly Rental Apartments in Lahore",
-    description:
-      "Furnished, serviced apartments in Lahore by the month or for six months, 10 to 15% below the nightly rate. DHA, Gulberg and Johar Town, booked on WhatsApp.",
-  },
-  {
     key: "area-dha",
     path: "/apartments-in-dha-lahore",
     label: "Area: DHA",
     note: "Area page — Gold Crest (Phase 4) and Penta Square (Phase 5). Buildings and units come from the data.",
     title: "Apartments for Rent in DHA Lahore",
     description:
-      "Furnished, serviced apartments in DHA Phase 4 and 5, Lahore: Gold Crest and Penta Square, each with a mall in the building. Nightly or monthly, on WhatsApp.",
+      "Furnished, serviced apartments in DHA Phase 4 and 5, Lahore: Gold Crest and Penta Square, each with a mall in the building. Booked by the night on WhatsApp.",
   },
   {
     key: "area-gulberg",
@@ -85,7 +76,7 @@ export const sitePages: SitePage[] = [
     note: "Area page — Park House, Indigo and Zameen Aurum. Buildings and units come from the data.",
     title: "Apartments for Rent in Gulberg Lahore",
     description:
-      "Furnished, serviced apartments in Gulberg, Lahore, minutes from Main Boulevard and Liberty Market. Studios and one-beds, nightly or monthly, on WhatsApp.",
+      "Furnished, serviced apartments in Gulberg, Lahore, minutes from Main Boulevard and Liberty Market. Studios and one-beds, by the night, on WhatsApp.",
   },
   {
     key: "area-johar-town",
@@ -94,7 +85,7 @@ export const sitePages: SitePage[] = [
     note: "Area page — Zameen Opal, the lowest-priced building. Carries the Zameen disclaimer.",
     title: "Apartments for Rent in Johar Town Lahore",
     description:
-      "Furnished apartments in Johar Town, Lahore, near the Expo Centre and Emporium Mall. Our lowest rates, from studios to two-bedrooms, nightly or monthly.",
+      "Furnished apartments in Johar Town, Lahore, near the Expo Centre and Emporium Mall. Our lowest rates, from studios to two-bedrooms, by the night.",
   },
   {
     key: "studio-apartments",
@@ -103,7 +94,7 @@ export const sitePages: SitePage[] = [
     note: "One of three bedroom-count landing pages. Built once real studio inventory was confirmed (several were miscoded as 1-bed until 11 Sep).",
     title: "Studio Apartments Lahore | from PKR 9,500",
     description:
-      "Furnished studio apartments in Lahore, nightly and monthly, at Zameen Opal and Park House, booked on WhatsApp, no deposit on standard stays.",
+      "Furnished studio apartments in Lahore, by the night, at Zameen Opal and Park House, booked on WhatsApp, no deposit on standard stays.",
   },
   {
     key: "1-bedroom-apartments",
@@ -112,7 +103,7 @@ export const sitePages: SitePage[] = [
     note: "The deepest inventory category on the site by unit count.",
     title: "1-Bedroom Apartments for Rent in Lahore",
     description:
-      "One-bedroom serviced apartments across DHA, Gulberg and Johar Town, Lahore. Nightly and monthly rates, daily housekeeping, booked on WhatsApp.",
+      "One-bedroom serviced apartments across DHA, Gulberg and Johar Town, Lahore. Nightly rates, daily housekeeping, booked on WhatsApp.",
   },
   {
     key: "2-bedroom-apartments",
@@ -148,7 +139,7 @@ export const sitePages: SitePage[] = [
     note: "Every guest question in one place. The answers live in src/data/faqs.ts.",
     title: "Questions About Booking an Apartment in Lahore",
     description:
-      "Straight answers on advance payment, refunds, ID, nikah nama, privacy, monthly stays and parking at Yolu Stay apartments in Lahore.",
+      "Straight answers on advance payment, refunds, ID, nikah nama, privacy, house rules and parking at Yolu Stay apartments in Lahore.",
   },
   {
     key: "blog",
@@ -166,7 +157,7 @@ export const sitePages: SitePage[] = [
     note: "Where the WhatsApp shortcuts live.",
     title: "Contact Us to Book an Apartment in Lahore",
     description:
-      "Message Yolu Stay on WhatsApp to book a private serviced apartment in Lahore by the night or the month.",
+      "Message Yolu Stay on WhatsApp to book a private serviced apartment in Lahore by the night.",
   },
   {
     key: "about",

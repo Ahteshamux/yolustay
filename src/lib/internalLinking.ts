@@ -11,13 +11,13 @@ export const guideSlugs = {
 
 const g = guideSlugs;
 export const relatedGuideSlugs: Record<string, readonly string[]> = {
-  [g.cost]: [g.monthly, g.comparison, g.booking],
+  [g.cost]: [g.comparison, g.booking],
   [g.serviced]: [g.cost, g.safety, g.booking],
   [g.monthly]: [g.cost, g.serviced, g.booking],
   [g.booking]: [g.documents, g.safety, g.serviced],
   [g.documents]: [g.booking, g.safety, g.comparison],
   [g.safety]: [g.documents, g.booking, g.comparison],
-  [g.comparison]: [g.cost, g.serviced, g.monthly],
+  [g.comparison]: [g.cost, g.serviced],
 };
 
 export function selectRelatedGuides<T extends { slug: string }>(slug: string, posts: T[]) {
@@ -32,14 +32,13 @@ export function selectRelatedGuides<T extends { slug: string }>(slug: string, po
 }
 
 export const landingGuideSlugs: Record<string, readonly string[]> = {
-  "/monthly-rental-apartments-lahore": [g.monthly, g.booking],
   "/daily-rental-apartments-lahore": [g.cost, g.booking],
   "/apartments-in-dha-lahore": [g.comparison, g.booking],
   "/apartments-in-gulberg-lahore": [g.safety, g.booking],
-  "/apartments-in-johar-town-lahore": [g.monthly, g.booking],
-  "/studio-apartments-lahore": [g.monthly, g.cost],
+  "/apartments-in-johar-town-lahore": [g.cost, g.booking],
+  "/studio-apartments-lahore": [g.cost, g.booking],
   "/1-bedroom-apartments-lahore": [g.documents, g.booking],
-  "/2-bedroom-apartments-lahore": [g.cost, g.monthly],
+  "/2-bedroom-apartments-lahore": [g.cost, g.booking],
 };
 
 /** Explicit geography: DVA is opposite DHA, so it is not assigned to DHA. */

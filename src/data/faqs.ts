@@ -54,8 +54,8 @@ export const homeFaqs: Faq[] = [
     a: "No. Yolu Stay apartments in Gold Crest, Penta Square, Zameen Opal, and Zameen Aurum never have cameras installed inside the unit, not in the bedroom, living room, kitchen, or bathroom. This is a standing policy across every building we operate in.",
   },
   {
-    q: "Can I book an apartment for a month or six months in Lahore?",
-    a: "Yes. Every Yolu Stay flat is available on a monthly or six-month basis at a discounted rate, a flat 10 to 15 percent off the standard nightly price. Six-month bookings come with two options: with utility bills included, or without. Message us for the exact long-stay rate on your preferred apartment.",
+    q: "Can I stay longer than a few nights?",
+    a: "Yes. You can stay as long as the apartment is free, at the normal nightly rate. Just ask us on the same WhatsApp chat.",
   },
   {
     q: "How far is Gold Crest from Lahore airport?",
@@ -100,8 +100,8 @@ export const contactFaqs: Faq[] = [
     a: "Yes. Any guest 18 or older can book directly with a valid CNIC, no guardian or family member needed, including students booking a Zameen Opal studio or one-bedroom in Johar Town.",
   },
   {
-    q: "Do you offer a discount for a monthly or six-month booking?",
-    a: "Yes, a flat 10 to 15 percent discount applies to monthly and six-month apartment bookings across Gold Crest, Penta Square, Zameen Opal, and our Gulberg flats. Six-month stays are available with utility bills included or without. Message us for the exact rate on your apartment and dates.",
+    q: "Can I extend my stay after I arrive?",
+    a: "Yes, if the apartment is free for the extra nights. You pay the same nightly rate. Message us on the same WhatsApp chat.",
   },
   {
     q: "Do you ask any extra questions at check-in besides ID?",
@@ -171,8 +171,8 @@ export function apartmentDetailFaqs(input: {
       a: `Yes, one night is the minimum stay, at PKR ${pricePkr.toLocaleString()}. The same booking process applies whether it's one night or a month.`,
     },
     {
-      q: `Is there a discount for a longer stay at ${name}?`,
-      a: `Yes, monthly and six-month bookings at ${buildingName} get a flat 10 to 15 percent off the nightly rate. Message us for the exact figure on ${name}.`,
+      q: `Can I extend my stay at ${name}?`,
+      a: `Yes, if it is free for the extra nights, at the same nightly rate. ${buildingName} bookings are extended on the same WhatsApp chat.`,
     },
     {
       q: `Are there cameras inside ${name}?`,
@@ -227,7 +227,7 @@ export const oneBedroomApartmentsFaqs: Faq[] = [
   },
   {
     q: "Can I book a one-bedroom apartment for just one night?",
-    a: "Yes, one night is the minimum stay across every listing, with a discounted rate if it turns into a month or more.",
+    a: "Yes, one night is the minimum stay across every listing.",
   },
   {
     q: "Is parking included with a one-bedroom apartment?",
@@ -269,7 +269,7 @@ export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
 export const dailyRentalFaqs: Faq[] = [
   {
     q: "Can I really book an apartment in Lahore for just one night?",
-    a: "Yes. One night is the minimum stay on every Yolu apartment. There's no lease, no monthly minimum, and no agent to go through. Message us your one date and we'll confirm the same way as a month-long booking.",
+    a: "Yes. One night is the minimum stay on every Yolu apartment. There's no lease and no agent to go through. Message us your one date and we'll confirm it in the same chat.",
   },
   {
     q: "Is a security deposit required for a nightly booking?",
@@ -288,8 +288,8 @@ export const dailyRentalFaqs: Faq[] = [
     a: "Yes, subject to availability. Message us on the same WhatsApp thread and we'll confirm if the unit is free for extra nights.",
   },
   {
-    q: "Is there a discount if I end up staying longer than planned?",
-    a: "Yes. If a nightly stay turns into a month or more, ask us for the long-stay rate: a flat 10 to 15 percent off, with six-month bookings available with or without utility bills included.",
+    q: "What if I end up staying longer than planned?",
+    a: "Just tell us on the same WhatsApp chat. If the apartment is free, you stay on at the same nightly rate.",
   },
   {
     q: "How is a nightly apartment booking different from renting through an agent?",
@@ -298,11 +298,11 @@ export const dailyRentalFaqs: Faq[] = [
 ];
 
 /*
- * The area pages and /monthly-rental-apartments-lahore.
+ * The area pages.
  *
  * Every answer restates a fact the site already publishes elsewhere (the
  * building pages, the homepage FAQ, the contact FAQ), phrased for the area or
- * stay length — nothing here is new information.
+ * stay length. Nothing here is new information.
  */
 export const dhaApartmentsFaqs: Faq[] = [
   {
@@ -361,28 +361,6 @@ export const joharTownApartmentsFaqs: Faq[] = [
   },
 ];
 
-export const monthlyRentalFaqs: Faq[] = [
-  {
-    q: "How much cheaper is a monthly stay than paying by the night?",
-    a: "Monthly and six-month bookings get a flat 10 to 15 percent off the standard nightly rate. Message us your dates and the apartment for the exact figure.",
-  },
-  {
-    q: "Are utility bills included in a long stay?",
-    a: "Six-month bookings come in two versions: with utility bills included, or without. Tell us which you prefer when you ask for a quote.",
-  },
-  {
-    q: "What do I need to book an apartment for a month?",
-    a: "The same as for one night: a CNIC or passport, original or a clear copy. There are no questions about marital status or purpose of stay.",
-  },
-  {
-    q: "Can I turn a short stay into a monthly one?",
-    a: "Yes. If a few nights turn into a month, ask on the same WhatsApp thread and we'll move you to the long-stay rate, subject to the apartment being free.",
-  },
-  {
-    q: "Which buildings can I book monthly?",
-    a: "All of them. Every Yolu Stay apartment, in DHA, Gulberg and Johar Town, is available by the month or for six months.",
-  },
-];
 
 /**
  * /faq, grouped by what the guest is trying to settle. Worded for this page
@@ -407,7 +385,7 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
       },
       {
         q: "What is the shortest stay I can book?",
-        a: "One night. The same process applies whether you stay one night or several months.",
+        a: "One night. The same process applies whatever the length of your stay.",
       },
       {
         q: "Is Yolu Stay part of Airbnb?",
@@ -487,15 +465,11 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
     ],
   },
   {
-    title: "Monthly and long stays",
+    title: "Longer stays",
     faqs: [
       {
-        q: "What discount do I get on a long stay?",
-        a: "A flat 10 to 15 percent off the nightly rate on monthly and six-month bookings. Ask us for the exact figure on the apartment you want.",
-      },
-      {
-        q: "Are electricity and other bills included on a long stay?",
-        a: "Six-month bookings come in two versions, with utility bills included or without. Tell us which one you want when you ask for a quote.",
+        q: "Is there a limit on how long I can stay?",
+        a: "Yes. You can stay as long as the apartment is free, at the normal nightly rate. Just ask us on the same WhatsApp chat.",
       },
     ],
   },

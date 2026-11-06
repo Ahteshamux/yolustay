@@ -37,11 +37,11 @@ export async function GET() {
 
   const body = `# ${site.name}
 
-> ${site.name} manages furnished, serviced apartments inside residential towers in Lahore, Pakistan (DHA, Gulberg and Johar Town), and rents them by the night, week or month. ${apartments.length} apartments are listed, from ${pkr(lowest)} a night. Booking is direct over WhatsApp or phone.
+> ${site.name} manages furnished, serviced apartments inside residential towers in Lahore, Pakistan (DHA, Gulberg and Johar Town), and rents them by the night. ${apartments.length} apartments are listed, from ${pkr(lowest)} a night. Booking is direct over WhatsApp or phone.
 
 ## Booking
 
-- Stays: nightly, weekly or monthly, one night minimum. Monthly bookings get 10 to 15% off the nightly rate. No lease.
+- Stays: booked by the night, one night minimum, at the same nightly rate however long the stay. No lease.
 - Check-in needs a CNIC or passport (original or a clear copy) and nothing else. Guests are registered through Hotel Eye, the Punjab Police guest-registration system, as Punjab law requires.
 - Times: ${STAY_TIMES_SUMMARY}
 - No deposit on standard bookings.
@@ -63,7 +63,6 @@ ${site.name} is independent. It is not affiliated with Zameen.com or with any bu
 
 - [All apartments](${site.url}/apartments)
 - [Daily rental apartments](${site.url}/daily-rental-apartments-lahore)
-- [Monthly rental apartments](${site.url}/monthly-rental-apartments-lahore)
 - [Apartments in DHA](${site.url}/apartments-in-dha-lahore)
 - [Apartments in Gulberg](${site.url}/apartments-in-gulberg-lahore)
 - [Apartments in Johar Town](${site.url}/apartments-in-johar-town-lahore)

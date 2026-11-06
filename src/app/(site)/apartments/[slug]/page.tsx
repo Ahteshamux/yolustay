@@ -183,9 +183,9 @@ export default async function ApartmentPage({ params }: Props) {
             </p>
 
             <div className="mt-4 rounded-2xl bg-cool p-4 text-sm text-ink/70">
-              <p className="font-semibold text-ink">Weekly &amp; monthly rates available</p>
+              <p className="font-semibold text-ink">Staying longer?</p>
               <p className="mt-1 leading-relaxed">
-                Staying longer than a week? Ask for the long-stay rate when you message.
+                Stay as long as the apartment is free, at the same nightly rate.
               </p>
             </div>
 

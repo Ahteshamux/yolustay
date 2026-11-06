@@ -60,7 +60,6 @@ export default async function Footer() {
             <FooterLink href="/1-bedroom-apartments-lahore">One bedroom</FooterLink>
             <FooterLink href="/2-bedroom-apartments-lahore">Two &amp; three bedroom</FooterLink>
             <FooterLink href="/daily-rental-apartments-lahore">Daily rentals</FooterLink>
-            <FooterLink href="/monthly-rental-apartments-lahore">Monthly rentals</FooterLink>
             <FooterLink href="/apartments">All apartments</FooterLink>
           </FooterCol>
 

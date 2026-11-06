@@ -80,7 +80,7 @@ export default async function DailyRentalPage() {
         <section className="section pb-10 pt-8 sm:pb-12">
           <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink/70">
             <p>
-              A nightly booking here works the same way a month-long one does: you message us the
+              A nightly booking here is simple: you message us the
               dates and the apartment you want, and we confirm the price in the same WhatsApp
               thread. There is no separate process for one night versus thirty, and no agent
               standing between you and the unit.

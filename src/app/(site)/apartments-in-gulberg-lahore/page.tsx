@@ -21,7 +21,7 @@ export default async function GulbergApartmentsPage() {
   return (
     <ApartmentTypeLanding
       title="Apartments in Gulberg Lahore"
-      subtitle="Furnished, serviced apartments in central Lahore, a few minutes from Main Boulevard and Liberty Market. Nightly or monthly, booked on WhatsApp."
+      subtitle="Furnished, serviced apartments in central Lahore, a few minutes from Main Boulevard and Liberty Market. Booked by the night on WhatsApp."
       statLabel="apartments listed in Gulberg"
       units={units}
       buildingMap={buildingMap}

@@ -98,6 +98,21 @@ const nextConfig: NextConfig = {
         destination: "/apartments/gold-crest-duplex-2-bed",
         permanent: true,
       },
+      /*
+       * The business is short stays, booked by the night, so the monthly
+       * rental page and its guide came off the site. Anyone still following
+       * an old link lands on the closest page that remains.
+       */
+      {
+        source: "/monthly-rental-apartments-lahore",
+        destination: "/daily-rental-apartments-lahore",
+        permanent: true,
+      },
+      {
+        source: "/blog/furnished-apartment-lahore-one-month",
+        destination: "/blog/serviced-apartment-vs-hotel-lahore-cost",
+        permanent: true,
+      },
       {
         // 308 keeps the path, so /blog on www lands on /blog, not the home
         // page — a redirect that drops the path loses every deep link.

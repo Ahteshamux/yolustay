@@ -27,7 +27,7 @@ export function goneResponse(service: string) {
 <body>
 <main>
   <h1>We no longer offer ${service}</h1>
-  <p>${site.name} now focuses only on private serviced apartments in Lahore, by the night or the month.</p>
+  <p>${site.name} now focuses only on private serviced apartments in Lahore, booked by the night.</p>
   <a href="/apartments">See our apartments</a>
 </main>
 </body>

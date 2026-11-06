@@ -19,7 +19,7 @@ export default async function DhaApartmentsPage() {
   return (
     <ApartmentTypeLanding
       title="Apartments in DHA Lahore"
-      subtitle="Furnished, serviced apartments in DHA Phase 4 and Phase 5, each in a tower with a mall in the same building. Nightly or monthly, booked on WhatsApp."
+      subtitle="Furnished, serviced apartments in DHA Phase 4 and Phase 5, each in a tower with a mall in the same building. Booked by the night on WhatsApp."
       statLabel="apartments listed in DHA"
       units={units}
       buildingMap={buildingMap}

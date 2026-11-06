@@ -21,7 +21,7 @@ export default async function JoharTownApartmentsPage() {
   return (
     <ApartmentTypeLanding
       title="Apartments in Johar Town Lahore"
-      subtitle="Our lowest-priced apartments in Lahore, close to the Expo Centre and Emporium Mall. Studios to two-bedrooms, nightly or monthly, booked on WhatsApp."
+      subtitle="Our lowest-priced apartments in Lahore, close to the Expo Centre and Emporium Mall. Studios to two-bedrooms, booked by the night on WhatsApp."
       statLabel="apartments listed in Johar Town"
       units={units}
       buildingMap={buildingMap}

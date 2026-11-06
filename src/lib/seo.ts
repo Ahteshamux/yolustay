@@ -216,7 +216,7 @@ export function buildingDefaults(input: {
     title: `${name} apartments for rent | ${where}`,
     description:
       clean(
-        [input.blurb, `Serviced apartments in ${name}, ${where}. Nightly and monthly rates, booked on WhatsApp.`]
+        [input.blurb, `Serviced apartments in ${name}, ${where}. Nightly rates, booked on WhatsApp.`]
           .filter(Boolean)
           .join(" "),
       ),

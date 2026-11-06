@@ -35,7 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/apartments",
     "/daily-rental-apartments-lahore",
-    "/monthly-rental-apartments-lahore",
     "/apartments-in-dha-lahore",
     "/apartments-in-gulberg-lahore",
     "/apartments-in-johar-town-lahore",

@@ -211,7 +211,7 @@ export const apartments: Apartment[] = [
     priceUsd: 118,
     summary: "Corner unit with dual-aspect windows and a long balcony.",
     description:
-      "A corner residence on a high floor, with light from two sides, three bedrooms, and a living room big enough to host. Best suited to families staying a month or longer.",
+      "A corner residence on a high floor, with light from two sides, three bedrooms, and a living room big enough to host. Best suited to families.",
     amenities: [
       ...CORE,
       "Corner unit",
