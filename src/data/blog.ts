@@ -253,7 +253,7 @@ export const posts: Post[] = [
     ],
     audience: "The family member organising accommodation for a shaadi",
     targetWords: 1500,
-    internalLinks: ["/apartments", "/rent-a-car", "/security"],
+    internalLinks: ["/apartments", "/contact"],
     status: "planned",
   },
   {
@@ -306,7 +306,7 @@ export const posts: Post[] = [
     ],
     audience: "Anyone arriving on the Gulf red-eyes",
     targetWords: 1200,
-    internalLinks: ["/rent-a-car", "/contact"],
+    internalLinks: ["/apartments", "/contact"],
     status: "planned",
   },
   {
@@ -445,40 +445,6 @@ export const posts: Post[] = [
     audience: "Overseas family visiting for Ramadan or Eid",
     targetWords: 1300,
     internalLinks: ["/apartments", "/buildings"],
-    status: "planned",
-  },
-  {
-    slug: "day-trips-from-lahore-with-a-driver",
-    title: "Three day trips from Lahore that are worth the early start",
-    excerpt:
-      "Khewra, Katas Raj and Nankana Sahib: honest drive times, what it costs with a driver, and when to leave so you're not coming back in the dark.",
-    headKeyword: "day trips from Lahore",
-    longTailKeywords: [
-      "Lahore to Khewra salt mine day trip",
-      "Katas Raj from Lahore drive time",
-      "hire car with driver Lahore day trip cost",
-      "Nankana Sahib from Lahore visit",
-    ],
-    audience: "Guest with a free Saturday",
-    targetWords: 1600,
-    internalLinks: ["/rent-a-car", "/apartments"],
-    status: "planned",
-  },
-  {
-    slug: "hiring-guards-for-a-lahore-wedding",
-    title: "How many guards a Lahore wedding actually needs",
-    excerpt:
-      "Numbers by guest count and venue type, what a licensed guard costs per shift, who handles the gate list, and the mistake that causes every scene at the entrance.",
-    headKeyword: "security guards for wedding Lahore",
-    longTailKeywords: [
-      "wedding security cost Lahore",
-      "how many bouncers for 500 guests",
-      "farmhouse wedding security Lahore",
-      "hire armed guard Lahore event",
-    ],
-    audience: "Wedding planner or the family handling logistics",
-    targetWords: 1300,
-    internalLinks: ["/security", "/contact"],
     status: "planned",
   },
   {

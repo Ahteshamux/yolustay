@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { ADVANCE_SUMMARY, AIRPORT_PICKUP_SUMMARY, CANCELLATION_SUMMARY, HOUSE_RULES, STAY_TIMES_SUMMARY } from "@/data/policies";
 import { getCachedApartments, getCachedBuildingsWithInventory, getCachedPosts } from "@/db/cached";
 
 export const revalidate = 60;
@@ -42,7 +43,12 @@ export async function GET() {
 
 - Stays: nightly, weekly or monthly, one night minimum. Monthly bookings get 10 to 15% off the nightly rate. No lease.
 - Check-in needs a CNIC or passport (original or a clear copy) and nothing else. Guests are registered through Hotel Eye, the Punjab Police guest-registration system, as Punjab law requires.
+- Times: ${STAY_TIMES_SUMMARY}
 - No deposit on standard bookings.
+- House rules: ${HOUSE_RULES.visitors} ${HOUSE_RULES.parties} ${HOUSE_RULES.smoking}
+- Payment: ${ADVANCE_SUMMARY}
+- Cancellation: ${CANCELLATION_SUMMARY}
+- Airport pickup: ${AIRPORT_PICKUP_SUMMARY}
 - WhatsApp / phone: ${site.whatsappDisplay}
 - Email: ${site.email}
 - There is no walk-in office; bookings are arranged by message or call.
@@ -51,7 +57,7 @@ export async function GET() {
 
 ${buildingLines.join("\n")}
 
-${site.name} is independent. It is not affiliated with Zameen.com or with any building's developer, including Zameen Opal and Zameen Aurum.
+${site.name} is independent. It is not affiliated with Zameen.com or with any building's developer, including Zameen Opal and Zameen Aurum. It only rents apartments and does not offer car rental or private security.
 
 ## Pages
 
@@ -64,8 +70,8 @@ ${site.name} is independent. It is not affiliated with Zameen.com or with any bu
 - [Studio apartments](${site.url}/studio-apartments-lahore)
 - [1-bedroom apartments](${site.url}/1-bedroom-apartments-lahore)
 - [2 and 3-bedroom apartments](${site.url}/2-bedroom-apartments-lahore)
-- [Car rental with driver](${site.url}/rent-a-car)
-- [Private security](${site.url}/security)
+- [How booking works](${site.url}/how-booking-works)
+- [Questions and answers](${site.url}/faq)
 - [About](${site.url}/about)
 - [Contact](${site.url}/contact)
 

@@ -28,18 +28,17 @@ export default async function BlogPage() {
         subtitle="Written by the people who actually run the buildings: what things cost, which phase to pick, and what to expect when you land"
       />
 
-      <div className="section py-10">
+      <div className="section py-8 sm:py-12">
         {publishedPosts.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {publishedPosts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-card border border-line/15 bg-white transition
-                           hover:-translate-y-0.5 hover:border-line/30 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.18)]"
+                className="group flex flex-col"
               >
                 {post.coverImage && (
-                  <div className="relative aspect-[16/9] overflow-hidden bg-ink-2">
+                  <div className="relative mb-3.5 aspect-[16/9] overflow-hidden rounded-2xl bg-paper-2">
                     <SmartImage
                       src={post.coverImage}
                       alt=""
@@ -49,11 +48,11 @@ export default async function BlogPage() {
                   </div>
                 )}
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col">
                 {post.publishedAt && (
                   <time
                     dateTime={new Date(post.publishedAt).toISOString()}
-                    className="text-[11px] font-semibold uppercase tracking-widest text-muted"
+                    className="text-sm text-ink/55"
                   >
                     {new Date(post.publishedAt).toLocaleDateString("en-GB", {
                       day: "numeric",
@@ -62,22 +61,10 @@ export default async function BlogPage() {
                     })}
                   </time>
                 )}
-                <h2 className="mt-2 text-lg font-bold leading-snug">{post.title}</h2>
-                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink/60">
+                <h2 className="mt-1 text-lg font-semibold leading-snug text-ink group-hover:underline group-hover:underline-offset-4">{post.title}</h2>
+                <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-ink/60">
                   {post.excerpt}
                 </p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold">
-                  Read
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-4 w-4 transition group-hover:translate-x-0.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M5 12h14m-6-6 6 6-6 6" />
-                  </svg>
-                </span>
                 </div>
               </Link>
             ))}

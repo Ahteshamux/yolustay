@@ -7,6 +7,7 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
+import ShowMore from "@/components/ShowMore";
 import FaqList from "@/components/FaqList";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
@@ -73,52 +74,46 @@ export default async function BuildingPage({ params }: Props) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0">
+      <section className="section pb-4 sm:pt-6">
+        <nav aria-label="Breadcrumb" className="mb-4 hidden items-center gap-1.5 text-xs text-muted sm:flex">
+          <Link href="/" className="hover:text-ink">Home</Link>
+          <span aria-hidden>/</span>
+          <Link href="/buildings" className="hover:text-ink">Buildings</Link>
+          <span aria-hidden>/</span>
+          <span className="font-medium text-ink">{building.name}</span>
+        </nav>
+
+        <div className="relative -mx-4 aspect-[16/10] overflow-hidden bg-paper-2 sm:mx-0 sm:aspect-[21/9] sm:rounded-2xl">
           <SmartImage
             src={building.image}
             alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
             label={building.name}
-            sizes="100vw"
+            sizes="(max-width: 1200px) 100vw, 1150px"
             priority
-            className="opacity-40"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/40" />
         </div>
 
-        <div className="section relative py-16 sm:py-24">
-          <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-white/50">
-            <Link href="/" className="hover:text-brand-on-dark">Home</Link>
-            <span aria-hidden>/</span>
-            <Link href="/buildings" className="hover:text-brand-on-dark">Buildings</Link>
-            <span aria-hidden>/</span>
-            <span className="text-white/80">{building.name}</span>
-          </nav>
+        <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          {resolveH1(building, building.name)}
+        </h1>
+        <p className="mt-2 text-[15px] text-ink/60">
+          {building.area}, {building.city}
+          {units.length > 0 && (
+            <>
+              {" · "}
+              {units.length} {units.length === 1 ? "apartment" : "apartments"}, from{" "}
+              <span className="font-semibold text-ink">PKR {from.toLocaleString()}</span> night
+            </>
+          )}
+        </p>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink/70 sm:text-base">{building.blurb}</p>
 
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-on-dark">
-            {building.area}, {building.city}
-          </p>
-          <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            {resolveH1(building, building.name)}
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
-            {building.blurb}
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <WhatsAppButton
-              message={`Hi ${site.name}! I'm interested in an apartment at ${building.name}, ${building.area}. What's available?`}
-            >
-              Check availability
-            </WhatsAppButton>
-            {units.length > 0 && (
-              <span className="rounded-full border border-white/20 px-4 py-2.5 text-sm">
-                {units.length} {units.length === 1 ? "apartment" : "apartments"} · from{" "}
-                <strong className="text-brand-on-dark">PKR {from.toLocaleString()}</strong> / night
-              </span>
-            )}
-          </div>
-        </div>
+        <WhatsAppButton
+          message={`Hi ${site.name}! I'm interested in an apartment at ${building.name}, ${building.area}. What's available?`}
+          className="mt-5"
+        >
+          Check availability
+        </WhatsAppButton>
       </section>
 
       {/*
@@ -128,10 +123,10 @@ export default async function BuildingPage({ params }: Props) {
        * side by side.
        */}
       <div className="flex flex-col">
-        <div className="section grid gap-10 py-12 max-lg:pt-4 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start">
+        <div className="section grid gap-10 py-10 max-lg:pt-2 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start lg:py-12">
           <div>
-            <h2 className="text-xl font-bold">About {building.name}</h2>
-            <p className="mt-3 leading-relaxed text-ink/70">{building.about}</p>
+            <h2 className="text-xl font-semibold tracking-tight">About {building.name}</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink/70 sm:text-base">{building.about}</p>
             {areaLink && (
               <p className="mt-3 text-sm leading-relaxed text-ink/70">
                 To compare other places in the same area, browse our{" "}
@@ -142,12 +137,11 @@ export default async function BuildingPage({ params }: Props) {
             )}
             <BuildingDisclaimer building={building} className="mt-4" />
           </div>
-          <div className="rounded-card border border-line/15 bg-paper-2 p-6">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-muted">What’s nearby</h2>
-            <ul className="mt-4 space-y-2.5">
+          <div className="rounded-[28px] bg-cool p-7">
+            <h2 className="text-xl font-semibold tracking-tight">What’s nearby</h2>
+            <ul className="mt-3 space-y-2">
               {building.nearby.map((n) => (
-                <li key={n} className="flex items-start gap-2.5 text-sm text-ink/70">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand ring-1 ring-ink/20" />
+                <li key={n} className="text-[15px] text-ink/70">
                   {n}
                 </li>
               ))}
@@ -155,19 +149,23 @@ export default async function BuildingPage({ params }: Props) {
           </div>
         </div>
 
-        <section className="section pb-10 max-lg:order-first max-lg:pt-10">
-          <h2 className="mb-6 text-2xl font-extrabold tracking-tight">
+        <section className="section pb-10 max-lg:order-first max-lg:pt-8">
+          <h2 className="mb-5 text-2xl font-semibold tracking-tight">
             Apartments in {building.name}
           </h2>
-          <BuildingDisclaimer building={building} short className="-mt-3 mb-6 lg:hidden" />
+          <BuildingDisclaimer building={building} short className="-mt-2 mb-6 lg:hidden" />
           {units.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ShowMore
+              initial={4}
+              label={`Show all ${units.length} apartments`}
+              className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
+            >
               {units.map((a) => (
                 <ApartmentCard key={a.slug} apartment={a} building={building} />
               ))}
-            </div>
+            </ShowMore>
           ) : (
-            <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
+            <div className="rounded-2xl bg-cool py-16 text-center">
               <p className="text-base font-semibold">Nothing listed here right now</p>
               <p className="mt-2 text-sm text-ink/60">
                 Message us. We often have units before they go on the site.
@@ -184,8 +182,8 @@ export default async function BuildingPage({ params }: Props) {
       />
 
       {buildingFaqs[building.slug] && (
-        <section className="section pb-16">
-          <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
+        <section className="section pb-6 sm:pb-16">
+          <h2 className="mb-5 text-2xl font-semibold tracking-tight">Common questions</h2>
           <div className="max-w-3xl">
             <FaqList faqs={buildingFaqs[building.slug]} />
           </div>

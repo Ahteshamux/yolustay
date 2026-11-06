@@ -4,13 +4,10 @@ import {
   adminUsers,
   apartments,
   buildings,
-  cars,
-  securityPhotos,
   pageSeo,
   posts,
   type NewApartmentRow,
   type NewBuildingRow,
-  type NewCarRow,
   type NewPageSeoRow,
   type NewPostRow,
   type PageSeoRow,
@@ -226,71 +223,6 @@ export async function setAdminPassword(username: string, passwordHash: string) {
     })
     .returning();
   return row;
-}
-
-/* ── Cars ─────────────────────────────────────────────────────────── */
-
-/** Everything on /rent-a-car, in display order. */
-export async function getPublishedCars() {
-  if (!process.env.DATABASE_URL) return [];
-  return db
-    .select()
-    .from(cars)
-    .where(eq(cars.published, true))
-    .orderBy(asc(cars.sortOrder), asc(cars.pricePkr));
-}
-
-/** Includes hidden cars — admin only. */
-export async function getAllCars() {
-  if (!process.env.DATABASE_URL) return [];
-  return db.select().from(cars).orderBy(asc(cars.sortOrder), asc(cars.name));
-}
-
-export async function getCarById(id: string) {
-  if (!process.env.DATABASE_URL) return undefined;
-  const [row] = await db.select().from(cars).where(eq(cars.id, id)).limit(1);
-  return row;
-}
-
-export async function createCar(values: NewCarRow) {
-  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
-  const [row] = await db.insert(cars).values(values).returning();
-  return row;
-}
-
-export async function updateCar(id: string, values: Partial<NewCarRow>) {
-  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
-  const [row] = await db
-    .update(cars)
-    .set({ ...values, updatedAt: new Date() })
-    .where(eq(cars.id, id))
-    .returning();
-  return row;
-}
-
-export async function deleteCar(id: string) {
-  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
-  await db.delete(cars).where(eq(cars.id, id));
-}
-
-/* ── Security photos ──────────────────────────────────────────────── */
-
-/** slug → uploaded photo, for the services defined in src/data/security.ts. */
-export async function getSecurityPhotos() {
-  if (!process.env.DATABASE_URL) return {} as Record<string, string>;
-  const rows = await db.select().from(securityPhotos);
-  return Object.fromEntries(rows.filter((r) => r.image).map((r) => [r.slug, r.image]));
-}
-
-export async function setSecurityPhoto(slug: string, image: string) {
-  if (!process.env.DATABASE_URL) throw new Error("Database not connected");
-  await db
-    .insert(securityPhotos)
-    .values({ slug, image })
-    .onConflictDoUpdate({
-      target: securityPhotos.slug,
-      set: { image, updatedAt: new Date() },
-    });
 }
 
 /* ── Fixed-page SEO ───────────────────────────────────────────────── */

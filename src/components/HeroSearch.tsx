@@ -67,6 +67,8 @@ export default function HeroSearch({ buildings }: { buildings: BuildingRow[] }) 
           </select>
         </Field>
 
+        {/* Side by side on a phone, so the form leaves room for the apartments below it. */}
+        <div className="grid gap-3 min-[360px]:grid-cols-2 lg:flex lg:flex-[2] lg:gap-0 lg:divide-x lg:divide-line/20">
         <Field label="Check-in" icon={calendar}>
           <input
             type="date"
@@ -89,6 +91,7 @@ export default function HeroSearch({ buildings }: { buildings: BuildingRow[] }) 
             aria-label="Check-out"
           />
         </Field>
+        </div>
 
         <Field
           label="Guests"

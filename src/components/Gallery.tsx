@@ -33,7 +33,7 @@ export default function Gallery({
 
   return (
     <div>
-      <div className="group relative aspect-[4/3] overflow-hidden rounded-card bg-ink-2 sm:aspect-[16/10]">
+      <div className="group relative -mx-4 aspect-[5/4] overflow-hidden bg-paper-2 sm:mx-0 sm:aspect-[16/10] sm:rounded-2xl">
         <div
           ref={scroller}
           onScroll={(event) => {
@@ -82,7 +82,7 @@ export default function Gallery({
               }}
             />
 
-            <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+            <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/75 px-3 py-1 text-xs font-medium text-white">
               {active + 1} / {images.length}
             </span>
           </>
@@ -90,7 +90,7 @@ export default function Gallery({
       </div>
 
       {many && (
-        <div className="mt-3 grid grid-cols-4 gap-3">
+        <div className="mt-3 hidden grid-cols-4 gap-3 sm:grid">
           {images.map((img, i) => (
             <button
               key={`${img}-thumb-${i}`}
@@ -131,7 +131,7 @@ function Arrow({
       type="button"
       onClick={() => onStep(isLeft ? -1 : 1)}
       aria-label={isLeft ? "Previous photo" : "Next photo"}
-      className={`absolute top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full
+      className={`absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 sm:grid place-items-center rounded-full
                   bg-white/90 text-ink shadow-[0_2px_12px_-2px_rgba(0,0,0,0.45)] backdrop-blur
                   transition hover:bg-white active:scale-95
                   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink

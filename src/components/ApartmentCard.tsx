@@ -15,11 +15,9 @@ export default function ApartmentCard({
     <Link
       href={`/apartments/${apartment.slug}`}
       draggable={false}
-      className="group flex flex-col overflow-hidden rounded-card border border-line/15 bg-white transition
-                 hover:-translate-y-0.5 hover:border-line/30 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.18)]
-                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="group flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-ink-2">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper-2">
         <CardGallery
           images={apartment.images}
           alt={`${apartment.name} at ${building?.name ?? "Yolu"}`}
@@ -34,22 +32,15 @@ export default function ApartmentCard({
             {apartment.badge}
           </span>
         )}
-        <span className="absolute bottom-3 left-3 rounded-full bg-ink/90 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-          PKR {apartment.pricePkr.toLocaleString()}{" "}
-          <span className="font-normal text-white/60">/ night</span>
-        </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
-          {building ? `${building.name} · ${building.area}` : "Lahore"}
-        </p>
-        <h3 className="mt-1.5 text-base font-bold leading-snug">{apartment.name}</h3>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink/60">
-          {apartment.summary}
+      <div className="flex flex-1 flex-col pt-3.5">
+        <h3 className="font-semibold leading-snug text-ink">{apartment.name}</h3>
+        <p className="mt-0.5 text-[15px] text-ink/60">
+          {building ? `${building.name}, ${building.area}` : "Lahore"}
         </p>
 
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 text-xs font-medium text-ink/70">
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[15px] text-ink/60">
           {[
             bedroomLabel(apartment.bedrooms),
             `${apartment.bathrooms} bath`,
@@ -65,10 +56,14 @@ export default function ApartmentCard({
             </span>
           ))}
         </div>
+
+        <p className="mt-1.5 text-[15px] text-ink">
+          <span className="font-semibold">PKR {apartment.pricePkr.toLocaleString()}</span> night
+        </p>
       </div>
     </Link>
   );
 }
 
 const Spec = ({ children }: { children: React.ReactNode }) => <span>{children}</span>;
-const Dot = () => <span className="text-line/60" aria-hidden>·</span>;
+const Dot = () => <span aria-hidden>·</span>;

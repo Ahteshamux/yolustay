@@ -37,7 +37,7 @@ export default async function BuildingsPage() {
         }. We look after the apartments; each building is run by its own management. Pick a building to see everything available in it`}
       />
 
-      <div className="section space-y-6 py-10">
+      <div className="section grid gap-x-6 gap-y-9 py-8 sm:grid-cols-2 sm:py-12 lg:grid-cols-3">
         {buildings.map((building) => {
           const units = all.filter((a) => a.buildingSlug === building.slug);
           const count = units.length;
@@ -45,42 +45,29 @@ export default async function BuildingsPage() {
           const from = count ? Math.min(...units.map((a) => a.pricePkr)) : 0;
 
           return (
-            <Link
-              key={building.slug}
-              href={`/buildings/${building.slug}`}
-              className="group grid overflow-hidden rounded-card border border-line/15 bg-white transition
-                         hover:border-line/30 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.2)] sm:grid-cols-[340px_1fr]"
-            >
-              <div className="relative aspect-[16/10] bg-ink-2 sm:aspect-auto sm:min-h-[220px]">
+            <Link key={building.slug} href={`/buildings/${building.slug}`} className="group block">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper-2">
                 <SmartImage
                   src={building.image}
                   alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
                   label={building.name}
-                  sizes="(max-width: 640px) 100vw, 340px"
-                  className="transition duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 370px"
+                  className="transition duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-
-              <div className="flex flex-col justify-center p-6 sm:p-8">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
-                  {building.area}, {building.city}
-                </p>
-                <h2 className="mt-1.5 text-xl font-extrabold sm:text-2xl">{building.name}</h2>
-                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-ink/60">
-                  {building.about}
-                </p>
-
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white">
-                    {count} {count === 1 ? "apartment" : "apartments"}
-                  </span>
-                  {count > 0 && (
-                    <span className="text-sm text-ink/70">
-                      From <strong>PKR {from.toLocaleString()}</strong> / night
-                    </span>
-                  )}
-                </div>
-              </div>
+              <h2 className="mt-3.5 text-lg font-semibold leading-snug text-ink">{building.name}</h2>
+              <p className="mt-0.5 text-[15px] text-ink/60">
+                {building.area}, {building.city}
+              </p>
+              <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-ink/60">{building.about}</p>
+              <p className="mt-1.5 text-[15px] text-ink">
+                {count} {count === 1 ? "apartment" : "apartments"}
+                {count > 0 && (
+                  <>
+                    , from <span className="font-semibold">PKR {from.toLocaleString()}</span> night
+                  </>
+                )}
+              </p>
             </Link>
           );
         })}

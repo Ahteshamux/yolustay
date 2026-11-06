@@ -3,8 +3,7 @@
  *
  * Safe to run more than once: existing rows are matched by slug and updated
  * rather than duplicated, so nothing you have edited in the admin panel gets
- * a second copy. Cars go further and are only ever inserted — a car already
- * in the database keeps the rate and photo it was given there.
+ * a second copy.
  *
  *   npm run db:seed
  */
@@ -12,12 +11,10 @@ import { eq } from "drizzle-orm";
 import { db } from "./index";
 import {
   apartments as apartmentsTable,
-  cars as carsTable,
   posts as postsTable,
 } from "./schema";
 import { apartments as seedApartments } from "@/data/apartments";
 import { posts as seedPosts } from "@/data/blog";
-import { cars as seedCars } from "@/data/cars";
 
 async function seedApartmentRows() {
   let created = 0;
@@ -108,51 +105,12 @@ async function seedPostRows() {
   return { created, updated };
 }
 
-async function seedCarRows() {
-  let created = 0;
-  let skipped = 0;
-
-  for (const [index, c] of seedCars.entries()) {
-    const [existing] = await db
-      .select({ id: carsTable.id })
-      .from(carsTable)
-      .where(eq(carsTable.slug, c.slug))
-      .limit(1);
-
-    // A car already in the database is one the admin panel owns — its rate,
-    // photo and published flag stay exactly as they were set there.
-    if (existing) {
-      skipped++;
-      continue;
-    }
-
-    await db.insert(carsTable).values({
-      slug: c.slug,
-      name: c.name,
-      category: c.category,
-      pricePkr: c.pricePkr,
-      priceUsd: c.priceUsd,
-      seats: c.seats,
-      modelYears: c.modelYears,
-      withDriver: c.withDriver,
-      image: c.image,
-      published: true,
-      sortOrder: index,
-    });
-    created++;
-  }
-
-  return { created, skipped };
-}
-
 async function main() {
   const a = await seedApartmentRows();
   const p = await seedPostRows();
-  const c = await seedCarRows();
 
   console.log(`apartments — created ${a.created}, updated ${a.updated}`);
   console.log(`posts      — created ${p.created}, updated ${p.updated}`);
-  console.log(`cars       — created ${c.created}, left alone ${c.skipped}`);
   console.log("done");
   process.exit(0);
 }

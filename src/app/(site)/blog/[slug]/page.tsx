@@ -101,7 +101,7 @@ export default async function BlogPostPage({ params }: Props) {
           </time>
         )}
 
-        <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
           {resolveH1(post, post.title)}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink/60 sm:text-lg">{post.excerpt}</p>
@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
           className="mt-10 leading-relaxed text-ink/80
                      [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-2
                      [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand [&_blockquote]:pl-4 [&_blockquote]:text-ink/70
-                     [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-ink
+                     [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-ink
                      [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink
                      [&_li]:mb-1.5 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-5
                      [&_p]:mt-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5
@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params }: Props) {
         />
 
         <aside className="mt-12 rounded-card bg-brand p-6 sm:p-8">
-          <h2 className="text-xl font-extrabold text-white">Staying in Lahore?</h2>
+          <h2 className="text-xl font-semibold text-white">Staying in Lahore?</h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/80">
             {/* The count is live: this once said "five DHA towers" when there were two. */}
             We rent out our own private apartments in {countWord(buildings.length).toLowerCase()}{" "}
@@ -162,7 +162,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {more.length > 0 && (
         <section className="section max-w-3xl pb-12">
-          <h2 className="mb-5 text-xl font-extrabold tracking-tight">More guides</h2>
+          <h2 className="mb-5 text-xl font-semibold tracking-tight">More guides</h2>
           <ul className="divide-y divide-line/15 border-y border-line/15">
             {more.map((p) => (
               <li key={p.slug}>

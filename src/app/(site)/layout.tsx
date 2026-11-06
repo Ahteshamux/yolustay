@@ -47,6 +47,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             email: site.email,
             image: `${site.url}/og-image.jpg`,
             priceRange,
+            checkinTime: "13:00",
+            checkoutTime: "11:59",
             // City-level only. The business is run from a private residence
             // with no walk-in office, so its Business Profile hides the
             // address, and the schema should not publish what the profile

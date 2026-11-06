@@ -9,6 +9,15 @@
  * questions still in draft. Confirmed 7 Sep 2026.
  */
 
+import {
+  ADVANCE_PERCENT,
+  AIRPORT_PICKUP_SUMMARY,
+  CANCELLATION_SUMMARY,
+  GOLD_CREST_AIRPORT_SUMMARY,
+  HOUSE_RULES,
+  STAY_TIMES_SUMMARY,
+} from "./policies";
+
 export type Faq = { q: string; a: string };
 
 export const homeFaqs: Faq[] = [
@@ -19,6 +28,18 @@ export const homeFaqs: Faq[] = [
   {
     q: "How do I book an apartment in Lahore with Yolu Stay?",
     a: "Booking a Yolu Stay apartment in Lahore is simple. Message us on WhatsApp with your dates and the flat you're interested in (Gold Crest, Penta Square, Zameen Opal, or any of our DHA and Gulberg apartments) and we'll confirm availability and the final price in the same chat. No forms, no account, no booking fee.",
+  },
+  {
+    q: "How much advance do I pay to book an apartment?",
+    a: `${ADVANCE_PERCENT}% of your stay, with the remaining ${ADVANCE_PERCENT}% paid at check-in. The advance counts toward the price, so it is not an extra charge. There is no booking fee and no deposit on standard stays.`,
+  },
+  {
+    q: "What is the cancellation policy?",
+    a: CANCELLATION_SUMMARY,
+  },
+  {
+    q: "What are the check-in and check-out times?",
+    a: `${STAY_TIMES_SUMMARY} This applies to every Yolu Stay apartment.`,
   },
   {
     q: "What documents do I need at check-in?",
@@ -38,7 +59,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "How far is Gold Crest from Lahore airport?",
-    a: "The Gold Crest apartments in DHA Phase 4 sit roughly 5 to 6 kilometers from Allama Iqbal International Airport, about a 10 to 15 minute drive, one of the closest Yolu Stay locations to the airport.",
+    a: `${GOLD_CREST_AIRPORT_SUMMARY} It is one of the closest Yolu Stay locations to the airport.`,
   },
   {
     q: "Are Yolu Stay apartments family-friendly?",
@@ -49,8 +70,8 @@ export const homeFaqs: Faq[] = [
     a: "Yes. Every building (Gold Crest, Penta Square, Zameen Opal, and our Gulberg apartments) includes free double-basement parking for guests.",
   },
   {
-    q: "Can I get airport pickup with my apartment booking?",
-    a: "Yes. Yolu Stay runs its own fleet, so a car and driver can be waiting for you at Allama Iqbal International Airport. Just share your flight number when you book your Gold Crest, Penta Square, or Zameen Opal apartment.",
+    q: "Do you offer airport pickup?",
+    a: `No. ${AIRPORT_PICKUP_SUMMARY} Share your arrival time when you book and we will make sure your apartment is ready.`,
   },
 ];
 
@@ -61,11 +82,11 @@ export const apartmentsFaqs: Faq[] = [
   },
   {
     q: "Which area should I stay in: Gold Crest, Penta Square, Zameen Opal, or Gulberg?",
-    a: "It depends on your trip. Gold Crest in DHA Phase 4 sits above a mall and close to the airport. Penta Square in DHA Phase 5 is quieter, with its own mall on the ground and second floor. Zameen Opal in Johar Town is our most budget-friendly option. Our Gulberg apartments (Zameen Aurum, Opus, and Park House) sit near MM Alam Road, one of Lahore's best-known dining and shopping streets.",
+    a: "It depends on your trip. Gold Crest in DHA Phase 4 sits above a mall and close to the airport. Penta Square in DHA Phase 5 is quieter, with its own mall on the ground and second floor. Zameen Opal in Johar Town is our most budget-friendly option. Our Gulberg apartments (Zameen Aurum, Park House, and Indigo) are a few minutes from Main Boulevard and Liberty Market.",
   },
   {
     q: "What's the cheapest apartment option in Lahore with Yolu Stay?",
-    a: "Zameen Opal in Johar Town is our lowest-priced tier, with studio and one-bedroom flats starting from PKR 9,500 a night, the most budget-friendly Yolu Stay apartment in Lahore.",
+    a: "Zameen Opal in Johar Town and Park House in Gulberg are our lowest-priced buildings. Both start from PKR 9,500 a night.",
   },
   {
     q: "Is a soft copy of my ID accepted, or does it need to be original?",
@@ -139,7 +160,7 @@ export function apartmentDetailFaqs(input: {
   return [
     {
       q: `What do I need to check in to ${name}?`,
-      a: `A CNIC or passport, original or a clear copy, nothing else. Verification happens once at reception, registered through Hotel Eye as Punjab law requires, and after that ${name} is yours privately for the stay.`,
+      a: `A CNIC or passport, original or a clear copy, nothing else. ${STAY_TIMES_SUMMARY} Verification happens once at reception, registered through Hotel Eye as Punjab law requires, and after that ${name} is yours privately for the stay.`,
     },
     {
       q: `Is a deposit required for ${name}?`,
@@ -150,12 +171,16 @@ export function apartmentDetailFaqs(input: {
       a: `Yes, one night is the minimum stay, at PKR ${pricePkr.toLocaleString()}. The same booking process applies whether it's one night or a month.`,
     },
     {
-      q: `Is there a discount for a longer stay at ${buildingName}?`,
-      a: `Yes, monthly and six-month bookings get a flat 10 to 15 percent off the nightly rate. Message us for the exact figure on ${name}.`,
+      q: `Is there a discount for a longer stay at ${name}?`,
+      a: `Yes, monthly and six-month bookings at ${buildingName} get a flat 10 to 15 percent off the nightly rate. Message us for the exact figure on ${name}.`,
     },
     {
       q: `Are there cameras inside ${name}?`,
       a: `No. No Yolu apartment has a camera installed inside it, as a standing policy across every building we operate in.`,
+    },
+    {
+      q: `How much advance do I pay for ${name}, and can I cancel?`,
+      a: `A ${ADVANCE_PERCENT}% advance confirms ${name}, and the remaining ${ADVANCE_PERCENT}% is paid at check-in. ${CANCELLATION_SUMMARY}`,
     },
   ];
 }
@@ -183,7 +208,7 @@ export const studioApartmentsFaqs: Faq[] = [
   },
   {
     q: "What's the cheapest studio apartment in Lahore with Yolu Stay?",
-    a: "Zameen Opal's studios start from PKR 9,500 a night, the lowest tier on the whole site.",
+    a: "Studios at Zameen Opal and Park House start from PKR 9,500 a night, the lowest price on the site.",
   },
 ];
 
@@ -252,7 +277,7 @@ export const dailyRentalFaqs: Faq[] = [
   },
   {
     q: "What's the cheapest nightly rate in Lahore with Yolu Stay?",
-    a: "Zameen Opal in Johar Town starts from PKR 9,500 a night for a studio, our lowest tier. Gold Crest, Penta Square, and our Gulberg apartments run higher, depending on unit size.",
+    a: "Zameen Opal in Johar Town and Park House in Gulberg both start from PKR 9,500 a night, our lowest price. Gold Crest and Penta Square run higher, depending on unit size.",
   },
   {
     q: "Do I need to sign a lease for a one-night or few-night stay?",
@@ -277,9 +302,7 @@ export const dailyRentalFaqs: Faq[] = [
  *
  * Every answer restates a fact the site already publishes elsewhere (the
  * building pages, the homepage FAQ, the contact FAQ), phrased for the area or
- * stay length — nothing here is new information. Airport times are left out
- * on purpose: the homepage and the Gold Crest page disagree (10–15 min vs 35)
- * and neither goes on a third page until the owner confirms which is right.
+ * stay length — nothing here is new information.
  */
 export const dhaApartmentsFaqs: Faq[] = [
   {
@@ -326,7 +349,7 @@ export const joharTownApartmentsFaqs: Faq[] = [
   },
   {
     q: "Is Johar Town cheaper than DHA or Gulberg?",
-    a: "Yes. Zameen Opal is our lowest-priced tier anywhere in Lahore, with studios from PKR 9,500 a night.",
+    a: "Yes, at the entry level. Zameen Opal starts from PKR 9,500 a night, the same as our lowest price in Gulberg and below where our DHA towers start.",
   },
   {
     q: "Can a student book an apartment in Johar Town without a guardian?",
@@ -358,5 +381,147 @@ export const monthlyRentalFaqs: Faq[] = [
   {
     q: "Which buildings can I book monthly?",
     a: "All of them. Every Yolu Stay apartment, in DHA, Gulberg and Johar Town, is available by the month or for six months.",
+  },
+];
+
+/**
+ * /faq, grouped by what the guest is trying to settle. Worded for this page
+ * rather than copied from the others, and rendered with a single FAQPage
+ * schema across all the groups.
+ */
+export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
+  {
+    title: "Booking and payment",
+    faqs: [
+      {
+        q: "When do I pay, and how much?",
+        a: `You pay a ${ADVANCE_PERCENT}% advance to confirm the booking, and the remaining ${ADVANCE_PERCENT}% at check-in.`,
+      },
+      {
+        q: "Is the advance the same as a security deposit?",
+        a: "No. The advance is part of your stay price. A deposit is a separate amount held against damage, and standard stays do not carry one. For events or larger groups we may ask for a refundable amount, and we tell you before you confirm.",
+      },
+      {
+        q: "Do I need to create an account or fill in a form?",
+        a: "No. You book by sending us a WhatsApp message or calling us. There is no account, no form and no booking fee.",
+      },
+      {
+        q: "What is the shortest stay I can book?",
+        a: "One night. The same process applies whether you stay one night or several months.",
+      },
+      {
+        q: "Is Yolu Stay part of Airbnb?",
+        a: "No. Yolu Stay is an independent business and is not connected to Airbnb. The stay is Airbnb-style, a whole private apartment rather than a hotel room, but you book directly with us.",
+      },
+    ],
+  },
+  {
+    title: "Cancellation and refunds",
+    faqs: [
+      {
+        q: "How do refunds work if I cancel?",
+        a: CANCELLATION_SUMMARY,
+      },
+      {
+        q: "What if I cancel on the day of arrival, before I check in?",
+        a: "That is less than 24 hours before check-in, so you get a 50% refund.",
+      },
+      {
+        q: "Can I get money back if I leave early?",
+        a: "No. Refunds stop once you have checked in.",
+      },
+      {
+        q: "How do I cancel a booking?",
+        a: "Tell us in the same WhatsApp chat you booked in. The earlier you let us know, the more of your payment comes back.",
+      },
+    ],
+  },
+  {
+    title: "ID and check-in",
+    faqs: [
+      {
+        q: "What time can I arrive, and when do I need to leave?",
+        a: `You can check in after 1 PM on your arrival day, and you need to check out before 11:59 AM on your last day.`,
+      },
+      {
+        q: "Which ID do you need from me?",
+        a: "A CNIC for Pakistani guests or a passport for foreign guests. A clear photo or scan is accepted as well as the original.",
+      },
+      {
+        q: "Why do you ask for my ID at all?",
+        a: "Punjab law requires guest registration, which is done through Hotel Eye, the Punjab Police guest registration system. It happens once, at reception.",
+      },
+      {
+        q: "Will anyone check on me during my stay?",
+        a: "No. After the one ID check at reception, the apartment is yours privately with no daily check-ins.",
+      },
+    ],
+  },
+  {
+    title: "Couples, families and privacy",
+    faqs: [
+      {
+        q: "Do couples need to show a nikah nama?",
+        a: "No. We never ask for a nikah nama or marriage certificate, and we do not ask about marital status. Each stay needs only a CNIC or passport.",
+      },
+      {
+        q: "Can a woman travelling alone book an apartment?",
+        a: "Yes. Any guest aged 18 or older can book directly with a valid CNIC or passport, with no guardian needed.",
+      },
+      {
+        q: "Is there a camera anywhere inside the apartment?",
+        a: "Never. There are no cameras in the bedroom, living room, kitchen or bathroom of any Yolu Stay apartment. Building cameras are limited to shared areas.",
+      },
+      {
+        q: "What do you provide for young children?",
+        a: "Cots and high chairs are free on request. Tell us when you book.",
+      },
+    ],
+  },
+  {
+    title: "House rules",
+    faqs: [
+      { q: "Can I have visitors in the apartment?", a: HOUSE_RULES.visitors },
+      { q: "Are parties allowed?", a: `${HOUSE_RULES.parties} For events we may ask for a refundable amount, and we tell you before you confirm.` },
+      { q: "Can I smoke in the apartment?", a: HOUSE_RULES.smoking },
+    ],
+  },
+  {
+    title: "Monthly and long stays",
+    faqs: [
+      {
+        q: "What discount do I get on a long stay?",
+        a: "A flat 10 to 15 percent off the nightly rate on monthly and six-month bookings. Ask us for the exact figure on the apartment you want.",
+      },
+      {
+        q: "Are electricity and other bills included on a long stay?",
+        a: "Six-month bookings come in two versions, with utility bills included or without. Tell us which one you want when you ask for a quote.",
+      },
+    ],
+  },
+  {
+    title: "Areas, buildings and getting here",
+    faqs: [
+      {
+        q: "Which part of Lahore should I choose?",
+        a: "DHA suits guests who want a mall in the building, with Gold Crest closest to the airport. Gulberg puts you near Main Boulevard and Liberty Market. Johar Town suits Expo Centre visits, Emporium Mall and the hospitals along Khayaban-e-Firdousi.",
+      },
+      {
+        q: "Will you pick me up from the airport?",
+        a: `No. ${AIRPORT_PICKUP_SUMMARY} ${GOLD_CREST_AIRPORT_SUMMARY}`,
+      },
+      {
+        q: "Is parking free?",
+        a: "Yes. Parking in the building basement is free for guests, typically one space per booking.",
+      },
+      {
+        q: "Do you own or run these towers?",
+        a: "No. We manage our own private apartments inside these towers. We are independent and are not affiliated with any building's developer.",
+      },
+      {
+        q: "Do you rent cars or provide private security?",
+        a: "No. Yolu Stay only rents apartments. The towers have their own 24/7 reception and security for residents and guests.",
+      },
+    ],
   },
 ];

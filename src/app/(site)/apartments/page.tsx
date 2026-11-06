@@ -41,7 +41,7 @@ export default async function ApartmentsPage() {
       </div>
 
       <section className="section pb-16">
-        <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
+        <h2 className="mb-6 text-2xl font-semibold tracking-tight">Common questions</h2>
         <div className="max-w-3xl">
           <FaqList faqs={apartmentsFaqs} />
         </div>

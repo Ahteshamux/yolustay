@@ -9,7 +9,7 @@ export default async function Footer() {
   const buildings = await getCachedBuildingsWithInventory();
 
   return (
-    <footer className="mt-24 bg-ink text-white">
+    <footer className="mt-10 bg-ink pb-24 text-white sm:mt-16 md:pb-0">
       <div className="section py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -110,8 +110,8 @@ export default async function Footer() {
                 Review us on Google
               </a>
             </li>
-            <FooterLink href="/rent-a-car">Rent a car</FooterLink>
-            <FooterLink href="/security">Private security</FooterLink>
+            <FooterLink href="/how-booking-works">How booking works</FooterLink>
+            <FooterLink href="/faq">Questions and answers</FooterLink>
             <FooterLink href="/blog">Lahore guides</FooterLink>
           </FooterCol>
         </div>

@@ -55,7 +55,7 @@ const briefs = [
       "If no unit currently permits events, the honest post says so plainly and points toward when an event venue is the better fit, rather than forcing a workaround.",
       "Never publish a list of 'party-friendly' apartments without direct confirmation from that building's management, not just the reservation system.",
     ],
-    internalLinks: ["/apartments", "/security", "/contact"],
+    internalLinks: ["/apartments", "/contact"],
   },
   {
     slug: "lahore-apartment-nightly-rate-inclusions",
@@ -119,7 +119,7 @@ const briefs = [
       "Backup power is a confirmed fact across every YOLU building; worth being specific about what it actually covers during an outage rather than the generic '24/7 backup power' line.",
       "Don't promise uninterrupted Wi-Fi or AC without a real, current test — the shortlist is right to flag this as a common overclaim in this space.",
     ],
-    internalLinks: ["/apartments", "/rent-a-car"],
+    internalLinks: ["/apartments", "/contact"],
   },
   {
     slug: "lahore-wedding-guest-apartments",
@@ -135,7 +135,7 @@ const briefs = [
       "Needs a real multi-unit combination worked out in advance — which buildings can actually hold several bookings on the same dates, and whether lift access and parking hold up for a group.",
       "Same rule as the birthday article: sleeping accommodation doesn't include permission to hold functions. Say that plainly rather than let a reader assume it.",
     ],
-    internalLinks: ["/apartments", "/security"],
+    internalLinks: ["/apartments", "/contact"],
   },
 ];
 

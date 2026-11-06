@@ -126,11 +126,11 @@ function Arrow({
         onStep(isLeft ? -1 : 1);
       }}
       aria-label={isLeft ? "Previous photo" : "Next photo"}
-      className={`absolute top-1/2 z-10 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full
+      className={`absolute top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 place-items-center rounded-full
                   bg-white/90 text-ink shadow-[0_2px_10px_-2px_rgba(0,0,0,0.45)]
                   transition hover:bg-white hover:scale-105 active:scale-95
                   focus-visible:outline-2 focus-visible:outline-offset-2
-                  md:opacity-0 md:group-hover/gallery:opacity-100
+                  md:grid md:opacity-0 md:group-hover/gallery:opacity-100
                   ${isLeft ? "left-2" : "right-2"}`}
     >
       <svg

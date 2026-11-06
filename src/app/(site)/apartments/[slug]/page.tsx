@@ -10,6 +10,8 @@ import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
 import FaqList from "@/components/FaqList";
 import Gallery from "@/components/Gallery";
+import ReadMore from "@/components/ReadMore";
+import ShowMore from "@/components/ShowMore";
 import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -113,8 +115,8 @@ export default async function ApartmentPage({ params }: Props) {
 
   return (
     <>
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="section pt-6">
+      {/* Breadcrumb: the phone layout opens on the photo, and the schema below still carries it. */}
+      <nav aria-label="Breadcrumb" className="section hidden pb-3 pt-6 sm:block lg:pb-0">
         <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
           <Crumb href="/">Home</Crumb>
           <Sep />
@@ -132,20 +134,31 @@ export default async function ApartmentPage({ params }: Props) {
         </ol>
       </nav>
 
-      <div className="section pb-8 pt-5">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
-          {building ? `${building.name} · ${building.area}, ${building.city}` : "Lahore"}
-        </p>
-        <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-          {resolveH1(apartment, apartment.name)}
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/60 sm:text-base">
-          {apartment.summary}
-        </p>
-      </div>
+      {/*
+        Phone order: photos, title, price and terms, then the details.
+        Desktop: title across the top, photos and details left, booking card right.
+      */}
+      <div className="section grid pb-4 lg:grid-cols-[1.6fr_minmax(300px,1fr)] lg:gap-x-12">
+        <div className="min-w-0 pt-5 lg:col-span-2 lg:pb-6">
+          <h1 className="text-2xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            {resolveH1(apartment, apartment.name)}
+          </h1>
+          <p className="mt-1.5 text-[15px] text-ink/60">
+            {building ? `${building.name}, ${building.area}, ${building.city}` : "Lahore"}
+          </p>
+          <p className="mt-0.5 text-[15px] text-ink/60">
+            {[
+              bedroomLabel(apartment.bedrooms),
+              `${apartment.bathrooms} bath`,
+              `${apartment.guests} guests`,
+              // Floor area isn't recorded for every listing yet, and "0 sq ft"
+              // reads as a broken page, so it is left out rather than printed.
+              ...(apartment.area > 0 ? [`${apartment.area.toLocaleString()} sq ft`] : []),
+            ].join(" · ")}
+          </p>
+        </div>
 
-      <div className="section grid gap-10 lg:grid-cols-[1.6fr_minmax(300px,1fr)] lg:items-start">
-        <div>
+        <div className="min-w-0 max-lg:order-first lg:row-start-2">
           {/* A listing with no photos yet still needs one placeholder frame. */}
           <Gallery
             images={apartment.images.length ? apartment.images : [""]}
@@ -154,116 +167,35 @@ export default async function ApartmentPage({ params }: Props) {
               resolveImageAlt(apartment, i, seoDefaultsFor(apartment, building).alt(i)),
             )}
           />
-
-          {/* Specs */}
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Spec label="Bedrooms" value={bedroomLabel(apartment.bedrooms)} />
-            <Spec label="Bathrooms" value={`${apartment.bathrooms}`} />
-            <Spec label="Sleeps" value={`${apartment.guests} guests`} />
-            {/* Floor area isn't recorded for every listing yet — "0 sq ft"
-                reads as a broken page, not an honest gap, so the tile is
-                left out entirely rather than printing a false number. */}
-            {apartment.area > 0 && (
-              <Spec label="Area" value={`${apartment.area.toLocaleString()} sq ft`} />
-            )}
-          </dl>
-
-          {/*
-            Both sections are dropped when they have nothing in them. A heading
-            reading "About this apartment" with an empty space under it is worse
-            than no heading: a visitor reads it as a broken page, and a crawler
-            counts the words on it, of which there are none.
-          */}
-          {apartment.description.trim() && (
-            <section className="mt-10">
-              <h2 className="text-xl font-bold">About this apartment</h2>
-              {/* A blank line in the admin starts a new paragraph. */}
-              {apartment.description
-                .split(/\n\s*\n/)
-                .map((para) => para.trim())
-                .filter(Boolean)
-                .map((para, i) => (
-                  <p key={i} className="mt-3 leading-relaxed text-ink/70">
-                    {para}
-                  </p>
-                ))}
-            </section>
-          )}
-
-          {apartment.amenities.length > 0 && (
-            <section className="mt-10">
-              <h2 className="text-xl font-bold">What’s included</h2>
-              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                {apartment.amenities.map((a) => (
-                  <li key={a} className="flex items-center gap-2.5 text-sm text-ink/75">
-                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand">
-                      <svg viewBox="0 0 24 24" className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="3.5">
-                        <path d="m5 13 4 4L19 7" />
-                      </svg>
-                    </span>
-                    {a}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {building && (
-            <section className="mt-10 rounded-card border border-line/15 bg-paper-2 p-6">
-              <h2 className="text-xl font-bold">The building</h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink/70">{building.about}</p>
-              <BuildingDisclaimer building={building} className="mt-4 bg-white" />
-              <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-muted">
-                What’s nearby
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {building.nearby.map((n) => (
-                  <li key={n} className="flex items-start gap-2.5 text-sm text-ink/70">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand ring-1 ring-ink/20" />
-                    {n}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={`/buildings/${building.slug}`}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold hover:text-ink/70"
-              >
-                See all apartments in {building.name}
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </Link>
-            </section>
-          )}
         </div>
 
-        {/* Booking card — sticky on desktop, inline on mobile */}
-        <aside className="lg:sticky lg:top-24">
-          <div className="rounded-card border border-line/20 bg-white p-6 shadow-[0_8px_40px_-20px_rgba(0,0,0,0.3)]">
-            <div className="flex items-end gap-2">
-              <span className="text-3xl font-extrabold leading-none">
+        {/* Booking card: sticky on desktop. Below tablet width the sticky bar has the booking buttons. */}
+        <aside className="mt-5 min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start">
+          <div className="lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-[0_8px_40px_-16px_rgba(0,0,0,0.25)]">
+            <div className="flex items-end gap-1.5">
+              <span className="text-2xl font-semibold leading-none tracking-tight lg:text-3xl">
                 PKR {apartment.pricePkr.toLocaleString()}
               </span>
-              <span className="pb-0.5 text-sm text-muted">/ night</span>
+              <span className="pb-0.5 text-[15px] text-ink/60">night</span>
             </div>
-            <p className="mt-1.5 text-sm text-muted">
+            <p className="mt-1.5 text-sm text-ink/60">
               ≈ ${apartment.priceUsd} per night · taxes included
             </p>
 
-            <div className="mt-5 rounded-xl bg-paper-2 p-4 text-sm text-ink/70">
+            <div className="mt-4 rounded-2xl bg-cool p-4 text-sm text-ink/70">
               <p className="font-semibold text-ink">Weekly &amp; monthly rates available</p>
               <p className="mt-1 leading-relaxed">
                 Staying longer than a week? Ask for the long-stay rate when you message.
               </p>
             </div>
 
-            <WhatsAppButton message={bookingMessage} className="mt-5 w-full !py-4 !text-base">
+            <WhatsAppButton message={bookingMessage} className="mt-5 w-full !py-4 !text-base max-md:!hidden">
               Book on WhatsApp
             </WhatsAppButton>
 
             <a
               href={`tel:${site.phone}`}
-              className="btn-ink mt-2.5 w-full flex items-center justify-center gap-2 !py-3.5 !text-sm"
+              className="btn-ink mt-2.5 w-full flex items-center justify-center gap-2 !py-3.5 !text-sm max-md:!hidden"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -274,22 +206,90 @@ export default async function ApartmentPage({ params }: Props) {
             <WhatsAppButton
               message={`Hi ${site.name}! Is the "${apartment.name}"${building ? ` at ${building.name}` : ""} available? I'd like to ask a few questions first.`}
               variant="outline"
-              className="mt-2.5 w-full"
+              className="mt-3 w-full"
             >
               Ask a question
             </WhatsAppButton>
 
-            <ul className="mt-6 space-y-2.5 border-t border-line/15 pt-5 text-sm text-ink/65">
+            <ul className="mt-5 space-y-2.5 text-sm text-ink/70">
               <Perk>Instant confirmation on WhatsApp</Perk>
               <Perk>No booking fee, no deposit on standard stays</Perk>
-              <Perk>Free cancellation up to 48h before</Perk>
-              <Perk>Airport pickup available</Perk>
+              <Perk>Full refund if you cancel 24 hours or more before check-in</Perk>
+              <Perk>Check-in after 1 PM, check-out before 11:59 AM</Perk>
             </ul>
           </div>
         </aside>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-3">
+          {/*
+            Both sections are dropped when they have nothing in them. A heading
+            reading "About this apartment" with an empty space under it is worse
+            than no heading: a visitor reads it as a broken page, and a crawler
+            counts the words on it, of which there are none.
+          */}
+          {apartment.description.trim() && (
+            <section className="mt-10">
+              <h2 className="text-xl font-semibold tracking-tight">About this apartment</h2>
+              <ReadMore long={apartment.description.length > 450}>
+                {/* A blank line in the admin starts a new paragraph. */}
+                {apartment.description
+                  .split(/\n\s*\n/)
+                  .map((para) => para.trim())
+                  .filter(Boolean)
+                  .map((para, i) => (
+                    <p key={i} className="mt-3 text-[15px] leading-relaxed text-ink/70 sm:text-base">
+                      {para}
+                    </p>
+                  ))}
+              </ReadMore>
+            </section>
+          )}
+
+          {apartment.amenities.length > 0 && (
+            <section className="mt-10">
+              <h2 className="text-xl font-semibold tracking-tight">What’s included</h2>
+              <ShowMore
+                initial={6}
+                label={`Show all ${apartment.amenities.length} amenities`}
+                className="mt-4 grid gap-3 sm:grid-cols-2"
+              >
+                {apartment.amenities.map((a) => (
+                  <p key={a} className="flex items-center gap-3 text-[15px] text-ink/75">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m5 13 4 4L19 7" />
+                    </svg>
+                    {a}
+                  </p>
+                ))}
+              </ShowMore>
+            </section>
+          )}
+
+          {building && (
+            <section className="mt-10">
+              <h2 className="text-xl font-semibold tracking-tight">The building</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{building.about}</p>
+              <BuildingDisclaimer building={building} className="mt-4" />
+              <h3 className="mt-6 font-semibold text-ink">What’s nearby</h3>
+              <ul className="mt-2 space-y-1.5">
+                {building.nearby.map((n) => (
+                  <li key={n} className="text-[15px] text-ink/70">
+                    {n}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={`/buildings/${building.slug}`}
+                className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-ink/70"
+              >
+                See all apartments in {building.name}
+              </Link>
+            </section>
+          )}
+        </div>
       </div>
 
-      <section className="section pb-16">
+      <section className="section pb-4 pt-6 sm:pt-12">
         <SectionHeading title="Common questions" />
         <div className="max-w-3xl">
           <FaqList
@@ -303,13 +303,17 @@ export default async function ApartmentPage({ params }: Props) {
       </section>
 
       {/* Similar */}
-      <section className="section py-16">
+      <section className="section py-10 sm:py-16">
         <SectionHeading
           title="You might also like"
           href="/apartments"
           linkLabel="All apartments"
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ShowMore
+          initial={2}
+          label="Show one more"
+          className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {similar.map((a) => (
             <ApartmentCard
               key={a.slug}
@@ -317,7 +321,7 @@ export default async function ApartmentPage({ params }: Props) {
               building={buildings.find((b) => b.slug === a.buildingSlug)}
             />
           ))}
-        </div>
+        </ShowMore>
       </section>
 
       <StickyWhatsApp
@@ -448,15 +452,6 @@ export default async function ApartmentPage({ params }: Props) {
         }}
       />
     </>
-  );
-}
-
-function Spec({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl border border-line/15 bg-paper-2 p-4">
-      <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</dt>
-      <dd className="mt-1 text-sm font-bold">{value}</dd>
-    </div>
   );
 }
 

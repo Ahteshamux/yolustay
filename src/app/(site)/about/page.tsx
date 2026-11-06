@@ -26,7 +26,7 @@ export default async function AboutPage() {
 
       <div className="section max-w-3xl space-y-8 py-12 text-sm leading-relaxed text-ink/75 sm:text-base">
         <section>
-          <h2 className="text-xl font-extrabold text-ink">What we do</h2>
+          <h2 className="text-xl font-semibold text-ink">What we do</h2>
           <p className="mt-3">
             {site.name} manages furnished apartments across Lahore (DHA, Gulberg and Johar
             Town) and rents them out for nightly, weekly and monthly stays. We handle
@@ -37,7 +37,7 @@ export default async function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">Independence from the buildings we operate in</h2>
+          <h2 className="text-xl font-semibold text-ink">Independence from the buildings we operate in</h2>
           <p className="mt-3">
             Our apartments sit inside privately developed residential towers, and some of
             those towers carry the name of their original developer, including Zameen Opal
@@ -50,7 +50,7 @@ export default async function AboutPage() {
           </p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {buildings.map((b) => (
-              <li key={b.slug} className="rounded-card border border-line/15 bg-paper-2 px-4 py-2.5 text-sm">
+              <li key={b.slug} className="rounded-xl bg-paper-2 px-4 py-2.5 text-sm">
                 {b.name}, {b.area}
               </li>
             ))}
@@ -58,7 +58,7 @@ export default async function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">How check-in works</h2>
+          <h2 className="text-xl font-semibold text-ink">How check-in works</h2>
           <p className="mt-3">
             Every guest checks in with a CNIC or passport, original or a clear copy, nothing
             else required. This is registered through Hotel Eye, the Punjab Police
@@ -69,7 +69,7 @@ export default async function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">Business details</h2>
+          <h2 className="text-xl font-semibold text-ink">Business details</h2>
           <dl className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Operating name</dt>

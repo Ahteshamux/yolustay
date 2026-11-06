@@ -34,22 +34,3 @@ export type Apartment = {
   badge?: string;
 };
 
-export type Car = {
-  slug: string;
-  name: string;
-  category: "Sedan" | "SUV" | "Van" | "Luxury";
-  priceUsd: number;
-  pricePkr: number;
-  seats: number;
-  modelYears: string;
-  withDriver: boolean;
-  image: string;
-};
-
-export type SecurityService = {
-  slug: string;
-  name: string;
-  description: string;
-  points: string[];
-  image: string;
-};

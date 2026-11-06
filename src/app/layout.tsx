@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Penta Square apartments",
     "Gold Crest apartments",
     "short stay Lahore",
-    "rent a car Lahore",
+    "Airbnb-style apartments Lahore",
   ],
   openGraph: {
     type: "website",

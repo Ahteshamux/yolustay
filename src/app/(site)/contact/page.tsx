@@ -23,9 +23,9 @@ export default function ContactPage() {
         subtitle="We run everything on WhatsApp: availability, photos, prices and confirmation, all in one chat. Usually answered within minutes"
       />
 
-      <div className="section grid gap-6 py-12 lg:grid-cols-[1.2fr_minmax(280px,1fr)] lg:items-start">
-        <div className="rounded-card border border-line/20 bg-white p-6 shadow-[0_8px_40px_-24px_rgba(0,0,0,0.3)] sm:p-8">
-          <h2 className="text-xl font-extrabold">What are you looking for?</h2>
+      <div className="section grid gap-8 py-6 sm:py-10 lg:grid-cols-[1.2fr_minmax(280px,1fr)] lg:items-start">
+        <div className="rounded-[28px] bg-cool p-6 sm:p-8">
+          <h2 className="text-xl font-semibold tracking-tight">What are you looking for?</h2>
           <p className="mt-2 text-sm text-ink/60">
             Pick the closest option and we’ll open WhatsApp with your message
             ready to send.
@@ -39,20 +39,6 @@ export default function ContactPage() {
               Book an apartment
             </WhatsAppButton>
             <WhatsAppButton
-              message={`Hi ${site.name}! I'd like to rent a car with a driver in Lahore.\nDates: \nCar: `}
-              variant="outline"
-              className="w-full !py-4"
-            >
-              Rent a car with driver
-            </WhatsAppButton>
-            <WhatsAppButton
-              message={`Hi ${site.name}! I'd like a quote for security services in Lahore.`}
-              variant="outline"
-              className="w-full !py-4"
-            >
-              Hire security
-            </WhatsAppButton>
-            <WhatsAppButton
               message={`Hi ${site.name}! I have a question about a long-stay booking.`}
               variant="outline"
               className="w-full !py-4"
@@ -62,7 +48,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           <InfoCard title="WhatsApp">
             <a
               href={`https://wa.me/${site.whatsapp}`}
@@ -122,11 +108,11 @@ export default function ContactPage() {
             </p>
           </InfoCard>
 
-          <div className="rounded-card bg-ink p-6 text-white">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-on-dark">
+          <div className="rounded-[28px] bg-cool p-6">
+            <h3 className="font-semibold text-ink">
               Corporate &amp; long stays
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/65">
+            <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
               Housing a team in Lahore? We do monthly rates, invoicing and
               multi-unit blocks across the buildings we have apartments in.
             </p>
@@ -140,8 +126,8 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <section className="section pb-8">
-        <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
+      <section className="section pb-6 pt-4">
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Common questions</h2>
         <div className="max-w-3xl">
           <FaqList faqs={contactFaqs} />
         </div>
@@ -157,8 +143,8 @@ export default function ContactPage() {
 
 function InfoCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-card border border-line/15 bg-paper-2 p-6">
-      <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">{title}</h3>
+    <div>
+      <h3 className="mb-0.5 text-sm text-ink/55">{title}</h3>
       {children}
     </div>
   );

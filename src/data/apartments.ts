@@ -38,7 +38,7 @@ export const apartments: Apartment[] = [
     priceUsd: 125,
     summary: "The largest layout in the building, finished to hotel standard.",
     description:
-      "Three double bedrooms, three bathrooms, a separate dining room and a wraparound balcony overlooking DHA Phase 5. Comes with two dedicated parking bays and optional airport pickup.",
+      "Three double bedrooms, three bathrooms, a separate dining room and a wraparound balcony overlooking DHA Phase 5. Comes with two dedicated parking bays.",
     amenities: [
       ...CORE,
       "Full kitchen",
@@ -307,7 +307,7 @@ export const apartments: Apartment[] = [
     priceUsd: 160,
     summary: "Top-floor penthouse with a private terrace.",
     description:
-      "The best unit we manage. Three bedrooms, three bathrooms, a private terrace with seating and uninterrupted views across DHA. Airport pickup and a chauffeured car can be bundled in.",
+      "The best unit we manage. Three bedrooms, three bathrooms, a private terrace with seating and uninterrupted views across DHA.",
     amenities: [
       ...CORE,
       "Private terrace",

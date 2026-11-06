@@ -59,7 +59,7 @@ export default function BuildingDisclaimer({
 
   return (
     <p
-      className={`rounded-card border border-line/15 bg-paper-2 p-4 text-xs leading-relaxed text-ink/60 ${className}`}
+      className={`rounded-2xl bg-paper-2 p-4 text-xs leading-relaxed text-ink/60 ${className}`}
     >
       {notice ? (
         <>
@@ -74,7 +74,7 @@ export default function BuildingDisclaimer({
         </>
       )}{" "}
       <Link href="/about" className="font-semibold underline">
-        Read more
+        More about Yolu Stay
       </Link>
       .
     </p>

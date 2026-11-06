@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
 
       <div className="section max-w-3xl space-y-8 py-12 text-sm leading-relaxed text-ink/75 sm:text-base">
         <section>
-          <h2 className="text-xl font-extrabold text-ink">1. Who this applies to</h2>
+          <h2 className="text-xl font-semibold text-ink">1. Who this applies to</h2>
           <p className="mt-3">
             This policy covers {site.name} (&quot;we&quot;, &quot;us&quot;), operating at{" "}
             {site.url}, and describes what information we collect from visitors and guests,
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">2. Information we collect</h2>
+          <h2 className="text-xl font-semibold text-ink">2. Information we collect</h2>
           <p className="mt-3">When you contact us or book with us, we collect:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">3. How we use it</h2>
+          <h2 className="text-xl font-semibold text-ink">3. How we use it</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>To respond to booking enquiries and confirm reservations.</li>
             <li>To meet the legal guest-registration requirement at check-in.</li>
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">4. Third-party services</h2>
+          <h2 className="text-xl font-semibold text-ink">4. Third-party services</h2>
           <p className="mt-3">
             We use the following third-party services, each with its own privacy policy
             governing how it handles data:
@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section id="cookies" className="scroll-mt-24">
-          <h2 className="text-xl font-extrabold text-ink">5. Cookies</h2>
+          <h2 className="text-xl font-semibold text-ink">5. Cookies</h2>
           <p className="mt-3">
             This site uses cookies set by Google Analytics to measure traffic and ad performance.
             They hold a random identifier for your browser, not your name or contact details. We
@@ -138,7 +138,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">6. Data retention</h2>
+          <h2 className="text-xl font-semibold text-ink">6. Data retention</h2>
           <p className="mt-3">
             Booking and guest-registration records are kept as long as required by Hotel Eye
             and applicable law. Contact details from enquiries that don&apos;t turn into a
@@ -147,7 +147,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">7. Your choices</h2>
+          <h2 className="text-xl font-semibold text-ink">7. Your choices</h2>
           <p className="mt-3">
             You can ask us what information we hold about you, or ask us to delete enquiry
             data that isn&apos;t tied to a legal record-keeping requirement, by emailing{" "}
@@ -156,7 +156,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-extrabold text-ink">8. Contact</h2>
+          <h2 className="text-xl font-semibold text-ink">8. Contact</h2>
           <p className="mt-3">
             Questions about this policy: <a href={`mailto:${site.email}`} className="font-semibold hover:underline">{site.email}</a> or {site.whatsappDisplay}.
           </p>

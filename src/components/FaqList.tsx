@@ -8,26 +8,61 @@ import type { Faq } from "@/data/faqs";
  * with identical schema, which is the duplicate-content pattern an SEO audit
  * flags. Each page now passes its own set from src/data/faqs.ts.
  */
-export default function FaqList({ faqs }: { faqs: Faq[] }) {
+function FaqItem({ faq, group }: { faq: Faq; group?: string }) {
+  return (
+    <details name={group} className="group py-1">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-left text-base font-semibold [&::-webkit-details-marker]:hidden">
+        {faq.q}
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <p className="pb-4 pr-8 text-[15px] leading-relaxed text-ink/65">{faq.a}</p>
+    </details>
+  );
+}
+
+export default function FaqList({
+  faqs,
+  schema = true,
+  collapseAfter,
+  group,
+}: {
+  faqs: Faq[];
+  /** Off when a page shows several lists and emits one combined FAQPage itself. */
+  schema?: boolean;
+  /**
+   * Shows this many questions and folds the rest behind a "Show more" row. They
+   * stay in the HTML and the schema, so nothing is lost to a crawler.
+   */
+  collapseAfter?: number;
+  /** Opening one question closes the others in the same group, keeping the list short. */
+  group?: string;
+}) {
+  const first = collapseAfter ? faqs.slice(0, collapseAfter) : faqs;
+  const rest = collapseAfter ? faqs.slice(collapseAfter) : [];
+
   return (
     <>
       <div className="divide-y divide-line/15 border-y border-line/15">
-        {faqs.map((faq) => (
-          <details key={faq.q} className="group py-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold [&::-webkit-details-marker]:hidden">
-              {faq.q}
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line/25 transition group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-brand-on-dark">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </span>
-            </summary>
-            <p className="mt-3 pr-10 text-sm leading-relaxed text-ink/65">{faq.a}</p>
-          </details>
+        {first.map((faq) => (
+          <FaqItem key={faq.q} faq={faq} group={group} />
         ))}
+        {rest.length > 0 && (
+          <details className="group/more">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center py-3 text-sm font-semibold underline underline-offset-4 group-open/more:hidden [&::-webkit-details-marker]:hidden">
+              Show {rest.length} more questions
+            </summary>
+            <div className="divide-y divide-line/15">
+              {rest.map((faq) => (
+                <FaqItem key={faq.q} faq={faq} group={group} />
+              ))}
+            </div>
+          </details>
+        )}
       </div>
 
-      <script
+      {schema && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -40,7 +75,7 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
             })),
           }),
         }}
-      />
+      />}
     </>
   );
 }

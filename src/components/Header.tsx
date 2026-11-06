@@ -9,9 +9,9 @@ import WhatsAppButton from "./WhatsAppButton";
 const nav = [
   { href: "/apartments", label: "Apartments" },
   { href: "/buildings", label: "Buildings" },
-  { href: "/rent-a-car", label: "Rent a Car" },
-  { href: "/security", label: "Security" },
-  { href: "/blog", label: "Blog" },
+  { href: "/monthly-rental-apartments-lahore", label: "Monthly Stays" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/blog", label: "Guides" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -30,11 +30,37 @@ export default function Header() {
   const drawer = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
-  // Lock body scroll while the drawer is open.
+  /**
+   * Lock page scroll while the drawer is open.
+   *
+   * On <html>, not <body>. With overflow on the body, the body became the sticky
+   * header's scroll container, so on a page already scrolled down the header
+   * jumped out of view and took the close button with it: the menu opened and
+   * could not be closed. The touchmove guard is for iOS Safari, which can still
+   * scroll the page behind an overflow:hidden root.
+   */
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+
+    const stopPageScroll = (event: TouchEvent) => {
+      if (!drawer.current?.contains(event.target as Node)) event.preventDefault();
+    };
+    document.addEventListener("touchmove", stopPageScroll, { passive: false });
+
+    // The drawer does not exist at the desktop width, so turning a tablet to a
+    // wide layout must not leave an invisible menu holding the page locked.
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const closeWhenWide = () => {
+      if (wide.matches) setOpenedAt(null);
+    };
+    wide.addEventListener("change", closeWhenWide);
+
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = "";
+      document.removeEventListener("touchmove", stopPageScroll);
+      wide.removeEventListener("change", closeWhenWide);
     };
   }, [open]);
 
@@ -120,7 +146,7 @@ export default function Header() {
             <img src="/Logo.svg" alt={site.name} className="h-[34px] w-auto" />
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => {
               const active = pathname.startsWith(item.href);
               return (
@@ -162,7 +188,7 @@ export default function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line/25 md:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full border border-line/25 lg:hidden"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
                 {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -185,7 +211,7 @@ export default function Header() {
           // (50), so the close button stays reachable. Set as a style because
           // there is no z-45 utility and the value matters to the layering.
           style={{ zIndex: 45 }}
-          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain bg-white md:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain bg-white lg:hidden"
         >
           <nav className="section flex flex-col gap-1 py-4">
             {nav.map((item) => (

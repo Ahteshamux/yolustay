@@ -2,6 +2,7 @@
 
 import { startTransition, useEffect, useMemo, useState } from "react";
 import ApartmentCard from "./ApartmentCard";
+import ShowMore from "./ShowMore";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
 
 const BEDROOM_OPTIONS = [
@@ -159,8 +160,8 @@ export default function ApartmentFilters({
         </button>
       </div>
 
-      {/* Buildings, always reachable — one sideways row rather than a wall. */}
-      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+      {/* A sideways row is awkward on a phone, where the search button above already picks the building. */}
+      <div className="mb-4 hidden gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex [&::-webkit-scrollbar]:hidden">
         <Chip active={building === "all"} onClick={() => setBuilding("all")}>
           All buildings
         </Chip>
@@ -178,14 +179,14 @@ export default function ApartmentFilters({
         underneath, where it belongs.
       */}
       {open && (
-        <div className="mb-6 rounded-card border border-line/15 bg-white p-4 shadow-[0_10px_36px_-20px_rgba(0,0,0,0.35)]">
+        <div className="mb-6 rounded-2xl bg-white p-4 shadow-[0_10px_36px_-16px_rgba(0,0,0,0.3)]">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-extrabold tracking-tight">Change your search</h2>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="grid h-8 w-8 place-items-center rounded-full bg-paper-2 text-ink transition hover:bg-line/20"
+              className="grid h-11 w-11 place-items-center rounded-full bg-paper-2 text-ink transition hover:bg-line/20"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
                 <path d="M6 6l12 12M18 6 6 18" />
@@ -295,7 +296,13 @@ export default function ApartmentFilters({
         <>
           {/* Cards are h3s; without this they skip a level under the h1. */}
           <h2 className="sr-only">Available apartments</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ShowMore
+            // Remounts on a new search, so a filtered list starts short again.
+            key={`${building}-${bedrooms}-${guests}`}
+            initial={8}
+            label={`Show all ${results.length} apartments`}
+            className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
+          >
             {results.map((apartment) => (
               <ApartmentCard
                 key={apartment.slug}
@@ -303,7 +310,7 @@ export default function ApartmentFilters({
                 building={buildings.find((b) => b.slug === apartment.buildingSlug)}
               />
             ))}
-          </div>
+          </ShowMore>
         </>
       ) : (
         <div className="rounded-card border border-dashed border-line/30 py-16 text-center">

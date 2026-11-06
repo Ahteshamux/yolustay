@@ -40,8 +40,6 @@ export default async function DashboardLayout({
           <nav className="ml-2 hidden items-center gap-1 sm:flex">
             <AdminLink href="/admin/buildings">Buildings</AdminLink>
             <AdminLink href="/admin/apartments">Apartments</AdminLink>
-            <AdminLink href="/admin/cars">Cars</AdminLink>
-            <AdminLink href="/admin/security">Security</AdminLink>
             <AdminLink href="/admin/blog">Blog</AdminLink>
             <AdminLink href="/admin/pages">Pages</AdminLink>
             <AdminLink href="/admin/account">Account</AdminLink>
@@ -68,7 +66,7 @@ export default async function DashboardLayout({
 
         {/*
           Scrolls sideways rather than listing a subset. It used to show three
-          of the seven sections, which left the rest with no way in at all on a
+          of the sections, which left the rest with no way in at all on a
           phone. Same rail the public listing filters use.
         */}
         <nav
@@ -77,8 +75,6 @@ export default async function DashboardLayout({
         >
           <AdminLink href="/admin/buildings">Buildings</AdminLink>
           <AdminLink href="/admin/apartments">Apartments</AdminLink>
-          <AdminLink href="/admin/cars">Cars</AdminLink>
-          <AdminLink href="/admin/security">Security</AdminLink>
           <AdminLink href="/admin/blog">Blog</AdminLink>
           <AdminLink href="/admin/pages">Pages</AdminLink>
           <AdminLink href="/admin/account">Account</AdminLink>

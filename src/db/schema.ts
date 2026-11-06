@@ -186,12 +186,15 @@ export const posts = pgTable(
   ],
 );
 
-/** The chauffeured fleet, managed from the admin like everything else. */
+/**
+ * Retired: the business no longer rents cars. Nothing reads this table. It stays
+ * defined until the table is dropped, 30 days after launch, so a schema push
+ * cannot remove the data early.
+ */
 export const cars = pgTable("cars", {
   id: uuid("id").primaryKey().defaultRandom(),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
-  /** Sedan, SUV, Van or Luxury — drives the filter on /rent-a-car. */
   category: text("category").notNull().default("Sedan"),
   pricePkr: integer("price_pkr").notNull().default(0),
   priceUsd: integer("price_usd").notNull().default(0),
@@ -207,11 +210,8 @@ export const cars = pgTable("cars", {
 });
 
 /**
- * Photos for the security services.
- *
- * The services themselves — names, descriptions, the bullet points — stay in
- * src/data/security.ts, because only the photography needed changing. A row
- * here overrides the photo for one service; no row means the coded default.
+ * Retired with the private security service. Nothing reads this table. It stays
+ * defined until it is dropped, 30 days after launch.
  */
 export const securityPhotos = pgTable("security_photos", {
   slug: text("slug").primaryKey(),
@@ -220,7 +220,7 @@ export const securityPhotos = pgTable("security_photos", {
 });
 
 /**
- * SEO overrides for the fixed pages — home, /apartments, /rent-a-car and the
+ * SEO overrides for the fixed pages — home, /apartments, /contact and the
  * rest. Keyed by route, because those pages are React files rather than rows
  * and so have nothing else to hang an id on.
  *
@@ -229,7 +229,7 @@ export const securityPhotos = pgTable("security_photos", {
  * the defaults stay editable in code and stay visible in the diff.
  */
 export const pageSeo = pgTable("page_seo", {
-  /** The route this describes, e.g. "/" or "/rent-a-car". */
+  /** The route this describes, e.g. "/" or "/contact". */
   path: text("path").primaryKey(),
 
   /** The phrase this page should rank for. Guidance only — never rendered. */
@@ -265,9 +265,6 @@ export const adminUsers = pgTable("admin_users", {
 export type AdminUserRow = typeof adminUsers.$inferSelect;
 export type PageSeoRow = typeof pageSeo.$inferSelect;
 export type NewPageSeoRow = typeof pageSeo.$inferInsert;
-export type CarRow = typeof cars.$inferSelect;
-export type NewCarRow = typeof cars.$inferInsert;
-export type SecurityPhotoRow = typeof securityPhotos.$inferSelect;
 export type BuildingRow = typeof buildings.$inferSelect;
 export type NewBuildingRow = typeof buildings.$inferInsert;
 export type ApartmentRow = typeof apartments.$inferSelect;

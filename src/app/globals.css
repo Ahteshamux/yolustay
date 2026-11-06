@@ -23,6 +23,8 @@
   --color-muted: #6b6b73;
   --color-paper: #ffffff;
   --color-paper-2: #f6f6f4;
+  /* The soft blue-grey behind the refund boxes and other quiet panels. */
+  --color-cool: #eef3f8;
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 

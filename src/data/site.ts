@@ -6,7 +6,7 @@ export const site = {
   name: "Yolu Stay",
   tagline: "Luxury apartments in Lahore, booked on WhatsApp",
   description:
-    "Serviced apartments for nightly and monthly stays across DHA, Gulberg and Johar Town, Lahore: Gold Crest, Penta Square, Zameen Opal and more. Plus chauffeured cars and private security.",
+    "Serviced apartments for nightly and monthly stays across DHA, Gulberg and Johar Town, Lahore: Gold Crest, Penta Square, Zameen Opal and more.",
   city: "Lahore, Pakistan",
 
   /** Digits only, full international format, no + or spaces. */

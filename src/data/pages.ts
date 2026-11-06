@@ -2,7 +2,7 @@
  * The fixed pages — the ones that are React files rather than database rows.
  *
  * Apartments, buildings and posts carry their own SEO fields because each one
- * is a row someone creates. These seven are code, so their titles and
+ * is a row someone creates. These are code, so their titles and
  * descriptions used to live inline in each page.tsx, which made the home
  * page's title — the most-read line of text the site owns — the one thing the
  * admin could not change without a redeploy.
@@ -133,22 +133,22 @@ export const sitePages: SitePage[] = [
       "Gold Crest, Penta Square, Zameen Opal and the other Lahore towers where Yolu rents out its own private, serviced apartments.",
   },
   {
-    key: "rent-a-car",
-    path: "/rent-a-car",
-    label: "Rent a car",
-    note: "The whole fleet sits on this one page — cars have no pages of their own.",
-    title: "Rent a car in Lahore with driver",
+    key: "how-booking-works",
+    path: "/how-booking-works",
+    label: "How booking works",
+    note: "The steps, advance and refund terms. Wording of the terms lives in src/data/policies.ts.",
+    title: "How Booking Works: Advance, Refunds and Check-in",
     description:
-      "Chauffeured car rental in Lahore: Civic, Corolla, Prado, Land Cruiser, Coaster and luxury cars including Rolls-Royce and Bentley. Daily rates with driver.",
+      "How to book a Yolu Stay apartment in Lahore: 50% advance, 100% refund 24 hours or more before check-in, and CNIC or passport only at check-in.",
   },
   {
-    key: "security",
-    path: "/security",
-    label: "Security",
-    note: "Armed guards, bouncers and close protection.",
-    title: "Private armed security & bouncers in Lahore",
+    key: "faq",
+    path: "/faq",
+    label: "FAQ",
+    note: "Every guest question in one place. The answers live in src/data/faqs.ts.",
+    title: "Questions About Booking an Apartment in Lahore",
     description:
-      "Licensed armed guards, event bouncers and close protection details in Lahore. Trained, vetted personnel with modern equipment, quoted on WhatsApp.",
+      "Straight answers on advance payment, refunds, ID, nikah nama, privacy, monthly stays and parking at Yolu Stay apartments in Lahore.",
   },
   {
     key: "blog",
@@ -164,16 +164,16 @@ export const sitePages: SitePage[] = [
     path: "/contact",
     label: "Contact",
     note: "Where the WhatsApp shortcuts live.",
-    title: "Contact Us | Lahore",
+    title: "Contact Us to Book an Apartment in Lahore",
     description:
-      "Message Yolu Stay on WhatsApp to book an apartment, a car with driver, or private security in Lahore.",
+      "Message Yolu Stay on WhatsApp to book a private serviced apartment in Lahore by the night or the month.",
   },
   {
     key: "about",
     path: "/about",
     label: "About",
     note: "Business identity and the disclaimer that we're an independent operator, not the developer, of any building we list — added for both visitor trust and Google Ads policy review.",
-    title: "About Us",
+    title: "About Us: Independent Apartment Rentals, Lahore",
     description:
       "Yolu Stay is an independent apartment management and booking service in Lahore, not a developer, not a real estate portal, and not affiliated with either.",
   },

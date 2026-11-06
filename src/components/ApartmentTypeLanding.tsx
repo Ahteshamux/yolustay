@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import ApartmentCard from "@/components/ApartmentCard";
+import BuildingLink from "@/components/BuildingLink";
+import ShowMore from "@/components/ShowMore";
 import FaqList from "@/components/FaqList";
 import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
@@ -67,97 +69,104 @@ export default function ApartmentTypeLanding({
     <>
       <PageHeader title={title} subtitle={subtitle} />
 
-      <section className="section py-12">
-        <div className="grid gap-8 sm:grid-cols-3">
-          <div>
-            <p className="text-3xl font-extrabold tracking-tight">{units.length}</p>
-            <p className="mt-1.5 text-sm text-ink/60">{statLabel}</p>
-          </div>
-          <div>
-            <p className="text-3xl font-extrabold tracking-tight">{buildingCount}</p>
-            <p className="mt-1.5 text-sm text-ink/60">buildings to choose from</p>
-          </div>
-          <div>
-            <p className="text-3xl font-extrabold tracking-tight">
-              PKR {cheapest.toLocaleString()}
-            </p>
-            <p className="mt-1.5 text-sm text-ink/60">is the lowest nightly rate in this range.</p>
-          </div>
-        </div>
+      <section className="section pb-2 pt-5 sm:pt-8">
+        <dl className="grid gap-1.5 sm:grid-cols-3 sm:gap-8">
+          {[
+            { value: `${units.length}`, label: statLabel },
+            { value: `${buildingCount}`, label: buildingCount === 1 ? "building to choose from" : "buildings to choose from" },
+            { value: `PKR ${cheapest.toLocaleString()}`, label: "lowest nightly rate here" },
+          ].map((stat) => (
+            <div key={stat.label} className="flex items-baseline gap-2 sm:block">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="text-base font-semibold text-ink sm:text-3xl sm:tracking-tight">{stat.value}</dd>
+              <dd className="text-[15px] text-ink/60 sm:mt-1 sm:text-sm">{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
+      {/* On a phone the apartments come first: most visitors arrive from an ad to see what is available. */}
+      <div className="flex flex-col">
         {intro && (
-          <div className="mt-10 max-w-3xl space-y-4 text-sm leading-relaxed text-ink/70">
-            {intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+          <section className="section pb-10 pt-8 sm:pb-12">
+            <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink/70">
+              {intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <WhatsAppButton
+              message={`Hi ${site.name}! I'm looking at ${title.toLowerCase()} — can you tell me what's available?`}
+              className="mt-6"
+            >
+              Check availability
+            </WhatsAppButton>
+          </section>
         )}
 
-        <WhatsAppButton
-          message={`Hi ${site.name}! I'm looking at ${title.toLowerCase()} — can you tell me what's available?`}
-          className="mt-7"
-        >
-          Check availability
-        </WhatsAppButton>
-      </section>
+        {!intro && (
+          <section className="section pt-6">
+            <WhatsAppButton
+              message={`Hi ${site.name}! I'm looking at ${title.toLowerCase()} — can you tell me what's available?`}
+            >
+              Check availability
+            </WhatsAppButton>
+          </section>
+        )}
 
-      {buildings && buildings.length > 0 && (
-        <section className="section pb-14">
-          <h2 className="mb-6 text-2xl font-extrabold tracking-tight">
-            {buildings.length === 1 ? "The building" : `The ${buildings.length} buildings`}
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {buildings.map((b) => {
-              const inBuilding = units.filter((u) => u.buildingSlug === b.slug);
-              const from = Math.min(...inBuilding.map((u) => u.pricePkr));
-              return (
-                <Link
-                  key={b.slug}
-                  href={`/buildings/${b.slug}`}
-                  className="rounded-card border border-line/15 bg-white p-5 transition hover:-translate-y-0.5 hover:border-line/30 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.18)]"
-                >
-                  <p className="text-base font-bold">{b.name}</p>
-                  <p className="mt-1 text-xs text-ink/55">{b.area}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/70">{b.blurb}</p>
-                  <p className="mt-3 text-sm font-semibold">
-                    {inBuilding.length} {inBuilding.length === 1 ? "apartment" : "apartments"} · from PKR{" "}
-                    {from.toLocaleString()}
-                  </p>
-                </Link>
-              );
-            })}
+        {buildings && buildings.length > 0 && (
+          <section className="section pb-10 sm:pb-14">
+            <h2 className="mb-5 text-2xl font-semibold tracking-tight">
+              {buildings.length === 1 ? "The building" : `The ${buildings.length} buildings`}
+            </h2>
+            <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 sm:gap-y-5 lg:grid-cols-3">
+              {buildings.map((b) => {
+                const inBuilding = units.filter((u) => u.buildingSlug === b.slug);
+                const from = Math.min(...inBuilding.map((u) => u.pricePkr));
+                return (
+                  <BuildingLink
+                    key={b.slug}
+                    building={b}
+                    detail={`${inBuilding.length} ${inBuilding.length === 1 ? "apartment" : "apartments"}, from PKR ${from.toLocaleString()}`}
+                  />
+                );
+              })}
+            </div>
+            {notice && <div className="mt-5 max-w-3xl">{notice}</div>}
+          </section>
+        )}
+
+        <section className="section pb-10 pt-6 max-sm:order-first sm:pb-16 sm:pt-0">
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              {listHeading ?? `All ${units.length} listed`}
+            </h2>
+            <Link href="/apartments" className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold underline underline-offset-4 hover:text-ink/70">
+              Show all
+            </Link>
           </div>
-          {notice && <div className="mt-5 max-w-3xl">{notice}</div>}
+          {cards.length > 0 ? (
+            <ShowMore
+              initial={4}
+              label={`Show all ${cards.length} apartments`}
+              className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
+            >
+              {cards.map((a) => (
+                <ApartmentCard key={a.slug} apartment={a} building={buildingMap[a.buildingSlug]} />
+              ))}
+            </ShowMore>
+          ) : (
+            <div className="rounded-2xl bg-cool py-16 text-center">
+              <p className="text-base font-semibold">Nothing listed here right now</p>
+              <p className="mt-2 text-sm text-ink/60">Message us. We often have units before they go on the site.</p>
+            </div>
+          )}
         </section>
-      )}
-
-      <section className="section pb-16">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="text-2xl font-extrabold tracking-tight">
-            {listHeading ?? `All ${units.length} listed`}
-          </h2>
-          <Link href="/apartments" className="shrink-0 text-sm font-semibold text-brand hover:underline">
-            See every apartment →
-          </Link>
-        </div>
-        {cards.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {cards.map((a) => (
-              <ApartmentCard key={a.slug} apartment={a} building={buildingMap[a.buildingSlug]} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-card border border-dashed border-line/30 py-16 text-center">
-            <p className="text-base font-semibold">Nothing listed here right now</p>
-            <p className="mt-2 text-sm text-ink/60">Message us. We often have units before they go on the site.</p>
-          </div>
-        )}
-      </section>
+      </div>
 
       {landingGuideSlugs[path] && <StayPlanningGuides slugs={landingGuideSlugs[path]} />}
 
-      <section className="section pb-16">
-        <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Common questions</h2>
+      <section className="section pb-6 sm:pb-16">
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Common questions</h2>
         <div className="max-w-3xl">
           <FaqList faqs={faqs} />
         </div>
