@@ -27,6 +27,7 @@ import {
 } from "@/lib/seo";
 import { slugsForPrerender } from "@/lib/prerender";
 import { BUSINESS_ID, site } from "@/data/site";
+import { ogBase } from "@/lib/pageMetadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -58,12 +59,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: `/apartments/${apartment.slug}` },
     openGraph: {
+      ...ogBase(`/apartments/${apartment.slug}`),
       title: resolveTitleMetadata(
         apartment,
         building ? `${apartment.name} | ${building.name}, Lahore` : `${apartment.name} | Lahore`,
       ),
       description,
-      images: apartment.images.slice(0, 1),
+      images: apartment.images.slice(0, 1).map((url) => ({
+        url,
+        alt: apartment.imageAlts?.[0] || apartment.name,
+      })),
     },
   };
 }

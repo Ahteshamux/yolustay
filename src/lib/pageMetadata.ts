@@ -46,7 +46,22 @@ export async function pageMetadata(
     // object rather than merging into it, so returning one at all drops the
     // root layout's default card, and every share of these pages went out
     // blank.
-    openGraph: { title, description, images: DEFAULT_OG_IMAGES, ...extra?.openGraph },
+    openGraph: { ...ogBase(path), title, description, images: DEFAULT_OG_IMAGES, ...extra?.openGraph },
+  };
+}
+
+/**
+ * The Open Graph fields every page needs. Next replaces the layout's openGraph
+ * object instead of merging into it, so any page that sets its own card has to
+ * repeat these or its link preview loses its type, address and site name.
+ * og:url is the page's canonical address.
+ */
+export function ogBase(path: string) {
+  return {
+    type: "website" as const,
+    url: path,
+    siteName: site.name,
+    locale: "en_PK",
   };
 }
 

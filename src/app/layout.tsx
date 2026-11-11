@@ -16,14 +16,6 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  keywords: [
-    "apartments in Lahore",
-    "serviced apartments DHA Lahore",
-    "Penta Square apartments",
-    "Gold Crest apartments",
-    "short stay Lahore",
-    "daily rental apartments Lahore",
-  ],
   openGraph: {
     type: "website",
     locale: "en_PK",

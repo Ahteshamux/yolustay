@@ -58,7 +58,7 @@ export const sitePages: SitePage[] = [
     note: "The nightly-stay landing page — targets 'daily'/'per night' searches, which nothing else on the site did before this.",
     title: "Daily Rental Apartments Lahore | from PKR 9,500",
     description:
-      "Furnished apartments in Lahore by the night. No lease, no agent, no deposit on standard stays. Studios to 3-bed across DHA, Gulberg and Johar Town.",
+      "Short stay apartments in Lahore, booked by the night. Furnished, no lease, no agent, no deposit on standard stays. Studios to 3-bed in DHA, Gulberg, Johar Town.",
   },
   {
     key: "area-dha",
@@ -74,7 +74,7 @@ export const sitePages: SitePage[] = [
     path: "/apartments-in-gulberg-lahore",
     label: "Area: Gulberg",
     note: "Area page — Park House, Indigo and Zameen Aurum. Buildings and units come from the data.",
-    title: "Apartments for Rent in Gulberg Lahore",
+    title: "Furnished Apartments for Rent in Gulberg Lahore",
     description:
       "Furnished, serviced apartments in Gulberg, Lahore, minutes from Main Boulevard and Liberty Market. Studios and one-beds, by the night, on WhatsApp.",
   },
@@ -157,7 +157,7 @@ export const sitePages: SitePage[] = [
     note: "Where the WhatsApp shortcuts live.",
     title: "Contact Us to Book an Apartment in Lahore",
     description:
-      "Message Yolu Stay on WhatsApp to book a private serviced apartment in Lahore by the night.",
+      "Message Yolu Stay on WhatsApp to book a private serviced apartment in Lahore by the night. We reply within five minutes, any hour, with photos and prices.",
   },
   {
     key: "about",

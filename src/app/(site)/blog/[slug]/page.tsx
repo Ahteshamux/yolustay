@@ -10,7 +10,7 @@ import {
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { DEFAULT_OG_IMAGES } from "@/lib/pageMetadata";
+import { DEFAULT_OG_IMAGES, ogBase } from "@/lib/pageMetadata";
 import { countWord } from "@/lib/format";
 import { fillPostFigures } from "@/lib/postFigures";
 import { selectRelatedGuides } from "@/lib/internalLinking";
@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
+      ...ogBase(`/blog/${post.slug}`),
       type: "article",
       title: resolveTitleMetadata(post, defaults.title),
       description,

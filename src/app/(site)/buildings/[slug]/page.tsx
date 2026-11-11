@@ -15,6 +15,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import BuildingDisclaimer from "@/components/BuildingDisclaimer";
 import { buildingFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
+import { DEFAULT_OG_IMAGES, ogBase } from "@/lib/pageMetadata";
 import StayPlanningGuides from "@/components/StayPlanningGuides";
 import { buildingAreaLinks, guideSlugs } from "@/lib/internalLinking";
 import { slugsForPrerender } from "@/lib/prerender";
@@ -57,6 +58,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: resolveTitleMetadata(seo, defaults.title),
     description: resolveSeoDescription(seo, defaults.description),
     alternates: { canonical: `/buildings/${building.slug}` },
+    // Its own card. Without this the page inherited the homepage's title and
+    // address from the root layout, so every shared building link looked like
+    // a link to the homepage.
+    openGraph: {
+      ...ogBase(`/buildings/${building.slug}`),
+      title: resolveTitleMetadata(seo, defaults.title),
+      description: resolveSeoDescription(seo, defaults.description),
+      images: building.image
+        ? [{ url: building.image, alt: building.imageAlts?.[0] || `${building.name}, ${building.area}, Lahore` }]
+        : DEFAULT_OG_IMAGES,
+    },
     // Nothing to book means nothing worth ranking. The page still works for
     // anyone who has the link, and is indexable again once a unit goes live.
     ...(units.length === 0 && { robots: { index: false, follow: true } }),
