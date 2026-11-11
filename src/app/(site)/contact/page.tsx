@@ -6,6 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import FaqList from "@/components/FaqList";
 import { contactFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 /**
  * The words live in src/data/pages.ts and can be overridden per page from
@@ -137,6 +138,7 @@ export default function ContactPage() {
         message={`Hi ${site.name}! I'd like to get in touch.`}
         cta="Message us"
       />
+      <BreadcrumbJsonLd name="Contact" path="/contact" />
     </>
   );
 }

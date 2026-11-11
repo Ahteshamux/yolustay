@@ -6,7 +6,11 @@ import { BUSINESS_ID, site } from "@/data/site";
 import { AREAS } from "@/lib/areas";
 
 /** Chrome for every public page. The admin section deliberately skips this. */
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   /*
    * The nightly range Google reads. It was written out by hand and had gone
    * stale — it claimed a floor of PKR 13,499 while the cheapest apartment on
@@ -38,52 +42,67 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LodgingBusiness",
-            "@id": BUSINESS_ID,
-            name: site.name,
-            description: site.description,
-            url: site.url,
-            telephone: `+${site.whatsapp}`,
-            email: site.email,
-            image: `${site.url}/og-image.jpg`,
-            priceRange,
-            checkinTime: "13:00",
-            checkoutTime: "11:59",
-            // City-level only. The business is run from a private residence
-            // with no walk-in office, so its Business Profile hides the
-            // address, and the schema should not publish what the profile
-            // hides — no street, and no map pin. The buildings guests
-            // actually go to carry their own location on their own pages.
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Lahore",
-              addressRegion: "Punjab",
-              addressCountry: "PK",
-            },
-            openingHoursSpecification: {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday",
-              ],
-              opens: "00:00",
-              closes: "23:59",
-            },
-            areaServed: Object.values(AREAS).map((area) => ({
-              "@type": "Place",
-              name: `${area.name}, Lahore`,
-              containedInPlace: { "@type": "City", name: "Lahore" },
-            })),
-            sameAs: [
-              site.socials.instagram,
-              site.socials.facebook,
-              site.google.profile,
-            ].filter((url) => url && !url.endsWith(".com/")),
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": `${site.url}/#website`,
+                name: site.name,
+                alternateName: "Yolustay",
+                url: site.url,
+                inLanguage: "en-PK",
+                publisher: { "@id": BUSINESS_ID },
+              },
+              {
+                "@type": "LodgingBusiness",
+                "@id": BUSINESS_ID,
+                name: site.name,
+                description: site.description,
+                url: site.url,
+                telephone: `+${site.whatsapp}`,
+                email: site.email,
+                image: `${site.url}/og-image.jpg`,
+                logo: `${site.url}/apple-icon.png`,
+                priceRange,
+                checkinTime: "13:00",
+                checkoutTime: "11:59",
+                // City-level only. The business is run from a private residence
+                // with no walk-in office, so its Business Profile hides the
+                // address, and the schema should not publish what the profile
+                // hides — no street, and no map pin. The buildings guests
+                // actually go to carry their own location on their own pages.
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Lahore",
+                  addressRegion: "Punjab",
+                  addressCountry: "PK",
+                },
+                openingHoursSpecification: {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                  ],
+                  opens: "00:00",
+                  closes: "23:59",
+                },
+                areaServed: Object.values(AREAS).map((area) => ({
+                  "@type": "Place",
+                  name: `${area.name}, Lahore`,
+                  containedInPlace: { "@type": "City", name: "Lahore" },
+                })),
+                sameAs: [
+                  site.socials.instagram,
+                  site.socials.facebook,
+                  site.google.profile,
+                  site.trustpilot.profile,
+                ].filter((url) => url && !url.endsWith(".com/")),
+              },
+            ],
           }),
         }}
       />

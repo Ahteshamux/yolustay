@@ -5,6 +5,7 @@ import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getCachedBuildingsWithInventory } from "@/db/cached";
 import { site } from "@/data/site";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/about");
@@ -103,6 +104,7 @@ export default async function AboutPage() {
         message={`Hi ${site.name}! I had a question after reading your About page.`}
         cta="Message us"
       />
+      <BreadcrumbJsonLd name="About" path="/about" />
     </>
   );
 }

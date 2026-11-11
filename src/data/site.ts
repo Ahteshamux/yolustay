@@ -53,6 +53,16 @@ export const site = {
     profile: "https://maps.google.com/?cid=13055212903874295850",
     review: "https://g.page/r/CSr4hXL3bi21EBM/review",
   },
+
+  /**
+   * Trustpilot business unit 6aeecdc50156593a34413c55. `review` opens the
+   * write-a-review form, the same thing the free Review Collector widget does,
+   * as a plain link so no Trustpilot script loads on every page.
+   */
+  trustpilot: {
+    profile: "https://www.trustpilot.com/review/yolustay.com",
+    review: "https://www.trustpilot.com/evaluate/yolustay.com",
+  },
 } as const;
 
 /** The business's node in structured data, so other graphs can refer to it by id. */

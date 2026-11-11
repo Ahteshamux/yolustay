@@ -8,6 +8,7 @@ import SmartImage from "@/components/SmartImage";
 import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import { site } from "@/data/site";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const revalidate = 60;
 
@@ -77,6 +78,7 @@ export default async function BuildingsPage() {
         message={`Hi ${site.name}! Which building would you recommend for my stay in Lahore?`}
         cta="Ask us on WhatsApp"
       />
+      <BreadcrumbJsonLd name="Buildings" path="/buildings" />
     </>
   );
 }

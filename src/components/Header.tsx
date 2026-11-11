@@ -177,7 +177,7 @@ export default function Header() {
               message={`Hi ${site.name}! I'd like to enquire about an apartment in Lahore.`}
               className="!hidden !px-4 !py-2.5 md:!inline-flex"
             >
-              Enquire
+              Book now
             </WhatsAppButton>
 
             <button

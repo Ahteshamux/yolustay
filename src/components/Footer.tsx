@@ -109,6 +109,16 @@ export default async function Footer() {
                 Review us on Google
               </a>
             </li>
+            <li>
+              <a
+                href={site.trustpilot.review}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-white/60 transition hover:text-brand-on-dark"
+              >
+                Review us on Trustpilot
+              </a>
+            </li>
             <FooterLink href="/how-booking-works">How booking works</FooterLink>
             <FooterLink href="/faq">Questions and answers</FooterLink>
             <FooterLink href="/blog">Lahore guides</FooterLink>

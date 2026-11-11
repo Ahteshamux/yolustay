@@ -7,6 +7,7 @@ import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
 import { getCachedPosts } from "@/db/cached";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const revalidate = 60;
 
@@ -91,6 +92,7 @@ export default async function BlogPage() {
         message={`Hi ${site.name}! I have a question about staying in Lahore.`}
         cta="Ask us on WhatsApp"
       />
+      <BreadcrumbJsonLd name="Blog" path="/blog" />
     </>
   );
 }

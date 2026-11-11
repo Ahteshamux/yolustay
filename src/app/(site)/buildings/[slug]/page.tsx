@@ -194,7 +194,7 @@ export default async function BuildingPage({ params }: Props) {
         message={`Hi ${site.name}! I'd like to book an apartment at ${building.name}, ${building.area}.`}
         label={building.name}
         sublabel={units.length ? `From PKR ${from.toLocaleString()} / night` : undefined}
-        cta="Enquire"
+        cta="Book now"
       />
 
       <script

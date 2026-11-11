@@ -26,7 +26,7 @@ import {
   resolveTitleMetadata,
 } from "@/lib/seo";
 import { slugsForPrerender } from "@/lib/prerender";
-import { site } from "@/data/site";
+import { BUSINESS_ID, site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -348,6 +348,20 @@ export default async function ApartmentPage({ params }: Props) {
                 "@id": `${site.url}/apartments/${apartment.slug}#accommodation`,
                 name: apartment.name,
                 description: apartment.description,
+                url: `${site.url}/apartments/${apartment.slug}`,
+                // The same photos the gallery shows. Uploads are absolute
+                // storage URLs; anything else is a placeholder, not a photo.
+                ...(apartment.images.some((src) => src.startsWith("http")) && {
+                  image: apartment.images.filter((src) => src.startsWith("http")).slice(0, 10),
+                }),
+                ...(apartment.amenities.length > 0 && {
+                  amenityFeature: apartment.amenities.map((name) => ({
+                    "@type": "LocationFeatureSpecification",
+                    name,
+                    value: true,
+                  })),
+                }),
+                offers: { "@id": `${site.url}/apartments/${apartment.slug}#offer` },
                 numberOfBedrooms: apartment.bedrooms,
                 numberOfBathroomsTotal: apartment.bathrooms,
                 occupancy: { "@type": "QuantitativeValue", maxValue: apartment.guests },
@@ -375,6 +389,7 @@ export default async function ApartmentPage({ params }: Props) {
               },
               {
                 "@type": "Offer",
+                "@id": `${site.url}/apartments/${apartment.slug}#offer`,
                 itemOffered: { "@id": `${site.url}/apartments/${apartment.slug}#accommodation` },
                 url: `${site.url}/apartments/${apartment.slug}`,
                 price: apartment.pricePkr,
@@ -396,12 +411,10 @@ export default async function ApartmentPage({ params }: Props) {
                     unitCode: "DAY",
                   },
                 },
-                seller: {
-                  "@type": "LodgingBusiness",
-                  name: site.name,
-                  url: site.url,
-                  telephone: site.phone,
-                },
+                // The business node is on every page (site layout); pointing
+                // at it keeps one Yolu Stay entity rather than a second,
+                // id-less copy inside each offer.
+                seller: { "@id": BUSINESS_ID },
               },
             ],
           }),

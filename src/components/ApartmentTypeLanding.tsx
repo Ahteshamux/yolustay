@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { photoLoadingFor } from "@/lib/photoLoading";
 import ApartmentCard from "@/components/ApartmentCard";
 import BuildingLink from "@/components/BuildingLink";
 import ShowMore from "@/components/ShowMore";
@@ -150,8 +151,13 @@ export default function ApartmentTypeLanding({
               label={`Show all ${cards.length} apartments`}
               className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
             >
-              {cards.map((a) => (
-                <ApartmentCard key={a.slug} apartment={a} building={buildingMap[a.buildingSlug]} />
+              {cards.map((a, index) => (
+                <ApartmentCard
+                  key={a.slug}
+                  apartment={a}
+                  building={buildingMap[a.buildingSlug]}
+                  photoLoading={photoLoadingFor(index)}
+                />
               ))}
             </ShowMore>
           ) : (

@@ -81,6 +81,9 @@ export default async function HomePage() {
               <ApartmentCard
                 apartment={apartment}
                 building={buildings.find((b) => b.slug === apartment.buildingSlug)}
+                // Below the hero: fetch the first row early, but leave high
+                // priority to the hero photo.
+                photoLoading={index < 3 ? "eager" : "lazy"}
               />
             </div>
           ))}
@@ -583,7 +586,7 @@ function FinalCta() {
         <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
           Tell us your dates. We’ll send you what’s free tonight
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white sm:text-base">
           No forms, no sign-ups, no waiting on email. One WhatsApp message and
           we’ll come back with photos, prices and availability.
         </p>

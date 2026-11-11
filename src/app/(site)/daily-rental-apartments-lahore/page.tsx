@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { getCachedApartments, getCachedBuildings, getCachedBuildingsWithInventory } from "@/db/cached";
+import { photoLoadingFor } from "@/lib/photoLoading";
 import ApartmentCard from "@/components/ApartmentCard";
 import BuildingLink from "@/components/BuildingLink";
 import ShowMore from "@/components/ShowMore";
@@ -123,8 +124,13 @@ export default async function DailyRentalPage() {
             label={`Show all ${cheapest.length} of the lowest rates`}
             className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
           >
-            {cheapest.map((a) => (
-              <ApartmentCard key={a.slug} apartment={a} building={buildingMap[a.buildingSlug]} />
+            {cheapest.map((a, index) => (
+              <ApartmentCard
+                key={a.slug}
+                apartment={a}
+                building={buildingMap[a.buildingSlug]}
+                photoLoading={photoLoadingFor(index)}
+              />
             ))}
           </ShowMore>
         </section>

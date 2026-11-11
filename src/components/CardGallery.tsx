@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import SmartImage from "./SmartImage";
+import type { PhotoLoading } from "@/lib/photoLoading";
 
 /**
  * Swipeable photos inside a listing card.
@@ -26,6 +27,7 @@ export default function CardGallery({
   alts = [],
   label,
   sizes,
+  firstPhoto = "lazy",
 }: {
   images: string[];
   alt: string;
@@ -33,6 +35,8 @@ export default function CardGallery({
   alts?: string[];
   label?: string;
   sizes?: string;
+  /** How the first photo loads. The others always wait until scrolled to. */
+  firstPhoto?: PhotoLoading;
 }) {
   const photos = images.length ? images.slice(0, MAX) : [""];
   const scroller = useRef<HTMLDivElement>(null);
@@ -62,8 +66,8 @@ export default function CardGallery({
               sizes={sizes}
               // Only the photo on show is worth fetching up front; the rest
               // arrive as they are scrolled to.
-              priority={false}
-              loading={i === 0 ? "eager" : "lazy"}
+              priority={i === 0 && firstPhoto === "priority"}
+              loading={i === 0 && firstPhoto !== "lazy" ? "eager" : "lazy"}
             />
           </div>
         ))}

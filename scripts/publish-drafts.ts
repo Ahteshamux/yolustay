@@ -49,6 +49,17 @@
  *   one-bed-in-park-house-4 (a forward of one-bed-in-park-house-2) and
  *   two-bed-room-in-zameen-opal (zameen-opal-2bhk-gallery).
  *
+ * 1 Nov 2026, three of the five drafts added on 23 and 31 Oct. Copy written
+ * from each unit's photos; the cover is now the best bedroom shot (PHOTO_ORDER).
+ * Sizes, until the owner gives each unit's own figure:
+ *   - Park House one-bed: 534, as our other Park House one-beds.
+ *   - Penta Square one-bed: 1,130, the middle published layout, as the Marble.
+ *   - Zameen Opal one-bed: 610, the most common of our Opal one-bed layouts.
+ *   Not published: zameen-aurum-one-bed (the same flat as 1bhk-zameen-aurum,
+ *   several frames identical; also held back on 22 Oct) and park-house-studio
+ *   (bathroom, kitchen and TV wall match studio-apartment-park-house-gulberg
+ *   almost frame for frame; the bed wall is lit pink instead of copper).
+ *
  * Prices are left exactly as entered.
  *
  *   npx tsx --env-file-if-exists=.env.local scripts/publish-drafts.ts          # dry run
@@ -298,6 +309,51 @@ const DRAFTS: Record<string, Partial<typeof apartments.$inferInsert> & { slug: s
     area: 534,
     amenities: ["Velvet sofa", "Dining nook for two", "Galley kitchen", "Induction hob", "Wall-mounted TV", ...STANDARD],
   },
+  "park-house-one-bed": {
+    slug: "park-house-silver-leaf-one-bed",
+    name: "Silver Leaf One Bed",
+    seoTitle: "Silver Leaf 1-Bed Flat in Park House, Gulberg",
+    seoH1: "Silver Leaf One Bed",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 534,
+    amenities: ["Separate bedroom", "Velvet sofa and armchair", "Black marble coffee table", "Arched floor mirror", "Kitchen with hob and chimney hood", ...STANDARD],
+  },
+  "penta-square-one-bed": {
+    slug: "penta-square-1bhk-terracotta",
+    name: "Penta Square 1BHK Terracotta",
+    seoTitle: "Terracotta 1-Bed Apartment in Penta Square, DHA Phase 5",
+    seoH1: "Penta Square 1BHK Terracotta",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 1130,
+    amenities: ["Separate bedroom", "Panelled walls", "Curved bouclé sofa", "Glass-fronted kitchen cupboards", "Ceramic hob", ...STANDARD],
+  },
+  "zameen-opal-one-bed": {
+    slug: "zameen-opal-1bhk-walnut",
+    name: "Zameen Opal 1BHK Walnut",
+    seoTitle: "Walnut 1-Bed Apartment in Zameen Opal, Johar Town Lahore",
+    seoH1: "Zameen Opal 1BHK Walnut",
+    bedrooms: 1,
+    bathrooms: 1,
+    guests: 2,
+    area: 610,
+    amenities: ["Separate bedroom", "L-shaped sofa", "Open kitchen with breakfast counter", "Microwave", "Fridge", "Glass shower", ...STANDARD],
+  },
+};
+
+/**
+ * draft slug → new photo order, as indexes into the uploaded images. The
+ * first one is the cover on the card and the page, so it is the best bedroom
+ * shot rather than whatever was uploaded first (often the kitchen or lobby).
+ * An index left out drops that photo.
+ */
+const PHOTO_ORDER: Record<string, number[]> = {
+  "park-house-one-bed": [2, 1, 4, 3, 6, 0], // 5 was a byte-identical copy of 3
+  "penta-square-one-bed": [6, 7, 5, 4, 2, 0, 3, 1],
+  "zameen-opal-one-bed": [7, 1, 4, 3, 6, 8, 2, 5, 0, 9],
 };
 
 async function main() {
@@ -322,16 +378,25 @@ async function main() {
     const copy = COPY[facts.slug];
     if (!copy) throw new Error(`no copy for ${facts.slug} in rewrite-apartment-copy.ts`);
 
-    const next = { ...facts, ...copy, published: true };
+    const order = PHOTO_ORDER[draftSlug];
+    if (order && (new Set(order).size !== order.length || order.some((i) => !row.images[i]))) {
+      throw new Error(`${draftSlug}: photo order doesn't match its ${row.images.length} images`);
+    }
+    const photos = order && {
+      images: order.map((i) => row.images[i]),
+      imageAlts: row.imageAlts.length ? order.map((i) => row.imageAlts[i] ?? "") : [],
+    };
+
+    const next = { ...facts, ...copy, ...photos, published: true };
     console.log(`\n${draftSlug} → /apartments/${facts.slug}`);
     for (const [field, to] of Object.entries(next)) {
       const from = row[field as keyof typeof row];
       if (JSON.stringify(from) !== JSON.stringify(to)) {
-        console.log(`  ${field}: ${JSON.stringify(from)} → ${JSON.stringify(to).slice(0, 120)}`);
+        console.log(`  ${field}: ${JSON.stringify(from).slice(0, 120)} → ${JSON.stringify(to).slice(0, 120)}`);
       }
     }
     const { images, imageAlts, ...previous } = row;
-    backup.push(previous);
+    backup.push(photos ? row : previous);
     updates.push(() =>
       db.update(apartments).set({ ...next, updatedAt: new Date() }).where(eq(apartments.id, row.id)),
     );

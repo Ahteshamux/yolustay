@@ -192,11 +192,11 @@ export function apartmentDetailFaqs(input: {
 export const studioApartmentsFaqs: Faq[] = [
   {
     q: "How much space does a studio apartment in Lahore actually have?",
-    a: "One open room with the bed, seating and kitchenette together, rather than a separate bedroom. Each listing states its own floor size, so check that rather than assuming, since studios vary from around 400 to 600 sqft across the buildings we have apartments in.",
+    a: "One open room with the bed, seating and kitchenette together, rather than a separate bedroom. Each listing states its own floor size, so check that rather than assuming, since studios vary from around 400 to 750 sq ft across the buildings we have apartments in.",
   },
   {
-    q: "Is a studio apartment enough for two people?",
-    a: "Yes, for a short stay. Most sleep 2. For anything past a couple of nights, a one-bedroom gives you a door between the bed and everything else, which is worth the price difference.",
+    q: "How many people can stay in a studio apartment?",
+    a: "Up to three in every studio. For anything past a couple of nights, a one-bedroom gives you a door between the bed and everything else, which is worth the price difference.",
   },
   {
     q: "Do studio apartments have a full kitchen?",
@@ -204,7 +204,7 @@ export const studioApartmentsFaqs: Faq[] = [
   },
   {
     q: "Which buildings have studio apartments?",
-    a: "Zameen Opal in Johar Town and Park House in Gulberg both have several; Gold Crest in DHA Phase 4 has one. Message us for the current list.",
+    a: "Zameen Opal in Johar Town and Park House in Gulberg both have several. In and around DHA there is one each at Gold Crest, Penta Square and Defence View Apartments (DVA). Message us for the current list.",
   },
   {
     q: "What's the cheapest studio apartment in Lahore with Yolu Stay?",
@@ -219,7 +219,7 @@ export const oneBedroomApartmentsFaqs: Faq[] = [
   },
   {
     q: "How many guests does a one-bedroom apartment sleep?",
-    a: "Most sleep 2 to 3, depending on the unit. Check the individual listing for the exact guest limit.",
+    a: "Up to three, or up to four in the one-bedrooms that have two bathrooms. Check the individual listing for the exact guest limit.",
   },
   {
     q: "Which area has the most one-bedroom apartments?",
@@ -238,7 +238,7 @@ export const oneBedroomApartmentsFaqs: Faq[] = [
 export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
   {
     q: "How many people can a 2 or 3-bedroom apartment sleep?",
-    a: "Typically 5 to 7 depending on the unit. Check the individual listing for the exact guest limit, since it varies by layout.",
+    a: "Two-bedrooms sleep up to 7 and three-bedrooms up to 9. Check the individual listing for the exact guest limit.",
   },
   {
     q: "Are 2 and 3-bedroom apartments good for families or groups?",
@@ -388,8 +388,8 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
         a: "One night. The same process applies whatever the length of your stay.",
       },
       {
-        q: "Is Yolu Stay part of Airbnb?",
-        a: "No. Yolu Stay is an independent business and is not connected to Airbnb. The stay is Airbnb-style, a whole private apartment rather than a hotel room, but you book directly with us.",
+        q: "Is Yolu Stay a hotel?",
+        a: "No. Yolu Stay is a home-grown short-term rental platform, started in Lahore. You get a whole private apartment rather than a hotel room, and you book directly with us.",
       },
     ],
   },

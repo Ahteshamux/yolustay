@@ -22,7 +22,7 @@ import {
   resolveSeoDescription,
   resolveTitleMetadata,
 } from "@/lib/seo";
-import { site } from "@/data/site";
+import { BUSINESS_ID, site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -197,13 +197,28 @@ export default async function BlogPostPage({ params }: Props) {
             "@type": "BlogPosting",
             headline: post.title,
             description: post.excerpt,
-            image: post.coverImage ? [post.coverImage] : undefined,
+            // Absolute, as Google requires; a post with no cover uses the
+            // same site card its link preview shows.
+            image: post.coverImage
+              ? [new URL(post.coverImage, site.url).toString()]
+              : DEFAULT_OG_IMAGES.map((img) => new URL(img.url, site.url).toString()),
             datePublished: post.publishedAt
               ? new Date(post.publishedAt).toISOString()
               : undefined,
             dateModified: new Date(post.updatedAt).toISOString(),
-            author: { "@type": "Organization", name: site.name },
-            publisher: { "@type": "Organization", name: site.name },
+            author: {
+              "@type": "Organization",
+              "@id": BUSINESS_ID,
+              name: site.name,
+              url: `${site.url}/about`,
+            },
+            publisher: {
+              "@type": "Organization",
+              "@id": BUSINESS_ID,
+              name: site.name,
+              url: site.url,
+              logo: { "@type": "ImageObject", url: `${site.url}/apple-icon.png` },
+            },
             mainEntityOfPage: `${site.url}/blog/${post.slug}`,
           }),
         }}

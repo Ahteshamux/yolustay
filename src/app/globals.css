@@ -56,9 +56,11 @@ body {
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
 }
 
+/* Dark text, not white: white on WhatsApp green is 1.98:1 and failed the
+   contrast check on every page. Ink on the same green is 9.9:1. */
 @utility btn-whatsapp {
   @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3
-         text-sm font-semibold text-white transition
+         text-sm font-semibold text-ink transition
          hover:bg-[#128C7E] active:scale-[0.98]
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] shadow-sm;
 }

@@ -428,7 +428,7 @@ Penta Square sits in DHA Phase 5, with the mall in a separate block and our apar
       "Gold-flecked wallpaper, a quilted headboard with brass inlays and a bay window: the compact Penta Square one-bed.",
     description: `Gold-flecked wallpaper runs through the whole flat and sets the look: a cream quilted headboard with thin brass inlays, gold lamps either side of the bed, a cream dressing table with a framed mirror, and an arched floor mirror by the window. The bedroom is a separate room with wood floors. The lounge has a grey velvet L-shaped sofa around a glass-and-gold coffee table, tucked into a bay window, and the speckled granite kitchen counter doubles as a breakfast bar for two. There is a ceramic hob, a water dispenser and a washing machine, and the bathroom has a vessel basin and a glass shower.
 
-At 797 sq ft it is the smaller of our two Penta Square one-bedrooms, sized for a couple or a solo guest rather than a family. Penta Square is in DHA Phase 5, with its own mall on the ground and second floors, so food and groceries do not need a car. The washing machine makes it a practical monthly rental in DHA; housekeeping is still daily, reception is staffed around the clock, and the generator keeps the AC on through load-shedding.`,
+At 797 sq ft it is the smallest of our Penta Square one-bedrooms, sized for a couple or a solo guest rather than a family. Penta Square is in DHA Phase 5, with its own mall on the ground and second floors, so food and groceries do not need a car. The washing machine makes it a practical monthly rental in DHA; housekeeping is still daily, reception is staffed around the clock, and the generator keeps the AC on through load-shedding.`,
   },
 
   "studio-penta-square": {
@@ -611,6 +611,39 @@ The sofa bed means a third person can stay without crowding the sitting room. Pa
 
 The dining nook makes it easy to eat in rather than order every meal. Park House is in Gulberg, minutes from Main Boulevard and Liberty Market and the restaurants around them, so it suits a short stay or a few weeks. Housekeeping comes daily, reception and security are staffed around the clock, and the generator takes over within about thirty seconds of a power cut.`,
   },
+
+  "park-house-silver-leaf-one-bed": {
+    seoFocusKeyword: "short term rental apartment gulberg lahore",
+    seoDescription:
+      "Short-term rental apartment in Gulberg, Lahore: a Park House one-bed with a lit silver-leaf wall, a green bouclé bed and a lounge window onto trees.",
+    summary:
+      "A lit strip of silver leaf beside the bed, a bottle-green bouclé headboard and a lounge window full of trees.",
+    description: `Silver leaf runs up the wall beside the bed and across the ceiling, lit from behind so it shimmers at night. The bed has a curved bottle-green bouclé headboard and charcoal bedding, with an arched floor mirror by the long taupe curtains. The lounge has a charcoal velvet sofa and armchair, a black marble coffee table with a dark globe and a black-and-white city skyline across one wall, and its tall window looks straight into the trees. The kitchen is one long beige counter with a flush black hob and a chimney hood. It is 534 sq ft, one bedroom and one bathroom, for two.
+
+Where our Stone Wall flat is charcoal throughout, this one brings in silver and green. Park House is in Gulberg, minutes from Main Boulevard and Liberty Market, and was built as studios and one-bedrooms only. As a short-term rental apartment in Lahore it covers the basics: daily housekeeping, reception and security around the clock, and a generator that keeps the AC on through load-shedding.`,
+  },
+
+  "penta-square-1bhk-terracotta": {
+    seoFocusKeyword: "1 bedroom apartment in dha phase 5",
+    seoDescription:
+      "1 bedroom apartment in DHA Phase 5 at Penta Square: white panelled walls, a terracotta bouclé sofa and an oak kitchen. Daily or monthly, on WhatsApp.",
+    summary:
+      "Panelled white walls, a curved terracotta sofa and linen curtains floor to ceiling: the palest of our Penta Square one-beds.",
+    description: `Box mouldings panel every wall in white, and nearly everything else is cream or oak, so the colour comes from one piece: a curved terracotta bouclé sofa with round cream cushions. Linen curtains run floor to ceiling across the lounge window. The bedroom keeps the same palette, with a cream upholstered bed, white bedding and one rust cushion, and a vase of dried pampas. The kitchen has oak cabinets, a granite counter, a black glass hob and glass-fronted cupboards stacked with white cups. It is 1,130 sq ft, one bedroom and one bathroom, for two.
+
+Without the marble or dark wood of our other Penta Square one-beds, it is the light, quiet one. Penta Square is a complex in DHA Phase 5, with the mall in its own block, cafés on the ground floor and the Main Boulevard about two minutes away, and our apartments are on the upper residential floors, away from the mall traffic. As a 1 bedroom apartment in DHA Phase 5 it suits a weekend or a month, with daily housekeeping and WhatsApp replies within five minutes.`,
+  },
+
+  "zameen-opal-1bhk-walnut": {
+    seoFocusKeyword: "1 bedroom apartment in johar town lahore",
+    seoDescription:
+      "1 bedroom apartment in Johar Town, Lahore at Zameen Opal: wood floors, a chocolate L-shaped sofa, sketches of old Lahore and an open kitchen.",
+    summary:
+      "Wood floors, a chocolate L-shaped sofa and three ink sketches of old Lahore: the warm, brown Zameen Opal one-bed.",
+    description: `Three ink sketches of old Lahore, all domes, minarets and balconied houses, hang in dark frames above the sofa, and the lounge takes its browns from them: a chocolate L-shaped sofa, a round walnut coffee table and a walnut-slatted TV wall. The kitchen opens off it in white gloss, with a black granite breakfast counter, a hob, a microwave and a fridge. In the bedroom, a white channel-quilted bed sits under a tall fluted arch, with chocolate striped bedding and a bare bulb hanging low on each side. It is 610 sq ft, one bedroom and one bathroom.
+
+Most of our Zameen Opal flats are white tile; this one has wood-look floors throughout, which makes it the warmest of them. Zameen Opal is in Johar Town, handy for the Expo Centre and the hospitals along Khayaban-e-Firdousi, with Emporium Mall close by. With a real kitchen and a separate bedroom it works as a monthly rental as well as for a few nights. Housekeeping comes daily, and the generator takes over within about thirty seconds of a power cut.`,
+  },
 };
 
 /* ── Checks: the script refuses to write copy that breaks the skill's rules. ── */
@@ -630,6 +663,7 @@ export function check() {
     for (const [field, text] of Object.entries(c)) {
       const hit = text.match(BANNED);
       if (hit) problems.push(`${slug}: ${field} uses "${hit[0]}"`);
+      if (/[—–]| - /.test(text)) problems.push(`${slug}: ${field} has a long or spaced dash`);
     }
     for (const text of [c.summary, c.description]) {
       const o = opener(text);

@@ -2,12 +2,16 @@ import Link from "next/link";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
 import { bedroomLabel } from "@/lib/format";
 import CardGallery from "./CardGallery";
+import type { PhotoLoading } from "@/lib/photoLoading";
 
 export default function ApartmentCard({
   apartment,
   building,
+  photoLoading = "lazy",
 }: {
   apartment: ApartmentRow;
+  /** Pass `photoLoadingFor(index)` from a grid; cards below the fold stay lazy. */
+  photoLoading?: PhotoLoading;
   /** Passed in rather than looked up: this renders inside a client component. */
   building?: BuildingRow;
 }) {
@@ -25,7 +29,10 @@ export default function ApartmentCard({
           // same photos as the listing page, so it uses the same text.
           alts={apartment.imageAlts}
           label={apartment.name}
-          sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw"
+          // The grid is three columns of about 350px inside max-w-6xl, so a
+          // viewport-relative size asked desktops for a 640px photo.
+          sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 360px"
+          firstPhoto={photoLoading}
         />
         {apartment.badge && (
           <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">

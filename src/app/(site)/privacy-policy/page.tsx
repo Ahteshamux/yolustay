@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import PageHeader from "@/components/PageHeader";
 import { site } from "@/data/site";
 import { CookieSettingsLink } from "@/components/CookieConsent";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 /** Google's own page on what it does with data from sites using Analytics.
  * Linking it is how its terms ask sites to explain the processing. */
@@ -162,6 +163,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </section>
       </div>
+      <BreadcrumbJsonLd name="Privacy Policy" path="/privacy-policy" />
     </>
   );
 }

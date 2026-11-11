@@ -1,6 +1,7 @@
 "use client";
 
 import { startTransition, useEffect, useMemo, useState } from "react";
+import { photoLoadingFor } from "@/lib/photoLoading";
 import ApartmentCard from "./ApartmentCard";
 import ShowMore from "./ShowMore";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
@@ -303,10 +304,11 @@ export default function ApartmentFilters({
             label={`Show all ${results.length} apartments`}
             className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
           >
-            {results.map((apartment) => (
+            {results.map((apartment, index) => (
               <ApartmentCard
                 key={apartment.slug}
                 apartment={apartment}
+                photoLoading={photoLoadingFor(index)}
                 building={buildings.find((b) => b.slug === apartment.buildingSlug)}
               />
             ))}
