@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // get passed around, so the cover earns its keep here more than anywhere.
       // A post without a cover falls back to the site card: returning an
       // openGraph object here replaces the layout's, image included.
-      images: post.coverImage ? [post.coverImage] : DEFAULT_OG_IMAGES,
+      images: post.coverImage ? [{ url: post.coverImage, alt: post.imageAlts?.[0] || post.title }] : DEFAULT_OG_IMAGES,
     },
     twitter: {
       card: "summary_large_image",
