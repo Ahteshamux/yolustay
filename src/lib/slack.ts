@@ -139,3 +139,55 @@ export async function downloadSlackFile(file: SlackFile) {
     bytes: await res.arrayBuffer(),
   };
 }
+
+/*
+ * Invoices (/invoice). These need three more scopes than the apartment bot:
+ * commands (the slash command), im:write (to find the DM with the person)
+ * and files:write (to send the PDF).
+ */
+
+/** Opens a modal. Must happen within three seconds of the slash command. */
+export async function openView(triggerId: string, view: Record<string, unknown>) {
+  await slackApi("views.open", { trigger_id: triggerId, view });
+}
+
+/** The direct-message channel between the bot and one person. */
+async function dmChannel(userId: string) {
+  const res = await slackApi<{ channel: { id: string } }>("conversations.open", { users: userId });
+  return res.channel.id;
+}
+
+/** Posts a plain message to someone's DM with the bot. */
+export async function messageUser(userId: string, text: string) {
+  await slackApi("chat.postMessage", { channel: await dmChannel(userId), text });
+}
+
+/**
+ * Sends a file to someone's DM with the bot. Slack's upload is three steps:
+ * ask for an upload URL, send the bytes there, then share the file.
+ */
+export async function sendFileToUser(userId: string, fileName: string, bytes: Uint8Array, comment: string) {
+  const channel = await dmChannel(userId);
+
+  // This one takes form fields, not JSON.
+  const res = await fetch("https://slack.com/api/files.getUploadURLExternal", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.SLACK_BOT_TOKEN}` },
+    body: new URLSearchParams({ filename: fileName, length: String(bytes.byteLength) }),
+  });
+  const ticket = (await res.json()) as { ok: boolean; error?: string; upload_url: string; file_id: string };
+  if (!ticket.ok) throw new Error(`Slack files.getUploadURLExternal failed: ${ticket.error}`);
+
+  const upload = await fetch(ticket.upload_url, {
+    method: "POST",
+    headers: { "Content-Type": "application/pdf" },
+    body: new Blob([new Uint8Array(bytes)], { type: "application/pdf" }),
+  });
+  if (!upload.ok) throw new Error(`Slack file upload failed: HTTP ${upload.status}`);
+
+  await slackApi("files.completeUploadExternal", {
+    files: [{ id: ticket.file_id, title: fileName }],
+    channel_id: channel,
+    initial_comment: comment,
+  });
+}

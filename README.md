@@ -130,7 +130,7 @@ publish it.
        messages_tab_read_only_enabled: false
    oauth_config:
      scopes:
-       bot: [channels:history, groups:history, im:history, chat:write, files:read]
+       bot: [channels:history, groups:history, im:history, chat:write, files:read, commands, files:write, im:write]
    settings:
      event_subscriptions:
        request_url: https://yolustay.com/api/slack
@@ -156,6 +156,34 @@ publish it.
    Subscriptions* and press **Retry**.
 5. Create a channel such as `#new-apartments` and type `/invite @Yolu Apartments`.
    Or just DM the bot.
+
+### Invoices from Slack
+
+Type `/invoice` anywhere in the Slack workspace. A form opens for the guest,
+CNIC, building, apartment, dates, nightly rate and amount received. Press
+**Make PDF** and the bot sends the invoice to your DM with **Yolu Apartments**,
+on the same template as the earlier invoices.
+
+- Both dates filled: a stay invoice (nights x rate, received, balance due).
+- Both dates empty: a refundable token receipt, with dates "to be confirmed".
+- The terms box takes the advance and cancellation policy from
+  `src/data/policies.ts`, so invoices always match the website.
+
+Nothing is stored and no page on the website serves this; the PDF in Slack is
+the record. The same `SLACK_ALLOWED_USERS` list decides who can use it. To
+check the design without Slack, run `npm run invoice:preview`.
+
+**One-time setup** at <https://api.slack.com/apps/A0C9HKRBYCF>:
+
+1. *Slash Commands* → **Create New Command**: command `/invoice`, Request URL
+   `https://yolustay.com/api/slack/invoice`, short description "Make a guest
+   invoice PDF". Save.
+2. *Interactivity & Shortcuts* → switch **On**, Request URL
+   `https://yolustay.com/api/slack/invoice`. Save.
+3. *OAuth & Permissions* → *Bot Token Scopes* → add `files:write` and
+   `im:write` (`commands` is already added by step 1). Then **Reinstall to
+   Workspace** at the top of the page. If the Bot User OAuth Token changes,
+   paste the new one into `SLACK_BOT_TOKEN` in Hostinger and redeploy.
 
 **Blog** — the twenty planned posts are already loaded with their briefs
 (audience, keywords, key points) visible beside the editor. Write the body as
