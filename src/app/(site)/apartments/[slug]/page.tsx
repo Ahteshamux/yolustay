@@ -14,6 +14,8 @@ import ReadMore from "@/components/ReadMore";
 import ShowMore from "@/components/ShowMore";
 import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
+import { RefCode } from "@/components/WhatsAppRef";
+import { listingRefCode } from "@/lib/whatsappRef";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BuildingDisclaimer from "@/components/BuildingDisclaimer";
 import { apartmentDetailFaqs } from "@/data/faqs";
@@ -120,6 +122,7 @@ export default async function ApartmentPage({ params }: Props) {
 
   return (
     <>
+      <RefCode code={listingRefCode(building?.name, apartment.bedrooms)} />
       {/* Breadcrumb: the phone layout opens on the photo, and the schema below still carries it. */}
       <nav aria-label="Breadcrumb" className="section hidden pb-3 pt-6 sm:block lg:pb-0">
         <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted">

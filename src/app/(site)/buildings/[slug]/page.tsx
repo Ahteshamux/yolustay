@@ -11,6 +11,8 @@ import ShowMore from "@/components/ShowMore";
 import FaqList from "@/components/FaqList";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
+import { RefCode } from "@/components/WhatsAppRef";
+import { listingRefCode } from "@/lib/whatsappRef";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BuildingDisclaimer from "@/components/BuildingDisclaimer";
 import { buildingFaqs } from "@/data/faqs";
@@ -86,6 +88,7 @@ export default async function BuildingPage({ params }: Props) {
 
   return (
     <>
+      <RefCode code={listingRefCode(building.name)} />
       <section className="section pb-4 sm:pt-6">
         <nav aria-label="Breadcrumb" className="mb-4 hidden items-center gap-1.5 text-xs text-muted sm:flex">
           <Link href="/" className="hover:text-ink">Home</Link>

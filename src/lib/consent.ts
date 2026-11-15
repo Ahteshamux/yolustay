@@ -44,6 +44,12 @@ export function saveConsent(choice: ConsentChoice) {
     // Private mode: the choice still applies to this page view.
   }
   window.gtag?.("consent", "update", consentState(choice));
+  clarityConsent(choice);
+}
+
+/** Microsoft Clarity's own consent call. Does nothing when Clarity is off. */
+export function clarityConsent(choice: ConsentChoice) {
+  window.clarity?.("consentv2", { ad_Storage: choice, analytics_Storage: choice });
 }
 
 export function consentState(choice: ConsentChoice) {

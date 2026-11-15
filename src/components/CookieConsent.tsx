@@ -52,8 +52,9 @@ export default function CookieConsent() {
       className="fixed inset-x-4 bottom-28 z-50 mx-auto max-w-lg rounded-card border border-line/15 bg-white p-5 shadow-xl md:bottom-6"
     >
       <p className="text-sm leading-relaxed text-ink/80">
-        Allow Google Analytics cookies? They show us which pages and ads help guests find us,
-        and never hold your name or number.{" "}
+        Allow analytics cookies from Google and Microsoft Clarity? They show us which pages and
+        ads help guests find us and where the site is hard to use, and never hold your name or
+        number.{" "}
         <Link href="/privacy-policy#cookies" className="font-semibold text-ink underline">
           Privacy policy
         </Link>

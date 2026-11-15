@@ -58,6 +58,11 @@ export default function PrivacyPolicyPage() {
               to us.
             </li>
             <li>
+              <strong>How pages are used</strong>: Microsoft Clarity records how visitors scroll,
+              tap and move through our pages, shown to us as heatmaps and anonymous replays, so we
+              can see where the site is hard to use. It does not capture anything you type.
+            </li>
+            <li>
               <strong>Advertising data</strong>: we advertise on Google, and our Google
               Analytics account is linked to our Google Ads account. If you arrive from one of
               our ads, Google records which ad and keyword led to your visit and whether you went
@@ -95,6 +100,13 @@ export default function PrivacyPolicyPage() {
               .
             </li>
             <li><strong>Google Ads</strong>: ad performance measurement, through the linked Analytics account.</li>
+            <li>
+              <strong>Microsoft Clarity</strong>: heatmaps and visit replays. See the{" "}
+              <a href="https://privacy.microsoft.com/privacystatement" className="font-semibold hover:underline" target="_blank" rel="noopener noreferrer">
+                Microsoft Privacy Statement
+              </a>
+              .
+            </li>
             <li><strong>WhatsApp Business</strong>: booking conversations, governed by WhatsApp/Meta&apos;s own privacy policy.</li>
             <li><strong>Hotel Eye (Punjab Police)</strong>: legally mandated guest registration.</li>
           </ul>
@@ -103,9 +115,9 @@ export default function PrivacyPolicyPage() {
         <section id="cookies" className="scroll-mt-24">
           <h2 className="text-xl font-semibold text-ink">5. Cookies</h2>
           <p className="mt-3">
-            This site uses cookies set by Google Analytics to measure traffic and ad performance.
-            They hold a random identifier for your browser, not your name or contact details. We
-            set no other cookies.
+            This site uses cookies set by Google Analytics and Microsoft Clarity to measure traffic,
+            ad performance and how pages are used. They hold a random identifier for your browser,
+            not your name or contact details. We set no other cookies.
           </p>
           <p className="mt-3">
             <strong>Visitors in the European Economic Area, the UK and Switzerland:</strong> these
