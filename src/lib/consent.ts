@@ -24,6 +24,7 @@ export const CONSENT_REGIONS = [
 export const CONSENT_KEY = "yolu_consent";
 /** Fired by the footer's "Cookie settings" link to reopen the banner. */
 export const OPEN_CONSENT_EVENT = "yolu:cookie-settings";
+export const CONSENT_CHANGED_EVENT = "yolu:consent-changed";
 
 export type ConsentChoice = "granted" | "denied";
 
@@ -45,6 +46,7 @@ export function saveConsent(choice: ConsentChoice) {
   }
   window.gtag?.("consent", "update", consentState(choice));
   clarityConsent(choice);
+  window.dispatchEvent(new CustomEvent(CONSENT_CHANGED_EVENT, { detail: choice }));
 }
 
 /** Microsoft Clarity's own consent call. Does nothing when Clarity is off. */

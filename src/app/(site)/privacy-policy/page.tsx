@@ -100,6 +100,7 @@ export default function PrivacyPolicyPage() {
               .
             </li>
             <li><strong>Google Ads</strong>: ad performance measurement, through the linked Analytics account.</li>
+            <li><strong>OpenAI Ads</strong>: measures WhatsApp and phone-button clicks to understand results from ChatGPT ads. Button clicks do not confirm a booking. See the <a href="https://openai.com/policies/privacy-policy/" className="font-semibold hover:underline" target="_blank" rel="noopener noreferrer">OpenAI Privacy Policy</a>.</li>
             <li>
               <strong>Microsoft Clarity</strong>: heatmaps and visit replays. See the{" "}
               <a href="https://privacy.microsoft.com/privacystatement" className="font-semibold hover:underline" target="_blank" rel="noopener noreferrer">
@@ -115,7 +116,7 @@ export default function PrivacyPolicyPage() {
         <section id="cookies" className="scroll-mt-24">
           <h2 className="text-xl font-semibold text-ink">5. Cookies</h2>
           <p className="mt-3">
-            This site uses cookies set by Google Analytics and Microsoft Clarity to measure traffic,
+            This site uses cookies set by Google Analytics, Microsoft Clarity and OpenAI to measure traffic,
             ad performance and how pages are used. They hold a random identifier for your browser,
             not your name or contact details. We set no other cookies.
           </p>

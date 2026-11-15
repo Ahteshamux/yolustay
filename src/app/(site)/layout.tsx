@@ -1,6 +1,7 @@
 import { getCachedApartments } from "@/db/cached";
 import Analytics from "@/components/Analytics";
 import Clarity from "@/components/Clarity";
+import OpenAIConversions from "@/components/OpenAIConversions";
 import WhatsAppRef from "@/components/WhatsAppRef";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -37,6 +38,7 @@ export default async function SiteLayout({
       </a>
       <Analytics />
       <Clarity />
+      <OpenAIConversions />
       <WhatsAppRef />
       <Header />
       <main id="main">{children}</main>
