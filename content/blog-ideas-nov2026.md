@@ -193,23 +193,41 @@ One post a week, 9am Pakistan time, scheduled by date in the row rather than by
 any timer. `getPublishedPosts` hides a published post until its `publishedAt`
 has passed, so a dated post appears on its own with nothing running anywhere.
 
+## Editorial steer, 24 November 2026
+
+The owner dropped the smog and load-shedding posts as deterrent topics: both
+market Lahore's problems to a reader who is still deciding whether to come at
+all. Drafts are kept in `content/posts/`, status back to `planned`.
+
+Apply the same test to everything below. A post that answers an objection from
+someone **already intending to book** is good. A post that raises a doubt in
+someone who has not yet decided to travel is not, however honest it is. That
+rules out idea 28 (what a tower sounds like) and softens idea 26 (the December
+problem), which should be reframed as a booking-window post rather than a
+scarcity warning.
+
+Where the honest information still matters, put it in the booking conversation
+or a guest FAQ, not on a page that ranks for someone researching the city.
+
 | Date | Post | State |
 |---|---|---|
 | 24 Nov 2026 | Where to put forty wedding guests in Lahore | live |
 | 24 Nov 2026 | DHA Phase 4, 5 or 6 | live |
-| 1 Dec 2026 | Lahore's smog season, honestly | written, queued |
-| 8 Dec 2026 | Load-shedding: what stays on | written, queued |
-| 15 Dec 2026 | Landing at Lahore airport at 3am | written, queued |
-| 22 Dec 2026 | B1 · Will Basant happen in 2027? | to write, moved earlier for indexing lead time |
-| 29 Dec 2026 | 26 · The December problem | to write |
-| 5 Jan 2027 | 25 · Booking for your parents | to write |
-| 12 Jan 2027 | 28 · What a tower sounds like | to write |
-| 19 Jan 2027 | 23 · Johar Town, Gulberg or DHA | to write |
-| on notification | B2 · Where to stay for Basant | written and held, publish within hours |
-| on notification | B3, B4 | written and held |
+| 1 Dec 2026 | Landing at Lahore airport at 3am | written, queued |
+| 8 Dec 2026 | 21 · What PKR 12,000 a night actually gets you | to write |
+| 15 Dec 2026 | 24 · Can I have visitors in a rental apartment? | to write |
+| 22 Dec 2026 | B1 · Will Basant happen in 2027? | to write, needs indexing lead time |
+| 29 Dec 2026 | 25 · Booking for your parents | to write |
+| 5 Jan 2027 | 23 · Johar Town, Gulberg or DHA | to write |
+| 12 Jan 2027 | 27 · A month in Lahore | to write |
+| on notification | B2 · Where to stay for Basant | write and hold, publish within hours |
+| on notification | B3, B4 | write and hold |
 
 B2 is the one that converts, so it should be finished and sitting in the queue
 before the notification, not started after it. The same is true of B3 and B4.
+
+Dropped, drafts retained: `lahore-smog-season-honest-guide`,
+`load-shedding-lahore-what-stays-on`.
 
 To add one: write the body, set `publishedAt` to the date, set `status` to
 `published`. Nothing else.

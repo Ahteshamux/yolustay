@@ -96,52 +96,6 @@ const UPDATES: Update[] = [
     publishedAt: at9am("2026-11-24"),
   },
   {
-    slug: "lahore-smog-season-honest-guide",
-    title: "Lahore's smog season, honestly",
-    file: "smog.html",
-    excerpt:
-      "What a Lahore winter is actually like: when smog peaks, which masks work, how it delays flights and trips the grid, and who should reconsider the trip.",
-    seoTitle: "Lahore Smog Season: An Honest Visitor's Guide",
-    seoDescription:
-      "What a Lahore winter is actually like: when smog peaks, which masks work, how it delays flights and trips the grid, and who should reconsider the trip.",
-    headKeyword: "Lahore smog season",
-    longTailKeywords: [
-      "visiting Lahore in winter smog",
-      "Lahore air quality November December",
-      "is it safe to travel to Lahore in winter",
-      "Lahore AQI winter travel",
-      "staying in Lahore during smog season",
-    ],
-    coverImage: "/images/blog/lahore-smog-season-honest-guide.webp",
-    imageAlts: [
-      "Apartment towers fading into thick grey winter smog over Lahore, with a pale sun barely visible",
-    ],
-    publishedAt: at9am("2026-12-01"),
-  },
-  {
-    slug: "load-shedding-lahore-what-stays-on",
-    title: "Load-shedding in Lahore: what stays on, and for how long",
-    file: "loadshedding.html",
-    excerpt:
-      "Lahore load-shedding changes month to month. The five questions to ask any building about backup power, and why the generator matters more than the area.",
-    seoTitle: "Load-Shedding in Lahore: What Stays On",
-    seoDescription:
-      "Lahore load-shedding changes month to month. The five questions to ask any building about backup power, and why the generator matters more than the area.",
-    headKeyword: "load shedding Lahore",
-    longTailKeywords: [
-      "Lahore load shedding schedule today",
-      "backup power apartment Lahore",
-      "generator UPS apartment Lahore",
-      "does load shedding affect DHA Lahore",
-      "electricity in Lahore for visitors",
-    ],
-    coverImage: "/images/blog/load-shedding-lahore-what-stays-on.webp",
-    imageAlts: [
-      "A warmly lamp-lit apartment living room at dusk with the city dark beyond the window",
-    ],
-    publishedAt: at9am("2026-12-08"),
-  },
-  {
     slug: "landing-at-lahore-airport-getting-to-dha",
     title: "Landing at Lahore airport at 3am and getting to DHA in one piece",
     file: "airport.html",
@@ -162,9 +116,19 @@ const UPDATES: Update[] = [
     imageAlts: [
       "An empty Lahore road at night seen through a car windscreen, lit by orange street lights",
     ],
-    publishedAt: at9am("2026-12-15"),
+    publishedAt: at9am("2026-12-01"),
   },
 ];
+
+/**
+ * Queued, then dropped by the owner on 24 Nov 2026 as deterrent topics: both
+ * market Lahore's problems to someone still deciding whether to come.
+ *
+ * They are set back to "planned", not deleted. The bodies stay in
+ * content/posts/ because the research behind them is done and the smog angle
+ * may be worth revisiting as a guest-facing FAQ rather than a blog post.
+ */
+const RETIRE = ["lahore-smog-season-honest-guide", "load-shedding-lahore-what-stays-on"];
 
 /** Cover art and alt text for posts that were already live. Blanks only. */
 const BACKFILL: Record<string, { coverImage?: string; imageAlts?: string[]; seoDescription?: string }> = {
@@ -272,6 +236,26 @@ async function main() {
           updatedAt: new Date(),
         })
         .where(eq(posts.slug, u.slug));
+    }
+  }
+
+  console.log("\nDropped");
+  for (const slug of RETIRE) {
+    const [row] = await db.select().from(posts).where(eq(posts.slug, slug)).limit(1);
+    if (!row) {
+      console.log(`  ! ${slug}: not found`);
+      continue;
+    }
+    if (row.status === "planned") {
+      console.log(`  ${slug}: already planned`);
+      continue;
+    }
+    console.log(`  ${slug}: ${row.status} -> planned`);
+    if (apply) {
+      await db
+        .update(posts)
+        .set({ status: "planned", updatedAt: new Date() })
+        .where(eq(posts.slug, slug));
     }
   }
 
