@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, lte, or } from "drizzle-orm";
 import { db } from "./index";
 import {
   adminUsers,
@@ -144,13 +144,32 @@ export async function deleteApartment(id: string) {
 
 /* ── Posts: public reads ──────────────────────────────────────────── */
 
+/**
+ * Posts the public may see.
+ *
+ * "Published" is two conditions, not one. The status flag says the post is
+ * finished; publishedAt says when it is due. A post dated in the future is
+ * finished but not yet due, so it stays invisible until its date passes and
+ * then appears on its own.
+ *
+ * That is what makes a publishing calendar possible without a cron job: the
+ * schedule lives in the row, so it survives deploys, restarts and anything
+ * running on anyone's laptop. A null date means "no embargo, show it", which
+ * keeps older rows that predate this behaving exactly as they did.
+ *
+ * The admin deliberately does not use this. getAllPosts below shows editors
+ * every row, scheduled ones included, which is the whole point of a queue.
+ */
+function publiclyVisible() {
+  return and(
+    eq(posts.status, "published"),
+    or(isNull(posts.publishedAt), lte(posts.publishedAt, new Date())),
+  );
+}
+
 export async function getPublishedPosts() {
   if (!process.env.DATABASE_URL) return [];
-  return db
-    .select()
-    .from(posts)
-    .where(eq(posts.status, "published"))
-    .orderBy(desc(posts.publishedAt));
+  return db.select().from(posts).where(publiclyVisible()).orderBy(desc(posts.publishedAt));
 }
 
 export async function getPostBySlug(slug: string) {
@@ -158,7 +177,7 @@ export async function getPostBySlug(slug: string) {
   const [row] = await db
     .select()
     .from(posts)
-    .where(and(eq(posts.slug, slug), eq(posts.status, "published")))
+    .where(and(eq(posts.slug, slug), publiclyVisible()))
     .limit(1);
   return row;
 }
