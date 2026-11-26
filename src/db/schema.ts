@@ -262,7 +262,134 @@ export const adminUsers = pgTable("admin_users", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * Guests we have invoiced, one row per email address.
+ *
+ * Keyed on the email rather than on a name or CNIC: names are typed by hand
+ * and arrive spelled three ways, while CNIC is optional and foreign guests
+ * do not have one. The email is the thing we actually send to, so it is the
+ * thing worth being unique.
+ *
+ * The consequence, which is deliberate: a guest invoiced without an email
+ * gets no row here. Their invoice is still recorded in `invoices` with a null
+ * customerId, so nothing is lost — they simply do not appear in the customer
+ * list until an invoice is sent to an address.
+ */
+export const customers = pgTable("customers", {
+  id: uuid("id").primaryKey().defaultRandom(),
+
+  /** Lowercased and trimmed before it is stored, so one guest is one row. */
+  email: text("email").notNull().unique(),
+
+  /** As last typed on an invoice. The newest spelling wins. */
+  name: text("name").notNull(),
+
+  phone: text("phone"),
+
+  /*
+   * No CNIC here, deliberately.
+   *
+   * It stays on the invoice row, where it is part of the financial and legal
+   * trail. The privacy policy promises ID documents are used for nothing
+   * beyond the Hotel Eye guest registration, and this is the table a
+   * marketing export reads, so a national ID number has no business in it.
+   */
+
+  /**
+   * Whether this guest agreed to hear from us about anything other than their
+   * own booking, which is what an advertising list needs.
+   *
+   * Off until somebody actually says yes. It is not implied by having booked:
+   * the email was given to receive an invoice, and Google Customer Match puts
+   * the burden of having disclosed the ads use on the advertiser, not on
+   * Google. An export reads this column, so an unanswered guest is simply
+   * never uploaded.
+   */
+  marketingConsent: boolean("marketing_consent").notNull().default(false),
+  /** When they agreed, which is the part that has to be evidenced later. */
+  consentAt: timestamp("consent_at", { withTimezone: true }),
+  /** How they agreed, e.g. "WhatsApp 2026-12-02" or "asked at check-in". */
+  consentSource: text("consent_source"),
+
+  /** Free text for the owner. Never rendered on the website. */
+  notes: text("notes").notNull().default(""),
+
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * Every invoice the Slack command has produced, whether or not it was
+ * emailed. Until now the PDF in Slack was the only record, which meant no
+ * way to answer "what did we charge this guest in March".
+ *
+ * Money is stored in whole rupees as integers. Invoices are PKR only and
+ * rounded to the rupee when drawn, so a float would add drift without
+ * adding precision.
+ *
+ * Dates are kept as YYYY-MM-DD text, matching src/lib/invoice/model.ts: a
+ * check-in is a calendar day, and a timestamp would shift it across zones.
+ */
+export const invoices = pgTable("invoices", {
+  id: uuid("id").primaryKey().defaultRandom(),
+
+  /**
+   * The number printed on the PDF, e.g. "YS-1127-MAK". Not unique: it is
+   * built from the date and the guest's initials, so invoicing the same
+   * guest twice in one day repeats it. The id is the identity.
+   */
+  invoiceNo: text("invoice_no").notNull(),
+
+  /** "stay" when both dates are known, "token" for a refundable token. */
+  kind: text("kind").notNull(),
+
+  /** Null when the invoice was made without an email address. */
+  customerId: uuid("customer_id").references(() => customers.id, {
+    onDelete: "set null",
+  }),
+
+  /** Copied, not joined: what the PDF said, even if the customer is renamed. */
+  guestName: text("guest_name").notNull(),
+  email: text("email"),
+  cnic: text("cnic"),
+  building: text("building").notNull(),
+  unitType: text("unit_type").notNull(),
+
+  checkInDate: text("check_in_date"),
+  checkOutDate: text("check_out_date"),
+  /** Null on a token receipt, where the dates are not fixed yet. */
+  nights: integer("nights"),
+
+  nightlyRate: integer("nightly_rate").notNull(),
+  /** Null on a token receipt: the total depends on dates nobody has set. */
+  totalAmount: integer("total_amount"),
+  received: integer("received").notNull().default(0),
+  balance: integer("balance"),
+
+  /** "not_sent" when no address was given, else "sent" or "failed". */
+  emailStatus: text("email_status").notNull().default("not_sent"),
+  /** The transport's complaint, kept so a failure can be diagnosed later. */
+  emailError: text("email_error"),
+  emailedAt: timestamp("emailed_at", { withTimezone: true }),
+
+  /** Slack member ID of whoever ran /invoice, for "who sent this". */
+  createdBySlackUser: text("created_by_slack_user"),
+
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  check("invoices_kind", sql`${t.kind} in ('stay', 'token')`),
+  check(
+    "invoices_email_status",
+    sql`${t.emailStatus} in ('not_sent', 'sent', 'failed')`,
+  ),
+]);
+
 export type AdminUserRow = typeof adminUsers.$inferSelect;
+export type CustomerRow = typeof customers.$inferSelect;
+export type NewCustomerRow = typeof customers.$inferInsert;
+export type InvoiceRow = typeof invoices.$inferSelect;
+export type NewInvoiceRow = typeof invoices.$inferInsert;
 export type PageSeoRow = typeof pageSeo.$inferSelect;
 export type NewPageSeoRow = typeof pageSeo.$inferInsert;
 export type BuildingRow = typeof buildings.$inferSelect;

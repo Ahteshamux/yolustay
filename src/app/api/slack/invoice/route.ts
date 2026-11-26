@@ -1,5 +1,11 @@
 import { after, NextResponse } from "next/server";
-import { getBuildings } from "@/db/queries";
+import {
+  getBuildings,
+  recordInvoice,
+  setInvoiceEmailResult,
+  upsertCustomer,
+} from "@/db/queries";
+import { isEmailConfigured, sendInvoiceEmail } from "@/lib/invoice/email";
 import { buildInvoice, rs, validate, type InvoiceInput } from "@/lib/invoice/model";
 import { renderInvoicePdf } from "@/lib/invoice/pdf";
 import { messageUser, openView, sendFileToUser, verifySlackSignature } from "@/lib/slack";
@@ -8,9 +14,14 @@ import { messageUser, openView, sendFileToUser, verifySlackSignature } from "@/l
  * Slack → invoice PDF.
  *
  * Typing /invoice in Slack opens a form (guest, apartment, dates, rate,
- * amount received). On submit the PDF is drawn on the server and the bot
- * sends it to the person's DM. Nothing is saved: the PDF in Slack is the
- * record. Leaving both dates empty makes a refundable token receipt.
+ * amount received, and optionally the guest's email). On submit the PDF is
+ * drawn on the server and the bot sends it to the person's DM. Leaving both
+ * dates empty makes a refundable token receipt.
+ *
+ * Every invoice is recorded in the `invoices` table, and an invoice with an
+ * email is also emailed to the guest and files the guest in `customers`.
+ * The Slack DM is still sent either way: it is the copy the sender keeps,
+ * and it is what reports a failed email.
  *
  * This one URL is both the slash command's Request URL and the app's
  * Interactivity Request URL: Slack posts form fields for the command and a
@@ -90,6 +101,19 @@ async function invoiceForm() {
     blocks: [
       input("guest", "Guest name", { type: "plain_text_input", placeholder: text("Muhammad Ali Khan") }),
       input("cnic", "CNIC", { type: "plain_text_input", placeholder: text("35201-1234567-1") }, { optional: true }),
+      input(
+        "email",
+        "Guest email",
+        { type: "email_text_input", placeholder: text("guest@example.com") },
+        {
+          optional: true,
+          hint: text(
+            isEmailConfigured()
+              ? "The invoice is emailed to the guest and they are added to the customer list. Leave empty to only get the PDF here."
+              : "Email sending is not set up yet, so this is saved but nothing is sent.",
+          ),
+        },
+      ),
       names.length
         ? input("building", "Building", { type: "static_select", options: names.map(option) })
         : input("building", "Building", { type: "plain_text_input", placeholder: text("Gold Crest") }),
@@ -142,6 +166,7 @@ function readForm(values: Submission["view"]["state"]["values"]): InvoiceInput {
   return {
     guestName: str("guest"),
     cnic: str("cnic") || undefined,
+    customerEmail: str("email") || undefined,
     building: str("building"),
     unitType: str("unit") || "1 Bedroom",
     checkInDate: get("checkin").selected_date ?? undefined,
@@ -169,25 +194,121 @@ async function handleInteraction(payload: Submission) {
     return NextResponse.json({ response_action: "errors", errors });
   }
 
-  // Close the form now; drawing and uploading run after the reply, because
-  // Slack gives up on a submission that takes more than three seconds.
-  after(async () => {
-    try {
-      const invoice = buildInvoice(data);
-      const pdf = await renderInvoicePdf(invoice);
-      const balance = invoice.kind === "token" ? `token ${rs(data.received)} received` : `balance ${invoice.balance.value}`;
-      await sendFileToUser(
-        userId,
-        invoice.fileName,
-        pdf,
-        `Invoice *${invoice.invoiceNo}* for ${invoice.guestName}: ${invoice.line.title}, ${balance}.`,
-      );
-    } catch (error) {
-      console.error("Invoice failed", error);
-      await messageUser(userId, `The invoice couldn't be made: ${(error as Error).message}`).catch((e) =>
-        console.error("Invoice failed and could not say so", e),
-      );
-    }
-  });
+  // Close the form now; drawing, emailing and saving run after the reply,
+  // because Slack gives up on a submission that takes more than three seconds.
+  after(() => deliver(userId, data));
   return NextResponse.json({ response_action: "clear" });
+}
+
+/**
+ * Draws the invoice, emails it if there is an address, records it, and
+ * reports back in Slack.
+ *
+ * The order is deliberate. The PDF in the sender's DM is the thing that must
+ * survive, because it is what gets forwarded by hand when anything else here
+ * breaks. So the database and the mail server are each allowed to fail
+ * without taking the Slack upload down with them, and each failure is named
+ * in the DM rather than only in a server log nobody reads.
+ */
+/**
+ * Lowercases the first letter only, so a sentence of its own reads correctly
+ * when it is spliced mid sentence. "Emailed to x" stays "emailed to x", while
+ * "Could NOT be emailed" keeps its shouting.
+ */
+const lower = (sentence: string) => sentence.charAt(0).toLowerCase() + sentence.slice(1);
+
+async function deliver(userId: string, data: InvoiceInput) {
+  let invoice;
+  let pdf;
+  try {
+    invoice = buildInvoice(data);
+    pdf = await renderInvoicePdf(invoice);
+  } catch (error) {
+    console.error("Invoice failed to render", error);
+    await messageUser(userId, `The invoice couldn't be made: ${(error as Error).message}`).catch((e) =>
+      console.error("Invoice failed and could not say so", e),
+    );
+    return;
+  }
+
+  const email = data.customerEmail?.trim();
+  const { amounts } = invoice;
+
+  // Saved before the email is attempted, so a send that fails still leaves a
+  // row to explain why, and the guest is on the customer list either way.
+  let invoiceId: string | undefined;
+  let saveError: string | undefined;
+  try {
+    const customer = email
+      ? await upsertCustomer({ email, name: invoice.guestName })
+      : undefined;
+    const row = await recordInvoice({
+      invoiceNo: invoice.invoiceNo,
+      kind: invoice.kind,
+      customerId: customer?.id ?? null,
+      guestName: invoice.guestName,
+      email: email ?? null,
+      cnic: data.cnic ?? null,
+      building: invoice.building,
+      unitType: data.unitType,
+      checkInDate: data.checkInDate ?? null,
+      checkOutDate: data.checkOutDate ?? null,
+      nights: amounts.nights,
+      nightlyRate: amounts.nightlyRate,
+      totalAmount: amounts.total,
+      received: amounts.received,
+      balance: amounts.balance,
+      createdBySlackUser: userId,
+    });
+    invoiceId = row?.id;
+  } catch (error) {
+    saveError = (error as Error).message;
+    console.error("Invoice could not be recorded", error);
+  }
+
+  // Emailing the guest.
+  let emailLine: string;
+  if (!email) {
+    emailLine = "Not emailed: no address was given.";
+  } else if (!isEmailConfigured()) {
+    emailLine = `Not emailed: SMTP_PASSWORD isn't set on the server. ${email} is saved.`;
+  } else {
+    try {
+      await sendInvoiceEmail(email, invoice, pdf);
+      emailLine = `Emailed to ${email}.`;
+      if (invoiceId) {
+        await setInvoiceEmailResult(invoiceId, { status: "sent" }).catch((e) =>
+          console.error("Email sent but not recorded as sent", e),
+        );
+      }
+    } catch (error) {
+      const message = (error as Error).message;
+      console.error("Invoice email failed", error);
+      emailLine = `Could NOT be emailed to ${email}: ${message}. The PDF above is fine, so you can send it by hand.`;
+      if (invoiceId) {
+        await setInvoiceEmailResult(invoiceId, { status: "failed", error: message }).catch((e) =>
+          console.error("Email failed and could not be recorded as failed", e),
+        );
+      }
+    }
+  }
+
+  const balance =
+    invoice.kind === "token" ? `token ${rs(amounts.received)} received` : `balance ${invoice.balance.value}`;
+  const lines = [
+    `Invoice *${invoice.invoiceNo}* for ${invoice.guestName}: ${invoice.line.title}, ${balance}.`,
+    emailLine,
+  ];
+  if (saveError) lines.push(`Not saved to the customer list: ${saveError}`);
+
+  try {
+    await sendFileToUser(userId, invoice.fileName, pdf, lines.join("\n"));
+  } catch (error) {
+    console.error("Invoice PDF could not be sent to Slack", error);
+    const sent = email ? ` and ${lower(emailLine.replace(/\.$/, ""))}` : "";
+    await messageUser(
+      userId,
+      `The invoice was made${sent}, but the PDF couldn't be uploaded here: ${(error as Error).message}`,
+    ).catch((e) => console.error("Upload failed and could not say so", e));
+  }
 }

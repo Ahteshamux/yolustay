@@ -42,6 +42,7 @@ export default async function DashboardLayout({
             <AdminLink href="/admin/apartments">Apartments</AdminLink>
             <AdminLink href="/admin/blog">Blog</AdminLink>
             <AdminLink href="/admin/pages">Pages</AdminLink>
+            <AdminLink href="/admin/customers">Customers</AdminLink>
             <AdminLink href="/admin/account">Account</AdminLink>
           </nav>
 
@@ -77,6 +78,7 @@ export default async function DashboardLayout({
           <AdminLink href="/admin/apartments">Apartments</AdminLink>
           <AdminLink href="/admin/blog">Blog</AdminLink>
           <AdminLink href="/admin/pages">Pages</AdminLink>
+          <AdminLink href="/admin/customers">Customers</AdminLink>
           <AdminLink href="/admin/account">Account</AdminLink>
         </nav>
       </header>

@@ -160,18 +160,48 @@ publish it.
 ### Invoices from Slack
 
 Type `/invoice` anywhere in the Slack workspace. A form opens for the guest,
-CNIC, building, apartment, dates, nightly rate and amount received. Press
-**Make PDF** and the bot sends the invoice to your DM with **Yolu Apartments**,
-on the same template as the earlier invoices.
+CNIC, guest email, building, apartment, dates, nightly rate and amount
+received. Press **Make PDF** and the bot sends the invoice to your DM with
+**Yolu Apartments**, on the same template as the earlier invoices.
 
 - Both dates filled: a stay invoice (nights x rate, received, balance due).
 - Both dates empty: a refundable token receipt, with dates "to be confirmed".
 - The terms box takes the advance and cancellation policy from
   `src/data/policies.ts`, so invoices always match the website.
 
-Nothing is stored and no page on the website serves this; the PDF in Slack is
-the record. The same `SLACK_ALLOWED_USERS` list decides who can use it. To
-check the design without Slack, run `npm run invoice:preview`.
+**Guest email.** Fill it in and the invoice is emailed to the guest as a PDF
+from `info@yolustay.com`, and the guest is added to the customer list. Leave it
+empty and the invoice is still recorded, it just goes nowhere but your DM. The
+DM always arrives and always says what happened, including when the email
+failed, so a bounced send is never silent.
+
+The same `SLACK_ALLOWED_USERS` list decides who can use it. To check the PDF
+design without Slack run `npm run invoice:preview`, and for the email the guest
+receives run `npm run email:preview`, which writes the HTML to a file and
+prints the plain text version. Neither needs a mailbox password.
+
+**Customers.** Every invoice is recorded and listed in the admin panel under
+**Customers**, with each guest's invoice history, what they have paid and what
+is outstanding. Invoices made without an email address are listed separately on
+the same page, because they belong to no customer. Deleting a customer removes
+the contact and keeps their invoices.
+
+**Email setup.** Sending needs one environment variable in Hostinger:
+
+| Variable | Value |
+| --- | --- |
+| `SMTP_PASSWORD` | the password for the `info@yolustay.com` mailbox |
+
+`SMTP_HOST`, `SMTP_PORT` and `SMTP_USER` default to `smtp.hostinger.com`, `465`
+and the address in `src/data/site.ts`, so they only need setting if the mailbox
+moves. Until `SMTP_PASSWORD` is set the form still works and still saves the
+address; it just says in your DM that sending is not configured.
+
+Mail goes through the Hostinger mailbox rather than a sending service because
+the domain's SPF and DKIM records already authorise Hostinger, so invoices pass
+both checks without anything new to verify. Worth knowing: DMARC is currently
+`p=none` with no reporting address, which means no enforcement and no reports.
+That is the one gap worth closing, since forged invoices are a known scam.
 
 **One-time setup** at <https://api.slack.com/apps/A0C9HKRBYCF>:
 

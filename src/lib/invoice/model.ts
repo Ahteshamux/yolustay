@@ -30,6 +30,11 @@ export type InvoiceInput = {
   includeTerms: boolean;
   /** YYYY-MM-DD; defaults to today in Lahore. */
   invoiceDate?: string;
+  /**
+   * Where to email the PDF. Optional: without it the invoice is still made
+   * and still recorded, it just goes nowhere but Slack.
+   */
+  customerEmail?: string;
 };
 
 export type Tone = "good" | "bad" | "neutral";
@@ -53,6 +58,22 @@ export type Invoice = {
   } | null;
   thanks: { title: string; note: string };
   fileName: string;
+  /**
+   * The same figures as the formatted strings above, unformatted.
+   *
+   * The arithmetic lives here and nowhere else. Recording an invoice needs
+   * numbers, and recomputing nights x rate at the call site is how a stored
+   * total ends up disagreeing with the PDF the guest is holding.
+   *
+   * Null on a token receipt, where the dates are not fixed yet.
+   */
+  amounts: {
+    nights: number | null;
+    nightlyRate: number;
+    total: number | null;
+    received: number;
+    balance: number | null;
+  };
 };
 
 export const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-US")}`;
@@ -99,6 +120,15 @@ export function validate(input: InvoiceInput): Record<string, string> {
     errors.checkout = "Check-out must be after check-in.";
   } else if (!hasIn && !(input.received > 0)) {
     errors.received = "Without dates this is a token receipt, so add the token amount.";
+  }
+
+  // Deliberately loose. The point is to catch a typo like a missing @ or a
+  // trailing comma before the mail server bounces it, not to adjudicate what
+  // RFC 5322 permits — a real address that this rejected would be worse than
+  // an unreal one it let through.
+  const email = input.customerEmail?.trim();
+  if (email && !/^[^\s@,;]+@[^\s@,;.]+\.[^\s@,;]{2,}$/.test(email)) {
+    errors.email = "That email doesn't look right. Check it, or leave it empty.";
   }
   return errors;
 }
@@ -170,6 +200,7 @@ export function buildInvoice(input: InvoiceInput): Invoice {
       },
       thanks: { title: "Thank you for choosing Yolustay!", note: "We look forward to welcoming you." },
       fileName: `${fileStem}_Token_${ddmm(invoiceDate)}${fmt(invoiceDate, { year: "numeric" })}.pdf`,
+      amounts: { nights: null, nightlyRate: rate, total: null, received, balance: null },
     };
   }
 
@@ -235,5 +266,6 @@ export function buildInvoice(input: InvoiceInput): Invoice {
       : null,
     thanks: { title: "Thank you for staying with us!", note: "We hope you have a comfortable stay at Yolustay." },
     fileName: `${fileStem}_${ddmm(inDate)}.pdf`,
+    amounts: { nights, nightlyRate: rate, total, received, balance },
   };
 }

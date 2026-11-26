@@ -20,7 +20,10 @@ import {
   createBuilding,
   setPageSeo,
   deleteBuilding,
+  deleteCustomer,
+  setMarketingConsent,
   updateBuilding,
+  updateCustomerNotes,
   createApartment,
   createPost,
   deleteApartment,
@@ -519,4 +522,62 @@ export async function savePageSeoAction(
   purgeCdn();
   revalidatePath(page.path);
   redirect("/admin/pages?saved=1");
+}
+
+/* ── Customers ────────────────────────────────────────────────────── */
+
+/*
+ * Customers are invoicing records, not website content, so these two skip
+ * the cache tags and the CDN purge that every other action here needs:
+ * nothing public reads them, and purging the CDN for a note nobody outside
+ * the admin can see would throw away a warm cache for no reason.
+ */
+
+export async function saveCustomerNotesAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  // Capped rather than rejected: a note is free text for the owner, and
+  // losing the whole edit to a validation error would be worse than a trim.
+  const notes = String(formData.get("notes") ?? "").slice(0, 2000);
+
+  await updateCustomerNotes(id, notes);
+  revalidatePath(`/admin/customers/${id}`);
+  redirect(`/admin/customers/${id}?saved=1`);
+}
+
+/**
+ * Records whether a guest agreed to marketing.
+ *
+ * Kept as its own action rather than folded into the notes form, because
+ * consent is the field that has to be defensible later: it should change
+ * only when somebody deliberately changes it, never as a side effect of
+ * saving something else on the same screen.
+ */
+export async function setMarketingConsentAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  const consent = String(formData.get("consent") ?? "") === "yes";
+  const source = String(formData.get("source") ?? "").slice(0, 200);
+
+  await setMarketingConsent(id, consent, source);
+  revalidatePath("/admin/customers");
+  revalidatePath(`/admin/customers/${id}`);
+  redirect(`/admin/customers/${id}?consent=${consent ? "on" : "off"}`);
+}
+
+export async function deleteCustomerAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  // The customer's invoices survive this: invoices.customer_id is ON DELETE
+  // SET NULL, so the financial record stays even when the contact is gone.
+  await deleteCustomer(id);
+  revalidatePath("/admin/customers");
+  redirect("/admin/customers?deleted=1");
 }

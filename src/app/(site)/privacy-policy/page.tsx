@@ -78,10 +78,23 @@ export default function PrivacyPolicyPage() {
             <li>To meet the legal guest-registration requirement at check-in.</li>
             <li>To understand which pages and ads are useful to visitors, so we can improve the site.</li>
             <li>To contact you about an existing or upcoming booking.</li>
+            <li>
+              To send you an invoice or receipt for a stay, by email, if you give us an email
+              address for that purpose.
+            </li>
+            <li>
+              <strong>Only if you have said yes</strong>: to show you our ads on Google or
+              Facebook. We do this by giving them your email address in scrambled (hashed) form
+              so it can be matched against an account you already have with them. We never do
+              this unless you have agreed, booking with us is not agreement on its own, and you
+              can tell us to stop at any time by emailing us.
+            </li>
           </ul>
           <p className="mt-3">
             We do not sell personal information to third parties, and we do not use your ID
-            documents for anything beyond the legally required guest registration.
+            documents for anything beyond the legally required guest registration. Your CNIC or
+            passport is never used for advertising and is never shared with an advertising
+            platform.
           </p>
         </section>
 

@@ -17,6 +17,7 @@
     "db:seed": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env src/db/seed.ts",
     "admin:hash": "node scripts/hash-password.mjs",
     "invoice:preview": "tsx scripts/invoice-preview.ts",
+    "email:preview": "tsx scripts/email-preview.ts",
     "admin:password": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/set-admin-password.ts"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
     "drizzle-orm": "^0.45.2",
     "jose": "^6.2.8",
     "next": "16.4.6",
+    "nodemailer": "10.6.1",
     "pdf-lib": "^1.17.1",
     "postgres": "^3.4.9",
     "react": "19.2.8",
@@ -34,6 +36,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/nodemailer": "8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
