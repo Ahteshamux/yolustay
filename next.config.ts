@@ -53,6 +53,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["10.*.*.*", "192.168.*.*", "172.16.*.*", "127.0.0.1"],
 
   experimental: {
+    // Lets `next build` stop and hand the upgrade to an agent when the
+    // installed version picks up a published security advisory, which is how
+    // 16.4.2 was found to be affected and became 16.4.6. "security" is the
+    // narrowest setting: advisories only, never feature or major upgrades.
+    agentUpgrade: "security",
+
     // Next sizes its page-generation worker pool from os.cpus(), which on
     // Hostinger's shared build box is the whole host, not this site's share.
     // Every worker loads the server bundle and holds a database connection,
