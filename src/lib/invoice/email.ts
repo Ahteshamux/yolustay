@@ -43,7 +43,13 @@ export function isEmailConfigured() {
   return Boolean(config().password);
 }
 
-let cached: { key: string; transporter: Transporter } | null = null;
+let cached: {
+  host: string;
+  port: number;
+  user: string;
+  password: string;
+  transporter: Transporter;
+} | null = null;
 
 function transport() {
   const { host, port, user, password } = config();
@@ -54,25 +60,34 @@ function transport() {
   }
 
   // One pooled transport per server instance: building a fresh one per
-  // invoice means a fresh TLS handshake and login for a one-line send. Keyed
-  // on the settings, so changing the mailbox does not keep reusing a
-  // connection authenticated as the old one.
-  const key = `${host}:${port}:${user}`;
-  if (cached?.key !== key) {
-    cached?.transporter.close();
-    cached = {
-      key,
-      transporter: nodemailer.createTransport({
-        host,
-        port,
-        secure: port === 465,
-        auth: { user, pass: password },
-        pool: true,
-        maxConnections: 2,
-      }),
-    };
+  // invoice means a fresh TLS handshake and login for a one-line send.
+  //
+  // The password is part of what identifies the pool, not just the host and
+  // user. Leave it out and a corrected password keeps failing, because the
+  // pool goes on presenting the credentials it was built with: the fix looks
+  // like it did not work, and the obvious next move is to change a password
+  // that was already right.
+  if (
+    cached &&
+    cached.host === host &&
+    cached.port === port &&
+    cached.user === user &&
+    cached.password === password
+  ) {
+    return cached.transporter;
   }
-  return cached.transporter;
+
+  cached?.transporter.close();
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass: password },
+    pool: true,
+    maxConnections: 2,
+  });
+  cached = { host, port, user, password, transporter };
+  return transporter;
 }
 
 /**
