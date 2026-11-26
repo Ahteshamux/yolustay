@@ -30,37 +30,57 @@ That is a crowd that needs beds, in the city, on fixed dates, booking early.
 
 ## Where 2027 stands
 
-A return in 2027 is widely expected locally, with February or March the likely
-window. February is the precedent: 2026 ran 6 to 8 February, and the festival
-traditionally sits with the start of spring.
+**Updated 26 November 2026. The dates are out, and they are in March.**
 
-**No notification has been issued.** In 2026 the sequence was cabinet approval,
-then a Lahore deputy commissioner notification naming the three days, with kite
-sales permitted 1 to 8 February. Permission was narrow: those dates only, inside
-Lahore district only. Outside the window kite flying is still an offence, and
-over 8,000 people were arrested in 2026 for violations.
+On 23 October 2026 the Punjab Home Secretary announced a safe Basant for
+**12 to 14 March 2027**, with kite flying prohibited across Punjab outside those
+three days. Reporting describes the scope as province wide rather than Lahore
+district only, which is wider than 2026. The framework is still the Punjab
+Regulation of Kite Flying Act 2025, the 2027 rules were announced in May with
+30 December set as the implementation deadline, and a 3.5 foot boundary wall on
+any roof used for flying was made mandatory by 31 December.
 
-So the split is: **plan as though it happens, publish as though it is not yet
-confirmed.** Write all four now and have them ready, because once the
-notification lands the search surge is immediate and there is no time to write.
-But no published page may state a 2027 date before one exists, and none may tell
-a reader to book non-refundable travel around it. If a guest books flights on our
-say-so and the dates land differently, that is our name on it, and it is an Ads
-problem on top.
+Two caveats that decide how we write:
 
-B1 is the exception and should go out early, because the question it answers is
-the one people are already asking.
+1. **This is a provincial announcement, not a district notification.** In 2026
+   the binding instrument was a Lahore deputy commissioner order naming the
+   three days. No equivalent 2027 order has been published that we can find, so
+   the correct phrasing is "announced for 12 to 14 March" and never "confirmed".
+2. **An earlier date is in circulation and is almost certainly dead.** Geo
+   reported, citing sources, a ten day festival from 29 January to 7 February
+   2027. Treat it as superseded. Ramadan 2027 is projected to begin 8 or 9
+   February and run to about 8 March, with Eid al-Fitr around 9 March, so a
+   festival in that window was never realistic. March 12 to 14 sits just after
+   Eid, which is exactly where you would put it.
+
+**What this does to the plan.** The premise of B1 was "nobody knows yet". That
+is no longer the question people are typing. B1 should be rewritten from "will
+it happen" to "when is it, and how firm is that date", and it should go out
+sooner than 22 December rather than later: the announcement is six weeks old and
+the competition for `Basant 2027 date` is forming now.
+
+**B2 is unblocked.** Its gate was "only publish once a 2027 window is notified".
+A provincial announcement with named dates clears that for a post that says
+announced rather than confirmed. It is the one that converts and it now has a
+twelve week run before the dates. The outstanding blocker on B2 is the one the
+brief already names and it is ours, not the government's: what building
+management will permit on a roof or balcony during that window, including the
+3.5 foot wall rule. Settle that before B2 goes live.
+
+Still true: no published page may tell a reader to buy non-refundable travel on
+these dates, and we never imply a connection to the organisers.
 
 ---
 
-### B1 · Will Basant happen in 2027?
+### B1 · When is Basant 2027?
 
 *The post that catches the search traffic, and the only one safe to publish early.*
+*Rewritten 26 November 2026: the question changed from "will it" to "when".*
 
 **Key points**
 
-- Answer in the first line: expected, not yet notified. Never make the reader scroll for that.
-- The likely window, given honestly: February or March, with February the precedent and the traditional timing.
+- Answer in the first line: announced for 12 to 14 March 2027 by the Punjab Home Secretary, with the district notification still to come. Never make the reader scroll for that.
+- Kill the 29 January date explicitly. It is in circulation, it is wrong, and being the page that says so is worth more than being the page that repeats it.
 - What the 2025 Act allows, and that 2026 was one three-day notification rather than a permanent lifting.
 - The 2026 sequence as the thing to watch for: cabinet approval, then a deputy commissioner notification naming the days, with kite sales opening days before.
 - What that implies: the decision tends to come weeks ahead, not months. Book accommodation you can move, and do not buy non-refundable flights on an expectation.
@@ -68,14 +88,14 @@ the one people are already asking.
 
 **Head keyword** — `Basant 2027`
 **Long tail** — `is Basant allowed in 2027` · `Basant 2027 date Lahore` · `when is Basant 2027` · `kite flying ban Punjab 2027`
-**Publish** — 22 December 2026, early enough to be indexed before the January and February surge. Then update it the day anything changes.
+**Publish** — bring forward to 8 or 15 December 2026. The announcement is already six weeks old and the surge starts earlier than a March festival suggests. Then update it the day anything changes.
 **Links** → `/apartments` · B2
 
 ---
 
 ### B2 · Where to stay in Lahore for Basant
 
-*The commercial one. Only publish once a 2027 window is notified.*
+*The commercial one. Gate cleared 26 November 2026: dates are announced. Say announced, not confirmed.*
 
 **Key points**
 
@@ -187,6 +207,106 @@ thing is the thing competitors will not do.
 
 ---
 
+### 29 · The checklist before you fly to Lahore from the UK or the USA
+
+Owner's idea, 27 November 2026. This is the hub post, and the arrivals data
+argues for it directly: after Afghanistan, the largest source countries for
+foreign arrivals to Pakistan are the **United Kingdom, the United States, Iran
+and Canada**. That is the diaspora, and it is our actual guest.
+
+It is one page that collects everything already scattered across the blog, in
+the order a person does it, which is what makes it rank and what makes it get
+sent to a cousin on WhatsApp.
+
+**The order, which is the whole structure**
+
+1. **Visa.** Needs a booking before you apply, 7 to 10 working days, restarts if sent back. Links to the visa post, which carries the detail.
+2. **Accommodation.** Book it before the visa, cancellable, because the visa needs it.
+3. **Flights.** After the visa is issued, not before.
+4. **Money.** What a UK or US card does and does not do here, how much cash to land with, Raast. Idea 22 in the original plan.
+5. **SIM.** A foreign passport holder cannot get a SIM the way a CNIC holder does. Already a brief in `blog-plan.md`.
+6. **Arrival.** Links to the 3am airport post.
+7. **ID at check in.** CNIC or passport, Hotel Eye, one verification. Links to the couples post.
+8. **Visitors and family.** Links to the visitors post.
+
+**Why it is worth writing even though every part exists already**
+
+Nobody searching "what do I need before travelling to Lahore" wants eight
+tabs. The hub ranks for the broad query, the spokes rank for the specific ones,
+and the internal linking finally points somewhere sensible. This is the piece
+the blog has been missing.
+
+**Head keyword** — `travelling to Lahore from UK checklist`
+**Long tail** — `what to know before visiting Pakistan from USA` · `Lahore trip checklist British Pakistani` · `first time visiting Lahore from abroad` · `what to bring to Pakistan from UK`
+**Only you can write this** — the two or three things guests from London and New York consistently get wrong or forget. That is the part no competitor can copy.
+**Links** → the visa post · the airport post · the couples post · the visitors post · `/apartments`
+
+---
+
+# Keywords for 2027
+
+Added 26 November 2026. Year dated searches are the easiest traffic we will see
+all year, because the demand is predictable months ahead and most of the pages
+competing for it were written for last year and never updated.
+
+**One rule before the list.** A year belongs in a keyword, not in a title or a
+meta description, unless the year is the question. `Basant 2027` is the question,
+so B1 carries it. `apartment rates Lahore 2027` is not: nobody types the year and
+the title goes stale on 1 January while the post does not. Google's own guidance
+on title links says to keep outdated years out of them. Keyword fields in the
+posts table are editorial guidance and are never rendered, so putting a year
+there costs nothing.
+
+## The four dated events worth owning
+
+| Window | What | How firm |
+|---|---|---|
+| 8 or 9 Feb to about 8 Mar 2027 | Ramadan | projected, moon dependent |
+| about 9 Mar 2027 | Eid al-Fitr | projected, moon dependent |
+| 12 to 14 Mar 2027 | Basant | announced by the Punjab Home Secretary, district notification pending |
+| Nov 2026 to Feb 2027 | wedding season | annual, already running |
+
+Note what the calendar does: Ramadan ends, Eid lands, and Basant follows three
+days later. That is one continuous demand period from early February to the
+middle of March, not three separate ones, and nothing on the site addresses it.
+
+## The keyword sets
+
+**Basant.** The whole cluster, and the only place a year goes in a title.
+`Basant 2027` · `Basant 2027 date` · `when is Basant 2027` · `Basant 2027 Lahore`
+· `is Basant allowed in 2027` · `Basant March 2027` · `Basant 2027 kite flying
+rules` · `where to stay in Lahore for Basant 2027` · `Basant 2027 accommodation
+Lahore` · `Basant 2027 rooftop`
+
+**Ramadan and Eid.** Nothing on the site targets these and a kitchen is the
+entire argument. Sehri at 4am is a reason to want a flat rather than a hotel
+restaurant that is shut.
+`Ramadan 2027 Lahore` · `apartment Lahore Ramadan 2027` · `Ramadan 2027 Pakistan
+start date` · `sehri timing Lahore 2027` · `Eid 2027 Lahore` · `family apartment
+Lahore Eid 2027` · `serviced apartment Lahore with kitchen Ramadan`
+
+**Wedding season.** We have a live post already. These are the dated variants it
+should pick up when it is next edited.
+`Lahore wedding season 2027` · `wedding guest apartments Lahore 2027` ·
+`shaadi season Lahore accommodation 2027`
+
+**The generic year tail.** Low volume, near zero effort, and they tend to be
+typed by people comparing rather than browsing. Add them to keyword fields on
+posts that already exist rather than writing anything new.
+`apartments in Lahore 2027` · `serviced apartment Lahore rates 2027` ·
+`monthly apartment rent Lahore 2027` · `best area to stay in Lahore 2027` ·
+`DHA Lahore apartment prices 2027`
+
+## What this implies for the queue
+
+Ramadan 2027 begins in roughly ten weeks and there is no Ramadan post in the
+plan at all. Idea 26 was already due to be reframed as a booking window post,
+and the honest version of that post is now "early February to mid March 2027 is
+the busiest stretch of the year and here is why", which covers Ramadan, Eid and
+Basant in one piece and converts better than any of them alone.
+
+---
+
 # The publishing calendar
 
 One post a week, 9am Pakistan time, scheduled by date in the row rather than by
@@ -214,13 +334,15 @@ or a guest FAQ, not on a page that ranks for someone researching the city.
 | 24 Nov 2026 | Where to put forty wedding guests in Lahore | live |
 | 24 Nov 2026 | DHA Phase 4, 5 or 6 | live |
 | 1 Dec 2026 | Landing at Lahore airport at 3am | written, queued |
-| 8 Dec 2026 | 21 · What PKR 12,000 a night actually gets you | to write |
-| 15 Dec 2026 | 24 · Can I have visitors in a rental apartment? | to write |
-| 22 Dec 2026 | B1 · Will Basant happen in 2027? | to write, needs indexing lead time |
-| 29 Dec 2026 | 25 · Booking for your parents | to write |
-| 5 Jan 2027 | 23 · Johar Town, Gulberg or DHA | to write |
-| 12 Jan 2027 | 27 · A month in Lahore | to write |
-| on notification | B2 · Where to stay for Basant | write and hold, publish within hours |
+| 8 Dec 2026 | 21 · What PKR 12,000 a night actually gets you | written, queued |
+| 15 Dec 2026 | 24 · Can I have visitors in a rental apartment? | written, queued |
+| 22 Dec 2026 | Pakistan wants a hotel booking before it gives you a visa | written, queued |
+| 29 Dec 2026 | B1 · When is Basant 2027? | to write, dates announced |
+| 5 Jan 2027 | 29 · Checklist before you fly from the UK or the USA | to write, hub post |
+| 12 Jan 2027 | 23 · Johar Town, Gulberg or DHA | to write |
+| 19 Jan 2027 | 27 · A month in Lahore | to write |
+| 26 Jan 2027 | 25 · Booking for your parents | to write |
+| Dec 2026 or Jan 2027 | B2 · Where to stay for Basant | unblocked, needs the roof and balcony answer |
 | on notification | B3, B4 | write and hold |
 
 B2 is the one that converts, so it should be finished and sitting in the queue

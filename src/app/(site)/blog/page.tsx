@@ -24,15 +24,20 @@ export default async function BlogPage() {
 
   return (
     <>
+      {/*
+        The subtitle used to read "the people who actually run the buildings".
+        We are an independent operator and run none of them, and that is the
+        exact implied-affiliation claim the Ads account was suspended over.
+      */}
       <PageHeader
         title="Guides to staying in Lahore"
-        subtitle="Written by the people who actually run the buildings: what things cost, which phase to pick, and what to expect when you land"
+        subtitle="Written by the people who let the apartments: what things cost, which phase to pick, and what to expect when you land"
       />
 
       <div className="section py-8 sm:py-12">
         {publishedPosts.length > 0 ? (
           <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-            {publishedPosts.map((post) => (
+            {publishedPosts.map((post, i) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
@@ -40,10 +45,18 @@ export default async function BlogPage() {
               >
                 {post.coverImage && (
                   <div className="relative mb-3.5 aspect-[16/9] overflow-hidden rounded-2xl bg-paper-2">
+                    {/*
+                      The first row is above the fold on every screen size, so
+                      it holds the LCP element. Lazily loading it meant the top
+                      cards rendered as empty grey boxes and filled in late,
+                      which reads as broken images rather than as slow ones.
+                      Three is the widest the grid ever gets.
+                    */}
                     <SmartImage
                       src={post.coverImage}
-                      alt=""
-                      sizes="(max-width: 640px) 90vw, 33vw"
+                      alt={post.imageAlts?.[0] ?? ""}
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 33vw"
+                      priority={i < 3}
                       className="transition duration-500 group-hover:scale-105"
                     />
                   </div>

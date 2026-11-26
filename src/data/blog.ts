@@ -66,7 +66,7 @@ export const posts: Post[] = [
     ],
     status: "published",
     date: "2026-10-14",
-    coverImage: "/images/blog/hotel-vs-apartment-lahore-og.png",
+    coverImage: "/images/blog/serviced-apartment-vs-hotel-lahore-cost.webp",
     imageAlts: [
       "Hotel room and serviced apartment living room in Lahore shown side by side for a short stay comparison.",
     ],
