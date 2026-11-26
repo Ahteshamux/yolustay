@@ -95,7 +95,50 @@ function transport() {
  * the caller can record why and tell the person in Slack.
  */
 export async function sendInvoiceEmail(to: string, invoice: Invoice, pdf: Uint8Array) {
-  const info = await transport().sendMail({
+  let info;
+  try {
+    info = await sendOnce(to, invoice, pdf);
+  } catch (error) {
+    throw new Error(explain(error as Error));
+  }
+
+  // A 250 from the server with the address in `rejected` is still a failure.
+  if (info.rejected?.length) {
+    throw new Error(`The mail server refused ${info.rejected.join(", ")}`);
+  }
+  return { messageId: info.messageId };
+}
+
+/**
+ * Turns a bare SMTP complaint into one that names the likely cause.
+ *
+ * A 535 after a password that demonstrably works in webmail is nearly always
+ * the `$` rule: Next expands `$NAME` inside a .env file, so a password
+ * containing a dollar sign arrives at the mail server truncated. Nobody
+ * guesses that from "Authentication failed", and the natural response is to
+ * change a password that was never wrong.
+ */
+function explain(error: Error) {
+  const message = error.message;
+  if (!/\b535\b|Invalid login/i.test(message)) return message;
+
+  /*
+   * The hint is unconditional on purpose. It cannot be narrowed by checking
+   * whether the password holds a "$", because by the time this code reads
+   * process.env the expansion has already happened and the dollar sign is
+   * gone: the check would fire on the fixed case and stay silent on the
+   * broken one, which is worse than no check.
+   */
+  return (
+    `${message} If the password works in webmail, the likely cause is a "$" in it: ` +
+    `Next expands $NAME inside a .env file, so the mail server receives a truncated ` +
+    `password. Escape it as \\$, or use a password with no dollar sign. Otherwise check ` +
+    `SMTP_PASSWORD is the mailbox password for SMTP_USER, with no stray spaces.`
+  );
+}
+
+async function sendOnce(to: string, invoice: Invoice, pdf: Uint8Array) {
+  return transport().sendMail({
     from: { name: site.name, address: config().user },
     to,
     // A guest who hits reply should reach the inbox, not a no-reply void.
@@ -105,10 +148,4 @@ export async function sendInvoiceEmail(to: string, invoice: Invoice, pdf: Uint8A
       { filename: invoice.fileName, content: Buffer.from(pdf), contentType: "application/pdf" },
     ],
   });
-
-  // A 250 from the server with the address in `rejected` is still a failure.
-  if (info.rejected?.length) {
-    throw new Error(`The mail server refused ${info.rejected.join(", ")}`);
-  }
-  return { messageId: info.messageId };
 }
