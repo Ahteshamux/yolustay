@@ -203,12 +203,25 @@ async function readSession() {
   const token = store.get(COOKIE)?.value;
   if (!token) return null;
 
+  let payload;
   try {
-    const { payload } = await jwtVerify(token, secret());
-    return payload;
+    ({ payload } = await jwtVerify(token, secret()));
   } catch {
     return null;
   }
+
+  // A signed cookie stays valid for 12 hours, so deleting an admin account
+  // alone would not sign that person out. Check the account still exists on
+  // every request. The env fallback account (ADMIN_USERNAME) has no row, and
+  // older sessions carry no username, so both are let through as before. A
+  // database error also lets the session through rather than locking every
+  // admin out during an outage.
+  const username = payload.username;
+  if (typeof username === "string" && username && username !== process.env.ADMIN_USERNAME) {
+    const stillExists = await getAdminUser(username).catch(() => "unknown" as const);
+    if (!stillExists) return null;
+  }
+  return payload;
 }
 
 export const SESSION_COOKIE = COOKIE;
