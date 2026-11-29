@@ -13,9 +13,21 @@ import {
   ADVANCE_PERCENT,
   AIRPORT_PICKUP_SUMMARY,
   CANCELLATION_SUMMARY,
+  CLEANING_SUMMARY,
+  EARLY_CHECK_IN_SUMMARY,
+  EXTRA_MATTRESS_SUMMARY,
   GOLD_CREST_AIRPORT_SUMMARY,
+  HOT_WATER_HEATING_SUMMARY,
   HOUSE_RULES,
+  LATE_ARRIVAL_SUMMARY,
+  LATE_CHECKOUT_SUMMARY,
+  PAY_ON_ARRIVAL_SUMMARY,
+  PAYMENT_METHODS_SUMMARY,
+  POWER_BACKUP_SUMMARY,
+  RIDE_APPS_SUMMARY,
   STAY_TIMES_SUMMARY,
+  VISIT_SUMMARY,
+  WIFI_SUMMARY,
 } from "./policies";
 
 export type Faq = { q: string; a: string };
@@ -73,6 +85,18 @@ export const homeFaqs: Faq[] = [
     q: "Do you offer airport pickup?",
     a: `No. ${AIRPORT_PICKUP_SUMMARY} Share your arrival time when you book and we will make sure your apartment is ready.`,
   },
+  {
+    q: "Does the AC keep running during load shedding?",
+    a: `Yes. ${POWER_BACKUP_SUMMARY}`,
+  },
+  {
+    q: "Can I see the apartment before I book it?",
+    a: VISIT_SUMMARY,
+  },
+  {
+    q: "Can I pay from abroad for my parents' stay in Lahore?",
+    a: "Yes, and it's easy. Send the payment by bank transfer from the UK, UAE or anywhere else, and the booking is made in your parents' names. They just show their CNIC at check-in.",
+  },
 ];
 
 export const apartmentsFaqs: Faq[] = [
@@ -92,6 +116,10 @@ export const apartmentsFaqs: Faq[] = [
     q: "Is a soft copy of my ID accepted, or does it need to be original?",
     a: "A soft copy (a clear photo or scan of your CNIC or passport) is accepted at check-in for any Yolu Stay apartment. The original works too; either is fine.",
   },
+  {
+    q: "Which apartments have a washing machine and a full kitchen?",
+    a: "Every apartment at Gold Crest and Penta Square in DHA has a full kitchen with a stove and a washing machine. In the other buildings, check the listing photos or ask us about the one you like.",
+  },
 ];
 
 export const contactFaqs: Faq[] = [
@@ -107,6 +135,14 @@ export const contactFaqs: Faq[] = [
     q: "Do you ask any extra questions at check-in besides ID?",
     a: "No. A CNIC or passport is the complete requirement for every Yolu Stay apartment booking. There are no follow-up questions about marital status, purpose of stay, or anything else.",
   },
+  {
+    q: "How can I pay for my booking?",
+    a: PAYMENT_METHODS_SUMMARY,
+  },
+  {
+    q: "I don't want to pay before I arrive. Is that possible?",
+    a: PAY_ON_ARRIVAL_SUMMARY,
+  },
 ];
 
 /** Building-specific FAQ, keyed by building slug. Only buildings with a
@@ -117,17 +153,63 @@ export const buildingFaqs: Record<string, Faq[]> = {
       q: "Is there a mall or supermarket near the Gold Crest apartments?",
       a: "Yes. The Gold Crest apartments sit directly above Gold Crest Mall in DHA Phase 4, which has a food court, shops, and covered parking, all accessible without leaving the building.",
     },
+    {
+      q: "Can I cook and do laundry in a Gold Crest apartment?",
+      a: "Yes. Every one of our Gold Crest apartments has a full kitchen with a stove, and an automatic washing machine. One LUMS student books a Gold Crest one-bed every so often and told us her routine at checkout: she brings a backpack full of clothes, picks up detergent from Gold Crest Mall downstairs, and gets all her laundry done while she has a quiet night to herself.",
+    },
+    {
+      q: "How far is Gold Crest from LUMS, Gaddafi Stadium and Shaukat Khanum?",
+      a: "LUMS is about 4 km away, around 7 minutes by car. Gaddafi Stadium is about 13 minutes and Shaukat Khanum about 15 to 17. Between 4 and 10 PM, add 5 to 10 minutes for traffic, a bit more for the longer trips. If your trip is mostly around Shaukat Khanum, Expo Centre or Emporium, our Zameen Opal apartments in Johar Town are much closer.",
+    },
+    {
+      q: "Is there a gym at Gold Crest?",
+      a: "Yes, the building has a gym. It charges a fee, which you pay to the gym directly.",
+    },
+    {
+      q: "I land at Lahore airport late at night. Can I still check in at Gold Crest?",
+      a: `Yes. ${GOLD_CREST_AIRPORT_SUMMARY} Guests check in at 2 or 3 AM all the time. Send us your flight time and the apartment will be ready when you walk in.`,
+    },
   ],
   "penta-square": [
     {
       q: "Is there a mall near the Penta Square apartments?",
       a: "Yes. Penta Square in DHA Phase 5 has its own mall on the ground and second floor of the same building, with shops and food options a short walk from your apartment door.",
     },
+    {
+      q: "How far is Penta Square from LUMS and the airport?",
+      a: "LUMS is about 4 km away, around 6 minutes by car, which makes Penta Square handy for parents visiting students and for anyone with an exam or conference there. The airport is about 10 km, 11 to 13 minutes, or 15 to 20 between 4 and 10 PM. Gaddafi Stadium is around 14 minutes.",
+    },
+    {
+      q: "Do Penta Square apartments have a kitchen and washing machine?",
+      a: "Yes. Every one of our Penta Square apartments comes with a full kitchen, a stove and a washing machine, which makes a week here easy.",
+    },
   ],
   "zameen-aurum": [
     {
       q: "What's near the Zameen Aurum apartments in Gulberg?",
       a: "Zameen Aurum sits close to MM Alam Road, one of Lahore's best-known streets for dining, cafes, and shopping in Gulberg.",
+    },
+    {
+      q: "Can I book Zameen Aurum the same morning I land?",
+      a: "Often, yes. A mother flying in from the UK with her child landed at 4 AM, and her brother called us at 6 AM needing a one-bed for 22 nights. We showed them two apartments that morning and they moved into the first. After a night she felt it wasn't quite right, so even with three weeks ahead of her we moved her to a nicer, more upscale apartment at no extra cost. Her brother went back to his city, she stayed the full 22 nights with her child, and before flying home she sent us chocolates and sweets from the UK.",
+    },
+    {
+      q: "Can guests use the pool and gym at Zameen Aurum?",
+      a: "Yes. Guests staying with us at Zameen Aurum can use both the pool and the gym.",
+    },
+  ],
+  "zameen-opal": [
+    {
+      q: "Is Zameen Opal good for a family visiting Shaukat Khanum?",
+      a: "Yes. Zameen Opal is about 4 to 5 km from Shaukat Khanum. The building has three passenger lifts and a cargo lift, and we keep a wheelchair in the basement. One gentleman from Faisalabad first called us because his wife couldn't walk and the guest houses he'd tried in Johar Town hadn't been kept well. Our caretaker met them with the wheelchair and took them up to the apartment. He now comes back two or three times a month for her checkups, and stays with us every time.",
+    },
+    {
+      q: "Can you house a big group at Zameen Opal?",
+      a: "Yes. We once hosted a summit group of about 116 people from the USA, visiting through the University of Lahore, in around 61 apartments at Zameen Opal at the same time. For a wedding family or a team, tell us your numbers and dates and we'll keep you in the same building.",
+    },
+    {
+      q: "What is it actually like to check in at Zameen Opal?",
+      a: "One guest asked to see a one-bed before booking. She forgot her ID on the day of the visit, so we spoke to the building and they let her in. She liked it and booked it for her husband's first trip to Pakistan, from France. On check-in day she had planned to come in the evening, but she called at 1 PM from the gate. She sent her ID on WhatsApp, we sorted the entry with reception, and our caretaker carried her bags up. We were almost full that week, so we moved her to our 1BHK Snooker, a nicer one-bed with a snooker table, at the price she had already paid.",
     },
   ],
   opus: [
@@ -140,6 +222,10 @@ export const buildingFaqs: Record<string, Faq[]> = {
     {
       q: "What's near the Park House apartments in Gulberg?",
       a: "Park House sits close to MM Alam Road, one of Lahore's best-known streets for dining, cafes, and shopping in Gulberg.",
+    },
+    {
+      q: "Is there a pool at Park House?",
+      a: "Yes. Guests staying with us at Park House can use the pool. There is no gym for guests here.",
     },
   ],
 };
@@ -179,6 +265,10 @@ export function apartmentDetailFaqs(input: {
       a: `No. No Yolu apartment has a camera installed inside it, as a standing policy across every building we operate in.`,
     },
     {
+      q: `Does the AC work in ${name} when the power goes?`,
+      a: `Yes. ${buildingName} has a large backup generator that runs the whole apartment, AC included. It takes about 30 seconds to a minute to start after a power cut.`,
+    },
+    {
       q: `How much advance do I pay for ${name}, and can I cancel?`,
       a: `A ${ADVANCE_PERCENT}% advance confirms ${name}, and the remaining ${ADVANCE_PERCENT}% is paid at check-in. ${CANCELLATION_SUMMARY}`,
     },
@@ -210,6 +300,10 @@ export const studioApartmentsFaqs: Faq[] = [
     q: "What's the cheapest studio apartment in Lahore with Yolu Stay?",
     a: "Studios at Zameen Opal and Park House start from PKR 9,500 a night, the lowest price on the site.",
   },
+  {
+    q: "Will a studio be warm enough in a Lahore winter?",
+    a: `Yes. ${HOT_WATER_HEATING_SUMMARY}`,
+  },
 ];
 
 export const oneBedroomApartmentsFaqs: Faq[] = [
@@ -233,6 +327,10 @@ export const oneBedroomApartmentsFaqs: Faq[] = [
     q: "Is parking included with a one-bedroom apartment?",
     a: "Yes, free double-basement parking at every building.",
   },
+  {
+    q: "Is the internet good enough for work calls?",
+    a: `Yes. ${WIFI_SUMMARY} If the power goes, the generator brings everything back within a minute.`,
+  },
 ];
 
 export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
@@ -255,6 +353,14 @@ export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
   {
     q: "Do larger apartments come with more parking?",
     a: "Parking is free and included at every building regardless of unit size, typically one space per booking. Ask us if your group needs more than one car.",
+  },
+  {
+    q: "Can I get an extra mattress for more people?",
+    a: EXTRA_MATTRESS_SUMMARY,
+  },
+  {
+    q: "We're coming for a wedding. Can you put the whole family in one building?",
+    a: "Yes, as long as we have the apartments free on your dates. We once hosted a group of about 116 people in around 61 apartments at Zameen Opal at the same time. Send us your numbers and dates early, especially for December weddings.",
   },
 ];
 
@@ -293,7 +399,19 @@ export const dailyRentalFaqs: Faq[] = [
   },
   {
     q: "How is a nightly apartment booking different from renting through an agent?",
-    a: "No agent, no finder's fee, no viewing appointments. You message us directly, we confirm the exact unit and price in the same chat, and check-in is one ID verification at reception.",
+    a: "No agent and no finder's fee. You message us directly, we confirm the exact unit and price in the same chat, and check-in is one ID verification at reception. You can still see the apartment first on a weekday if you'd like to.",
+  },
+  {
+    q: "My flight lands in the middle of the night. Can I book for that night?",
+    a: LATE_ARRIVAL_SUMMARY,
+  },
+  {
+    q: "Can I check in before 1 PM?",
+    a: EARLY_CHECK_IN_SUMMARY,
+  },
+  {
+    q: "Can I check out late on my last day?",
+    a: LATE_CHECKOUT_SUMMARY,
   },
 ];
 
@@ -321,6 +439,18 @@ export const dhaApartmentsFaqs: Faq[] = [
     q: "Gold Crest or Penta Square: which DHA building should I choose?",
     a: "Gold Crest is the busier of the two, with the mall right below. Penta Square is quieter, with the apartments on the upper residential floors away from the mall traffic. Our guide to choosing between them goes through it in detail.",
   },
+  {
+    q: "Do the DHA apartments have a washing machine?",
+    a: "Yes. Every one of our apartments at Gold Crest and Penta Square has a washing machine, along with a full kitchen and stove.",
+  },
+  {
+    q: "Are your DHA apartments close to LUMS?",
+    a: "Yes. Both buildings are about 4 km from LUMS, roughly 6 to 7 minutes by car, or 10 to 15 in the evening rush between 4 and 10 PM.",
+  },
+  {
+    q: "Is DHA a good choice if I arrive on a late night flight?",
+    a: `Yes. ${GOLD_CREST_AIRPORT_SUMMARY} Guests check in at 2 or 3 AM all the time. Tell us your flight time and your Careem or inDrive can drive straight into the building parking.`,
+  },
 ];
 
 export const gulbergApartmentsFaqs: Faq[] = [
@@ -340,6 +470,18 @@ export const gulbergApartmentsFaqs: Faq[] = [
     q: "Is Indigo a hotel or an apartment building?",
     a: "Indigo Heights operates as a hotel and suites building, with lifts, round-the-clock security and basement parking. You book directly with us, the same way as any other Yolu Stay apartment.",
   },
+  {
+    q: "What if I don't like the apartment after I move in?",
+    a: "Tell us and we'll try to move you, if another apartment is free. Moving to a more upscale one usually costs a bit more per night. A guest from the UK staying 22 nights at Zameen Aurum told us after her first night that the apartment didn't feel right, and we moved her to a nicer one the next day without charging her anything extra.",
+  },
+  {
+    q: "Which Gulberg apartments have a pool or gym?",
+    a: "At Zameen Aurum you can use both the pool and the gym. At Park House you can use the pool.",
+  },
+  {
+    q: "I'm in Gulberg for work. Will the Wi-Fi hold up?",
+    a: `Yes. ${WIFI_SUMMARY} When there's load shedding, the building generator brings the internet and AC back within a minute.`,
+  },
 ];
 
 export const joharTownApartmentsFaqs: Faq[] = [
@@ -358,6 +500,18 @@ export const joharTownApartmentsFaqs: Faq[] = [
   {
     q: "Is Yolu Stay part of Zameen.com?",
     a: "No. We independently manage and rent apartments inside Zameen Opal. We are not Zameen.com and are not affiliated with Zameen.com or the building's developer.",
+  },
+  {
+    q: "How far are your Johar Town apartments from Shaukat Khanum?",
+    a: "Zameen Opal is about 4 to 5 km from Shaukat Khanum. If someone in your family uses a wheelchair or can't manage stairs, tell us when you book. We keep a wheelchair in the building, there are three passenger lifts and a cargo lift, and our caretaker will help you get upstairs.",
+  },
+  {
+    q: "Can I see a Johar Town apartment before I book?",
+    a: "Yes, on weekdays between about 11 AM and 3 PM, when apartments are between guests. We show you whichever one is free that day. Sometimes we ask for a refundable amount to hold the visit, and it goes toward your rent if you stay.",
+  },
+  {
+    q: "Can a large group stay together in Johar Town?",
+    a: "Yes. We once hosted a University of Lahore summit group of about 116 people from the USA in around 61 apartments there at the same time.",
   },
 ];
 
@@ -382,6 +536,18 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
       {
         q: "Do I need to create an account or fill in a form?",
         a: "No. You book by sending us a WhatsApp message or calling us. There is no account, no form and no booking fee.",
+      },
+      {
+        q: "Which payment methods do you accept?",
+        a: PAYMENT_METHODS_SUMMARY,
+      },
+      {
+        q: "Can I pay the full amount when I arrive?",
+        a: PAY_ON_ARRIVAL_SUMMARY,
+      },
+      {
+        q: "Can family abroad pay for someone staying in Lahore?",
+        a: "Yes. A son or daughter in the UK, UAE, Saudi Arabia or anywhere else can pay by bank transfer, and the guest only needs their own CNIC at check-in.",
       },
       {
         q: "What is the shortest stay I can book?",
@@ -433,6 +599,29 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
         q: "Will anyone check on me during my stay?",
         a: "No. After the one ID check at reception, the apartment is yours privately with no daily check-ins.",
       },
+    ],
+  },
+  {
+    title: "Arriving and leaving",
+    faqs: [
+      { q: "Can I check in at 2 or 3 AM?", a: LATE_ARRIVAL_SUMMARY },
+      { q: "Can I arrive before 1 PM?", a: EARLY_CHECK_IN_SUMMARY },
+      { q: "Can I leave my bags at reception until check-in?", a: "Not for free. If you'd like to get in before 1 PM, book an early check-in and the apartment is yours from then." },
+      { q: "Is late checkout possible?", a: LATE_CHECKOUT_SUMMARY },
+      { q: "Can I visit the apartment before booking?", a: VISIT_SUMMARY },
+      { q: "Will my Careem or inDrive be allowed into the building?", a: RIDE_APPS_SUMMARY },
+    ],
+  },
+  {
+    title: "Inside the apartment",
+    faqs: [
+      { q: "What happens when there's load shedding?", a: POWER_BACKUP_SUMMARY },
+      { q: "How fast is the Wi-Fi?", a: WIFI_SUMMARY },
+      { q: "Is there hot water and heating?", a: HOT_WATER_HEATING_SUMMARY },
+      { q: "Can I cook and wash clothes?", a: "Every apartment at Gold Crest and Penta Square has a full kitchen, a stove and a washing machine. For other buildings, the listing photos show what's there, or just ask us." },
+      { q: "Do you clean during the stay?", a: CLEANING_SUMMARY },
+      { q: "We're a bigger group. Can we get extra mattresses?", a: EXTRA_MATTRESS_SUMMARY },
+      { q: "Is there a pool or gym?", a: "In some buildings. Zameen Aurum has a pool and gym guests can use, Park House has a pool, and Gold Crest has a gym with a fee. For the rest, ask us." },
     ],
   },
   {

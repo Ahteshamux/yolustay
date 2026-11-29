@@ -341,7 +341,7 @@ function Gallery({ pick }: { pick: PickPhoto }) {
 const AREA_GUIDE: Record<AreaKey, { href: string; line: string; photos: string[] }> = {
   dha: {
     href: "/apartments-in-dha-lahore",
-    line: "A mall in the building, and Gold Crest is 15 minutes at most from the airport.",
+    line: "A mall in the building, and Gold Crest is 10 to 12 minutes from the airport.",
     photos: [
       "gold-crest-1bhk-forest-green",
       "penta-square-one-bed-apartment-dha",

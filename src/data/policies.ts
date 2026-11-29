@@ -46,4 +46,47 @@ export const AIRPORT_PICKUP_SUMMARY =
   "We do not offer airport pickup, so you would arrange your own ride to the building.";
 
 export const GOLD_CREST_AIRPORT_SUMMARY =
-  "Gold Crest in DHA Phase 4 is 15 minutes at most from Allama Iqbal International Airport.";
+  "Gold Crest in DHA Phase 4 is about 9 km from Allama Iqbal International Airport: 10 to 12 minutes by car, or 15 to 20 in evening traffic between 4 and 10 PM.";
+
+/*
+ * Stay details confirmed by the owner, 29 Nov 2026 (~/Desktop/Yolu Assets/research/owner-answers-2026-11-29.md).
+ * Anything priced by availability (early check-in, late checkout, a late-arrival
+ * discount, the visit amount, extra mattresses) is described here without a
+ * figure on purpose: the owner quotes it on WhatsApp case by case.
+ */
+
+export const POWER_BACKUP_SUMMARY =
+  "Every building has a large backup generator that runs the whole apartment, AC included. When the power goes, it takes about 30 seconds to a minute to start, and then everything is back on.";
+
+export const WIFI_SUMMARY =
+  "Every building has fiber internet from providers like Nayatel, StormFiber or PTCL. The slowest connection we have is 30 Mbps, and some apartments have 100 Mbps.";
+
+export const LATE_ARRIVAL_SUMMARY =
+  "Yes, guests check in at 2 or 3 AM all the time. Send us your flight time when you book and the apartment will be ready. Friday and Saturday nights are our busiest, so on a weekend tell us early.";
+
+export const EARLY_CHECK_IN_SUMMARY =
+  "Yes, early check-in is possible for a part-night charge. The amount depends on how busy we are that day, so send us your arrival time and we'll give you the price.";
+
+export const LATE_CHECKOUT_SUMMARY =
+  "Usually, but ask us first, because it depends on when the next guest arrives. Half an hour or an hour extra is normally free. Until 3 or 4 PM is half a night's price, and after 4 PM it counts as a full night. On Fridays and Saturdays it's harder to give.";
+
+export const VISIT_SUMMARY =
+  "Yes, on weekdays. Visits usually happen between 11 AM and 3 PM, when apartments are between guests, and we show you whichever one is free that day. Weekends are fully booked, so visits are hard then unless you're planning a longer stay. Sometimes we ask for a refundable amount to hold the visit. If you stay, it goes toward your rent. If the apartment isn't right for you, all of it comes back.";
+
+export const PAYMENT_METHODS_SUMMARY =
+  "Bank transfer, JazzCash, Easypaisa, or a Visa or Mastercard card. For a card we send you an invoice with a secure payment link. The second half can be paid in cash or by transfer when you check in.";
+
+export const PAY_ON_ARRIVAL_SUMMARY =
+  "On weekdays, yes. If you'd rather see the apartment before paying anything, tell us when you book. We let reception know and you pay the full amount when you get there, in cash or by transfer. On Fridays and Saturdays the 50% advance is needed to hold the apartment.";
+
+export const CLEANING_SUMMARY =
+  "Yes, once a day for free whenever you ask: cleaning, fresh towels and clean bed sheets. A second cleaning on the same day has a small charge.";
+
+export const HOT_WATER_HEATING_SUMMARY =
+  "Every apartment has a geyser for hot water and a heater for winter.";
+
+export const RIDE_APPS_SUMMARY =
+  "Careem, Uber and inDrive cars can drive into the building's parking, so you're dropped off and picked up inside, not out on the road. If you bring your own car, parking is free and included in your stay.";
+
+export const EXTRA_MATTRESS_SUMMARY =
+  "Usually, yes. We can add one or two extra mattresses in a two or three bedroom apartment. Sometimes it's free and sometimes there's a small charge, and weekends get busy, so tell us your group size when you book.";
