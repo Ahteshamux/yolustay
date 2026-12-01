@@ -304,6 +304,7 @@ export default async function ApartmentPage({ params }: Props) {
             faqs={apartmentDetailFaqs({
               name: apartment.name,
               buildingName: building?.name ?? "Yolu Stay",
+              buildingSlug: building?.slug,
               pricePkr: apartment.pricePkr,
             })}
           />

@@ -11,10 +11,41 @@ export const CHECK_OUT_TIME = "before 11:59 AM";
 
 export const STAY_TIMES_SUMMARY = `Check-in is ${CHECK_IN_TIME} and check-out is ${CHECK_OUT_TIME}.`;
 
+/**
+ * ID at check-in, owner 1 Dec 2026. Everywhere: the guest checking in shows an
+ * original, the rest of the group can show photos or copies. Zameen Opal and
+ * Zameen Aurum ask a group of friends for every guest's original; families
+ * with children or parents can still use copies there.
+ */
+export const ID_STRICT_BUILDING_SLUGS = ["zameen-opal", "zameen-aurum"] as const;
+
+export const ID_DOCS = "a CNIC for Pakistani guests or a passport for foreign guests";
+
+export const ID_BASE_RULE =
+  "The guest checking in shows the original, and everyone else in the group can show a clear photo or copy.";
+
+export const ID_STRICT_RULE =
+  "At Zameen Opal and Zameen Aurum, a group of friends needs every guest's original ID. Families with children or parents can use photos or copies there too.";
+
+export const ID_SUMMARY = `${ID_BASE_RULE} ${ID_STRICT_RULE}`;
+
+export function idRuleFor(buildingSlug?: string): string {
+  const strict = (ID_STRICT_BUILDING_SLUGS as readonly string[]).includes(buildingSlug ?? "");
+  return strict ? ID_SUMMARY : ID_BASE_RULE;
+}
+
+export const PHOTOS_SUMMARY =
+  "Yes. Every apartment looks the way it does in its photos. A small detail can differ now and then, and many guests find the apartment looks even better in person.";
+
+/** Owner 1 Dec 2026: 2 to 4 hour stays on request, 10 to 20% off the night, by day. */
+export const SHORT_STAY_SUMMARY =
+  "Yes, you can book for a few hours, such as 2, 3 or 4 hours, if an apartment is free. Message us with the time you need. A short stay usually costs 10 to 20% less than the nightly price, depending on the day.";
+
 export const HOUSE_RULES = {
   visitors: "Visitors are allowed at all our apartments.",
   parties: "Some apartments allow parties, so tell us your plans before you book.",
   smoking: "Most apartments allow smoking. Ask us about the one you want.",
+  pets: "Well behaved, trained cats and dogs are welcome in every building and every apartment. Any damage a pet causes is paid by the guest.",
 } as const;
 
 export const ADVANCE_PERCENT = 50;
@@ -59,7 +90,13 @@ export const POWER_BACKUP_SUMMARY =
   "Every building has a large backup generator that runs the whole apartment, AC included. When the power goes, it takes about 30 seconds to a minute to start, and then everything is back on.";
 
 export const WIFI_SUMMARY =
-  "Every building has fiber internet from providers like Nayatel, StormFiber or PTCL. The slowest connection we have is 30 Mbps, and some apartments have 100 Mbps.";
+  "Every building has fiber internet from providers like Nayatel, StormFiber or PTCL. The slowest connection we have is 30 Mbps, and some apartments have 100 Mbps. Each apartment has its own private Wi-Fi, not shared with the building.";
+
+export const TV_SUMMARY =
+  "Yes. The TV in every apartment has Netflix and YouTube ready to use.";
+
+export const KITCHEN_KIT_SUMMARY =
+  "Every apartment has a fridge, an oven, a hot plate and an electric kettle, with plates, cutlery, glasses and cups.";
 
 export const LATE_ARRIVAL_SUMMARY =
   "Yes, guests check in at 2 or 3 AM all the time. Send us your flight time when you book and the apartment will be ready. Friday and Saturday nights are our busiest, so on a weekend tell us early.";

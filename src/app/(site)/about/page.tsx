@@ -6,6 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { getCachedBuildingsWithInventory } from "@/db/cached";
 import { site } from "@/data/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { ID_SUMMARY } from "@/data/policies";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/about");
@@ -61,8 +62,7 @@ export default async function AboutPage() {
         <section>
           <h2 className="text-xl font-semibold text-ink">How check-in works</h2>
           <p className="mt-3">
-            Every guest checks in with a CNIC or passport, original or a clear copy, nothing
-            else required. This is registered through Hotel Eye, the Punjab Police
+            Every guest checks in with a CNIC or passport, nothing else required. {ID_SUMMARY} This is registered through Hotel Eye, the Punjab Police
             guest-registration system, as required under the Punjab Information of Temporary
             Residents Act 2015. It is a legal requirement we comply with for every booking, not
             a house rule we impose.

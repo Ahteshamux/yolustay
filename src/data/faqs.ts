@@ -19,13 +19,20 @@ import {
   GOLD_CREST_AIRPORT_SUMMARY,
   HOT_WATER_HEATING_SUMMARY,
   HOUSE_RULES,
+  ID_DOCS,
+  KITCHEN_KIT_SUMMARY,
+  ID_SUMMARY,
+  idRuleFor,
   LATE_ARRIVAL_SUMMARY,
   LATE_CHECKOUT_SUMMARY,
   PAY_ON_ARRIVAL_SUMMARY,
   PAYMENT_METHODS_SUMMARY,
+  PHOTOS_SUMMARY,
   POWER_BACKUP_SUMMARY,
   RIDE_APPS_SUMMARY,
+  SHORT_STAY_SUMMARY,
   STAY_TIMES_SUMMARY,
+  TV_SUMMARY,
   VISIT_SUMMARY,
   WIFI_SUMMARY,
 } from "./policies";
@@ -55,7 +62,11 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "What documents do I need at check-in?",
-    a: "Just one document: a CNIC for Pakistani guests or a passport for foreign guests. An original or a clear photo or scan copy is accepted. This is the complete list for every Yolu Stay apartment, whether you're booking a Gold Crest flat or a Zameen Opal studio.",
+    a: `Just one document: ${ID_DOCS}. ${ID_SUMMARY}`,
+  },
+  {
+    q: "Will the apartment look the same as the photos?",
+    a: PHOTOS_SUMMARY,
   },
   {
     q: "Is self check-in available at Yolu Stay apartments?",
@@ -114,11 +125,11 @@ export const apartmentsFaqs: Faq[] = [
   },
   {
     q: "Is a soft copy of my ID accepted, or does it need to be original?",
-    a: "A soft copy (a clear photo or scan of your CNIC or passport) is accepted at check-in for any Yolu Stay apartment. The original works too; either is fine.",
+    a: `Both, depending on who you are in the group. ${ID_SUMMARY}`,
   },
   {
     q: "Which apartments have a washing machine and a full kitchen?",
-    a: "Every apartment at Gold Crest and Penta Square in DHA has a full kitchen with a stove and a washing machine. In the other buildings, check the listing photos or ask us about the one you like.",
+    a: `${KITCHEN_KIT_SUMMARY} Every apartment at Gold Crest and Penta Square in DHA also has a full kitchen with a stove and a washing machine. In the other buildings, ask us about a washing machine in the one you like.`,
   },
 ];
 
@@ -201,7 +212,7 @@ export const buildingFaqs: Record<string, Faq[]> = {
   "zameen-opal": [
     {
       q: "Is Zameen Opal good for a family visiting Shaukat Khanum?",
-      a: "Yes. Zameen Opal is about 4 to 5 km from Shaukat Khanum. The building has three passenger lifts and a cargo lift, and we keep a wheelchair in the basement. One gentleman from Faisalabad first called us because his wife couldn't walk and the guest houses he'd tried in Johar Town hadn't been kept well. Our caretaker met them with the wheelchair and took them up to the apartment. He now comes back two or three times a month for her checkups, and stays with us every time.",
+      a: "Yes. Zameen Opal is about a 10 minute drive from Shaukat Khanum. The building has three passenger lifts and a cargo lift, and we keep a wheelchair in the basement. One gentleman from Faisalabad first called us because his wife couldn't walk and the guest houses he'd tried in Johar Town hadn't been kept well. Our caretaker met them with the wheelchair and took them up to the apartment. He now comes back two or three times a month for her checkups, and stays with us every time.",
     },
     {
       q: "Can you house a big group at Zameen Opal?",
@@ -240,13 +251,14 @@ export const buildingFaqs: Record<string, Faq[]> = {
 export function apartmentDetailFaqs(input: {
   name: string;
   buildingName: string;
+  buildingSlug?: string;
   pricePkr: number;
 }): Faq[] {
-  const { name, buildingName, pricePkr } = input;
+  const { name, buildingName, buildingSlug, pricePkr } = input;
   return [
     {
       q: `What do I need to check in to ${name}?`,
-      a: `A CNIC or passport, original or a clear copy, nothing else. ${STAY_TIMES_SUMMARY} Verification happens once at reception, registered through Hotel Eye as Punjab law requires, and after that ${name} is yours privately for the stay.`,
+      a: `A CNIC or passport, nothing else. ${idRuleFor(buildingSlug)} ${STAY_TIMES_SUMMARY} Verification happens once at reception, registered through Hotel Eye as Punjab law requires, and after that ${name} is yours privately for the stay.`,
     },
     {
       q: `Is a deposit required for ${name}?`,
@@ -290,7 +302,7 @@ export const studioApartmentsFaqs: Faq[] = [
   },
   {
     q: "Do studio apartments have a full kitchen?",
-    a: "Most have a kitchenette (hob, fridge, sink) built into the same room rather than a separate full kitchen. Ask us for the specifics of the unit you're considering.",
+    a: `Most have a kitchenette built into the same room rather than a separate full kitchen. ${KITCHEN_KIT_SUMMARY}`,
   },
   {
     q: "Which buildings have studio apartments?",
@@ -321,7 +333,7 @@ export const oneBedroomApartmentsFaqs: Faq[] = [
   },
   {
     q: "Can I book a one-bedroom apartment for just one night?",
-    a: "Yes, one night is the minimum stay across every listing.",
+    a: "Yes. One night is the standard minimum across every listing, and shorter stays of a few hours are possible when an apartment is free.",
   },
   {
     q: "Is parking included with a one-bedroom apartment?",
@@ -375,7 +387,11 @@ export const twoAndThreeBedroomApartmentsFaqs: Faq[] = [
 export const dailyRentalFaqs: Faq[] = [
   {
     q: "Can I really book an apartment in Lahore for just one night?",
-    a: "Yes. One night is the minimum stay on every Yolu apartment. There's no lease and no agent to go through. Message us your one date and we'll confirm it in the same chat.",
+    a: "Yes. One night is the standard minimum on every Yolu apartment. There's no lease and no agent to go through. Message us your one date and we'll confirm it in the same chat.",
+  },
+  {
+    q: "Can I book an apartment for just a few hours?",
+    a: SHORT_STAY_SUMMARY,
   },
   {
     q: "Is a security deposit required for a nightly booking?",
@@ -503,7 +519,7 @@ export const joharTownApartmentsFaqs: Faq[] = [
   },
   {
     q: "How far are your Johar Town apartments from Shaukat Khanum?",
-    a: "Zameen Opal is about 4 to 5 km from Shaukat Khanum. If someone in your family uses a wheelchair or can't manage stairs, tell us when you book. We keep a wheelchair in the building, there are three passenger lifts and a cargo lift, and our caretaker will help you get upstairs.",
+    a: "Zameen Opal is about a 10 minute drive from Shaukat Khanum. If someone in your family uses a wheelchair or can't manage stairs, tell us when you book. We keep a wheelchair in the building, there are three passenger lifts and a cargo lift, and our caretaker will help you get upstairs.",
   },
   {
     q: "Can I see a Johar Town apartment before I book?",
@@ -528,6 +544,10 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
       {
         q: "When do I pay, and how much?",
         a: `You pay a ${ADVANCE_PERCENT}% advance to confirm the booking, and the remaining ${ADVANCE_PERCENT}% at check-in.`,
+      },
+      {
+        q: "Can I book for just a few hours?",
+        a: SHORT_STAY_SUMMARY,
       },
       {
         q: "Is the advance the same as a security deposit?",
@@ -589,7 +609,7 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Which ID do you need from me?",
-        a: "A CNIC for Pakistani guests or a passport for foreign guests. A clear photo or scan is accepted as well as the original.",
+        a: `${ID_DOCS.charAt(0).toUpperCase()}${ID_DOCS.slice(1)}. ${ID_SUMMARY}`,
       },
       {
         q: "Why do you ask for my ID at all?",
@@ -615,10 +635,12 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
   {
     title: "Inside the apartment",
     faqs: [
+      { q: "Will the apartment look the same as the photos?", a: PHOTOS_SUMMARY },
       { q: "What happens when there's load shedding?", a: POWER_BACKUP_SUMMARY },
       { q: "How fast is the Wi-Fi?", a: WIFI_SUMMARY },
       { q: "Is there hot water and heating?", a: HOT_WATER_HEATING_SUMMARY },
-      { q: "Can I cook and wash clothes?", a: "Every apartment at Gold Crest and Penta Square has a full kitchen, a stove and a washing machine. For other buildings, the listing photos show what's there, or just ask us." },
+      { q: "Can I cook and wash clothes?", a: `${KITCHEN_KIT_SUMMARY} Every apartment at Gold Crest and Penta Square also has a full kitchen, a stove and a washing machine. For other buildings, ask us about a washing machine.` },
+      { q: "Does the TV have Netflix?", a: TV_SUMMARY },
       { q: "Do you clean during the stay?", a: CLEANING_SUMMARY },
       { q: "We're a bigger group. Can we get extra mattresses?", a: EXTRA_MATTRESS_SUMMARY },
       { q: "Is there a pool or gym?", a: "In some buildings. Zameen Aurum has a pool and gym guests can use, Park House has a pool, and Gold Crest has a gym with a fee. For the rest, ask us." },
@@ -633,7 +655,7 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Can a woman travelling alone book an apartment?",
-        a: "Yes. Any guest aged 18 or older can book directly with a valid CNIC or passport, with no guardian needed.",
+        a: "Yes. Any guest aged 18 or older can book directly with a valid CNIC or passport, with no guardian needed. Every building has security around the clock, with both male and female guards, so women stay with us on their own all the time.",
       },
       {
         q: "Is there a camera anywhere inside the apartment?",
@@ -651,6 +673,7 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
       { q: "Can I have visitors in the apartment?", a: HOUSE_RULES.visitors },
       { q: "Are parties allowed?", a: `${HOUSE_RULES.parties} For events we may ask for a refundable amount, and we tell you before you confirm.` },
       { q: "Can I smoke in the apartment?", a: HOUSE_RULES.smoking },
+      { q: "Can I bring my cat or dog?", a: HOUSE_RULES.pets },
     ],
   },
   {

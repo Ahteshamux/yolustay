@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { ADVANCE_SUMMARY, AIRPORT_PICKUP_SUMMARY, CANCELLATION_SUMMARY, HOUSE_RULES, STAY_TIMES_SUMMARY } from "@/data/policies";
+import { ADVANCE_SUMMARY, AIRPORT_PICKUP_SUMMARY, CANCELLATION_SUMMARY, HOUSE_RULES, ID_SUMMARY, SHORT_STAY_SUMMARY, STAY_TIMES_SUMMARY } from "@/data/policies";
 import { getCachedApartments, getCachedBuildingsWithInventory, getCachedPosts } from "@/db/cached";
 
 export const revalidate = 60;
@@ -42,10 +42,11 @@ export async function GET() {
 ## Booking
 
 - Stays: booked by the night, one night minimum, at the same nightly rate however long the stay. No lease.
-- Check-in needs a CNIC or passport (original or a clear copy) and nothing else. Guests are registered through Hotel Eye, the Punjab Police guest-registration system, as Punjab law requires.
+- Short stays: ${SHORT_STAY_SUMMARY}
+- Check-in needs a CNIC or passport and nothing else. ${ID_SUMMARY} Guests are registered through Hotel Eye, the Punjab Police guest-registration system, as Punjab law requires.
 - Times: ${STAY_TIMES_SUMMARY}
 - No deposit on standard bookings.
-- House rules: ${HOUSE_RULES.visitors} ${HOUSE_RULES.parties} ${HOUSE_RULES.smoking}
+- House rules: ${HOUSE_RULES.visitors} ${HOUSE_RULES.parties} ${HOUSE_RULES.smoking} ${HOUSE_RULES.pets}
 - Payment: ${ADVANCE_SUMMARY}
 - Cancellation: ${CANCELLATION_SUMMARY}
 - Airport pickup: ${AIRPORT_PICKUP_SUMMARY}
