@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import { getCachedApartments } from "@/db/cached";
 import Analytics from "@/components/Analytics";
 import Clarity from "@/components/Clarity";
@@ -46,7 +47,7 @@ export default async function SiteLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@graph": [
               {

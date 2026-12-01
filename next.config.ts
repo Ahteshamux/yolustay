@@ -34,6 +34,48 @@ const remotePatterns = [
  */
 const canonicalHost = new URL(site.url).hostname;
 
+/**
+ * Content-Security-Policy.
+ *
+ * Defence in depth, not the primary XSS control — blog bodies are sanitised
+ * and JSON-LD is escaped at the source, which is what actually keeps injected
+ * markup off the page. What a CSP adds on top: an injected `<script src=…>`
+ * can only load from the origins named here, `<object>`/`<embed>` are gone,
+ * a planted `<base>` can't redirect relative URLs, and no other site can
+ * frame this one.
+ *
+ * `script-src` keeps `'unsafe-inline'` on purpose. The GA/Ads bootstrap in
+ * components/Analytics.tsx is an inline next/script, and Next emits its own
+ * inline hydration scripts; the nonce that would replace `'unsafe-inline'`
+ * forces every page to render dynamically, which throws away the static
+ * generation this site is built on. So this policy does not block an injected
+ * *inline* script — the sanitiser is what does that — but it does contain
+ * every other script-loading and exfiltration path.
+ *
+ * The allow-lists are the Google analytics/ads endpoints gtag talks to and
+ * the Supabase host that serves uploaded photos. `img-src https:` is
+ * deliberately broad: images are low risk and listings reference several
+ * Google pixel hosts, so enumerating them buys little.
+ */
+// next dev compiles with eval for hot-reload, which 'unsafe-eval' permits.
+// Production never needs it, so it is added only outside production.
+const scriptEval = process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'";
+
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${scriptEval} https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.gstatic.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://*.supabase.co",
+  "frame-src 'self' https://www.googletagmanager.com https://*.doubleclick.net",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const nextConfig: NextConfig = {
   /*
    * Next advertises itself in an "x-powered-by" header on every response.
@@ -169,6 +211,11 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // Restricts where scripts, frames and connections may come from, so
+          // an injection that got onto the page still can't load outside
+          // code, reframe the site or ship data elsewhere. See the csp note
+          // above for why script-src keeps 'unsafe-inline'.
+          { key: "Content-Security-Policy", value: csp },
         ],
       },
     ];

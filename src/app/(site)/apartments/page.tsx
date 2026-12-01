@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { getCachedApartments, getCachedBuildingsWithInventory } from "@/db/cached";
@@ -56,7 +57,7 @@ export default async function ApartmentsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
+          __html: jsonLd([
             {
               "@context": "https://schema.org",
               "@type": "ItemList",

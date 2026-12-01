@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import {
   getCachedApartmentsByBuilding,
@@ -215,7 +216,7 @@ export default async function BuildingPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
+          __html: jsonLd([
             {
               /*
                * The building as a place. The business schema is

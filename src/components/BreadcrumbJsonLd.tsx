@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import { site } from "@/data/site";
 
 /**
@@ -10,7 +11,7 @@ export default function BreadcrumbJsonLd({ name, path }: { name: string; path: s
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
+        __html: jsonLd({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [

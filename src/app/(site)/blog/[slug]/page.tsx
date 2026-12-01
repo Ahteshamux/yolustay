@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,6 +14,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { DEFAULT_OG_IMAGES, ogBase } from "@/lib/pageMetadata";
 import { countWord } from "@/lib/format";
 import { fillPostFigures } from "@/lib/postFigures";
+import { sanitizePostHtml } from "@/lib/sanitizeHtml";
 import { selectRelatedGuides } from "@/lib/internalLinking";
 import { slugsForPrerender } from "@/lib/prerender";
 import {
@@ -78,7 +80,11 @@ export default async function BlogPostPage({ params }: Props) {
   ]);
   const more = selectRelatedGuides(post.slug, all);
   // {price:slug} and friends become the unit's current rate; see postFigures.
-  const body = fillPostFigures(post.body ?? "", apartments, buildings.length);
+  // Sanitised last: the admin writes HTML, so the stored markup is reduced to
+  // the formatting tags the template styles before it is rendered raw below.
+  const body = sanitizePostHtml(
+    fillPostFigures(post.body ?? "", apartments, buildings.length),
+  );
 
   return (
     <>
@@ -193,7 +199,7 @@ export default async function BlogPostPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline: post.title,
@@ -227,7 +233,7 @@ export default async function BlogPostPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [

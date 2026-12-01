@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
@@ -5,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import RefundCards from "@/components/RefundCards";
-import { ADVANCE_PERCENT, CHECK_IN_TIME, CHECK_OUT_TIME, HOUSE_RULES } from "@/data/policies";
+import { ADVANCE_PERCENT, CHECK_IN_TIME, CHECK_OUT_TIME, HOUSE_RULES, ID_SUMMARY } from "@/data/policies";
 import { site } from "@/data/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,14 +28,14 @@ const steps = [
   },
   {
     title: "Check in and pay the rest",
-    body: "Pay the remaining balance and show a CNIC or passport once at reception, as an original or a clear copy. Your details are registered through Hotel Eye, as Punjab law requires, and the apartment is then yours privately.",
+    body: `Pay the remaining balance and show a CNIC or passport once at reception. ${ID_SUMMARY} Your details are registered through Hotel Eye, as Punjab law requires, and the apartment is then yours privately.`,
   },
 ];
 
 const included = [
   { term: "Check-in", value: `${CHECK_IN_TIME[0].toUpperCase()}${CHECK_IN_TIME.slice(1)}` },
   { term: "Check-out", value: `${CHECK_OUT_TIME[0].toUpperCase()}${CHECK_OUT_TIME.slice(1)}` },
-  { term: "Minimum stay", value: "One night" },
+  { term: "Minimum stay", value: "One night, or a few hours on request" },
   { term: "Payment", value: `${ADVANCE_PERCENT}% advance to confirm, and the remaining ${ADVANCE_PERCENT}% at check-in` },
   { term: "Booking fee", value: "None" },
   { term: "Deposit", value: "None on standard stays. For events or larger groups we may ask for a refundable amount, and we tell you before you confirm." },
@@ -115,7 +116,7 @@ export default function HowBookingWorksPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [

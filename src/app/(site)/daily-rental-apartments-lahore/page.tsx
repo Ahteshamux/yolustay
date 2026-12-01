@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
@@ -14,6 +15,7 @@ import { dailyRentalFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
 import StayPlanningGuides from "@/components/StayPlanningGuides";
 import { landingGuideSlugs } from "@/lib/internalLinking";
+import { ID_SUMMARY } from "@/data/policies";
 
 /**
  * The gap flagged repeatedly across this project's SEO work: nothing on the
@@ -87,8 +89,8 @@ export default async function DailyRentalPage() {
               standing between you and the unit.
             </p>
             <p>
-              Check-in is one verification at reception: a CNIC or passport, original or a clear
-              copy, nothing else. It is a legal requirement under Hotel Eye, the Punjab Police
+              Check-in is one verification at reception: a CNIC or passport, nothing else.{" "}
+              {ID_SUMMARY} It is a legal requirement under Hotel Eye, the Punjab Police
               guest-registration system, not a house policy, and it is the same for every stay
               length. After that the apartment is yours privately for however many nights you have
               booked.
@@ -153,7 +155,7 @@ export default async function DailyRentalPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [

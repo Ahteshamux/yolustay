@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import {
   getCachedApartmentBySlug,
@@ -304,6 +305,7 @@ export default async function ApartmentPage({ params }: Props) {
             faqs={apartmentDetailFaqs({
               name: apartment.name,
               buildingName: building?.name ?? "Yolu Stay",
+              buildingSlug: building?.slug,
               pricePkr: apartment.pricePkr,
             })}
           />
@@ -342,7 +344,7 @@ export default async function ApartmentPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             /*
              * The accommodation and what it costs are two separate things in
@@ -431,7 +433,7 @@ export default async function ApartmentPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [

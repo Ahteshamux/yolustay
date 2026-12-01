@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/jsonLd";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { photoLoadingFor } from "@/lib/photoLoading";
@@ -186,7 +187,7 @@ export default function ApartmentTypeLanding({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
