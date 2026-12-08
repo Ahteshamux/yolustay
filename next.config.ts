@@ -34,6 +34,9 @@ const remotePatterns = [
     ? [{ protocol: "https" as const, hostname: storageHost, pathname: STORAGE_PATH }]
     : []),
   { protocol: "https" as const, hostname: "*.r2.dev" },
+  // The bucket's custom domain, fixed so photos show even on a host that
+  // hasn't been given R2_PUBLIC_URL at build time.
+  { protocol: "https" as const, hostname: "images.yolustay.com" },
   ...(r2Host && !r2Host.endsWith(".r2.dev")
     ? [{ protocol: "https" as const, hostname: r2Host }]
     : []),
