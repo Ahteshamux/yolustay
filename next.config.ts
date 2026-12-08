@@ -19,10 +19,23 @@ const storageHost = process.env.SUPABASE_URL
   ? new URL(process.env.SUPABASE_URL).hostname
   : undefined;
 
+/*
+ * Photos now live on Cloudflare R2 (see src/lib/r2.ts). The same build-time
+ * caveat applies, so R2's own public subdomains are allowed as a floor and
+ * a custom domain is added when R2_PUBLIC_URL reaches the build.
+ */
+const r2Host = process.env.R2_PUBLIC_URL
+  ? new URL(process.env.R2_PUBLIC_URL).hostname
+  : undefined;
+
 const remotePatterns = [
   { protocol: "https" as const, hostname: "*.supabase.co", pathname: STORAGE_PATH },
   ...(storageHost && !storageHost.endsWith(".supabase.co")
     ? [{ protocol: "https" as const, hostname: storageHost, pathname: STORAGE_PATH }]
+    : []),
+  { protocol: "https" as const, hostname: "*.r2.dev" },
+  ...(r2Host && !r2Host.endsWith(".r2.dev")
+    ? [{ protocol: "https" as const, hostname: r2Host }]
     : []),
 ];
 

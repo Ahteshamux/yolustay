@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Image storage is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY — see README.",
+          "Image storage is not configured. Add the R2_* variables (or SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY) — see README.",
       },
       { status: 500 },
     );

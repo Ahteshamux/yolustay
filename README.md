@@ -57,17 +57,28 @@ Then sign in at **`/admin`**.
 
 ### 3. Turn on photo uploads
 
-In Supabase: **Storage → New bucket**, name it `yolu`, and tick **Public
-bucket** so the photos can be shown on the site.
+Photos are stored on **Cloudflare R2**, which never charges for downloads.
+(They used to be on Supabase Storage, whose free plan meters downloads at
+5 GB a month — a busy month went over it.)
 
-Then from **Project settings → API**, copy into `.env.local`:
+In Cloudflare: **R2 → Create bucket** (`yolu-photos`), then in the bucket's
+**Settings → Public access** connect a custom domain (best: it's cached on
+Cloudflare's CDN) or enable the r2.dev subdomain. Then **R2 → Manage API
+tokens → Create API token** with **Object Read & Write** on that bucket.
 
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY`
+Copy into `.env.local` and the host's environment:
 
-The service role key is a master key for your storage. Keep it in
-environment variables only — never commit it, never put `NEXT_PUBLIC_` in
-front of it.
+- `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+- `R2_BUCKET` and `R2_PUBLIC_URL` (the public address from above)
+
+Keep the keys in environment variables only — never commit them, never put
+`NEXT_PUBLIC_` in front of them.
+
+Without the R2 variables, uploads fall back to the Supabase bucket `yolu`
+(`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`). Photos uploaded there
+before the move are copied across, and every saved address in the database
+rewritten, by `npm run photos:to-r2` (dry run) then
+`npm run photos:to-r2 -- --apply`.
 
 ### 4. Set your WhatsApp number
 
