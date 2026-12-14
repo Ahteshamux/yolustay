@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import {
   getCachedApartments,
@@ -10,19 +12,19 @@ import ApartmentCard from "@/components/ApartmentCard";
 import CardGallery from "@/components/CardGallery";
 import SmartImage from "@/components/SmartImage";
 import { hasImage } from "@/data/imageManifest";
-import { resolveImageAlt } from "@/lib/seo";
+import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/data/site";
-import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import { homeFaqs } from "@/data/faqs";
 import { ADVANCE_PERCENT } from "@/data/policies";
-import BuildingLink from "@/components/BuildingLink";
 import RefundCards from "@/components/RefundCards";
 import { guestReviews } from "@/data/reviews";
 import { AREAS, inArea, type AreaKey } from "@/lib/areas";
-import HeroSearch from "@/components/HeroSearch";
+import HeroSearch, { MobileSearchPill } from "@/components/HeroSearch";
+import Icon, { type IconName } from "@/components/Icon";
+import { GUEST_FAVOURITES } from "@/data/guestFavourites";
 
 /**
  * Sixty seconds, not an hour.
@@ -37,13 +39,13 @@ import HeroSearch from "@/components/HeroSearch";
  */
 export const revalidate = 60;
 
-/**
- * The words live in src/data/pages.ts and can be overridden per page from
- * /admin/pages, so the title and description are editable without a deploy.
- */
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/");
 }
+
+/** The cheaper row: every apartment under this nightly price. */
+const BUDGET_PKR = 13_000;
+
 
 export default async function HomePage() {
   const [featured, buildings, apartments] = await Promise.all([
@@ -51,19 +53,34 @@ export default async function HomePage() {
     getCachedBuildings(),
     getCachedApartments(),
   ]);
+  // Only buildings with something to book: "Opus" with no units led to an empty search.
   const buildingsWithInventory = buildings.filter((b) =>
     apartments.some((a) => a.buildingSlug === b.slug),
   );
+  const buildingOf = (a: ApartmentRow) => buildings.find((b) => b.slug === a.buildingSlug);
+
+  const handpicked = featured.slice(0, 6);
+  const shown = new Set(handpicked.map((a) => a.slug));
+  const favourites = [
+    ...GUEST_FAVOURITES.map((slug) => apartments.find((a) => a.slug === slug)),
+    ...apartments.filter((a) => a.badge),
+    ...apartments,
+  ]
+    .filter((a): a is ApartmentRow => Boolean(a && !shown.has(a.slug)))
+    .filter((a, i, list) => list.findIndex((b) => b.slug === a.slug) === i)
+    .slice(0, 4);
+  favourites.forEach((a) => shown.add(a.slug));
+
+  const budgetAll = apartments.filter((a) => a.pricePkr > 0 && a.pricePkr < BUDGET_PKR);
+  const budget = budgetAll.filter((a) => !shown.has(a.slug)).slice(0, 4);
+
   const pick = photoPicker(apartments);
 
   return (
     <>
-      {/* Only buildings with something to book: "Opus" with no units led to an empty search. */}
       <Hero buildings={buildingsWithInventory} />
-      <TrustStrip />
 
-      {/* Featured apartments */}
-      <section className="section py-10 sm:py-20">
+      <section className="section pt-10 sm:pt-16">
         <Heading
           title={
             <>
@@ -72,47 +89,64 @@ export default async function HomePage() {
           }
           href="/apartments"
           linkLabel="Show all apartments"
-          linkOnPhone={false}
         />
-        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
-          {featured.slice(0, 6).map((apartment, index) => (
-            // Four on a phone: six full-width cards is a long way to the next section.
-            <div key={apartment.slug} className={index > 3 ? "hidden sm:block" : undefined}>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {handpicked.map((apartment, index) => (
+            <div key={apartment.slug} className={index > 2 ? "hidden sm:block" : undefined}>
               <ApartmentCard
                 apartment={apartment}
-                building={buildings.find((b) => b.slug === apartment.buildingSlug)}
-                // Below the hero: fetch the first row early, but leave high
-                // priority to the hero photo.
+                building={buildingOf(apartment)}
                 photoLoading={index < 3 ? "eager" : "lazy"}
               />
             </div>
           ))}
         </div>
-        <Link
-          href="/apartments"
-          className="mt-6 flex min-h-12 items-center justify-center rounded-2xl bg-cool text-sm font-semibold text-ink sm:hidden"
-        >
+        <Link href="/apartments" className="pill-link mt-5 w-full justify-center sm:hidden">
           Show all apartments
         </Link>
       </section>
 
+      {favourites.length > 0 && (
+        <CardRow
+          title="Guest favourites"
+          subtitle="The apartments our guests ask for again."
+          href="/apartments"
+          linkLabel="Show all apartments"
+          apartments={favourites}
+          buildingOf={buildingOf}
+        />
+      )}
+
+      {budget.length > 0 && (
+        <CardRow
+          title={`Stays under PKR ${BUDGET_PKR.toLocaleString()} a night`}
+          subtitle={`${budgetAll.length} apartments with the same housekeeping, backup power and security as every other stay.`}
+          href="/apartments"
+          linkLabel="Show all apartments"
+          apartments={budget}
+          buildingOf={buildingOf}
+        />
+      )}
+
       <Areas buildings={buildingsWithInventory} apartments={apartments} />
       <Buildings buildings={buildingsWithInventory} apartments={apartments} />
       <HowBookingWorks pick={pick} />
+      <Included />
+      <CancellationPolicy />
       <GuestReviews />
-      <Included pick={pick} />
 
-      {/* FAQ */}
-      <section className="section py-10 sm:py-20">
-        <div className="grid gap-2 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <Heading title="Everything you need to know" href="/faq" linkLabel="Visit the full FAQ" stacked />
+      <section className="section py-10 sm:py-16">
+        <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div>
+            <h2 className="title-xl">Everything you need to know</h2>
+            <Link href="/faq" className="pill-link mt-6">
+              Visit the full FAQ
+              <Icon name="arrow" direction="upRight" className="h-4 w-4" />
+            </Link>
+          </div>
           <FaqList faqs={homeFaqs} collapseAfter={5} group="home-faq" />
         </div>
       </section>
-
-      <Gallery pick={pick} />
-      <FinalCta />
-      <CancellationPolicy />
 
       <StickyWhatsApp
         message={`Hi ${site.name}! I'd like to book an apartment in Lahore. Can you share availability?`}
@@ -122,120 +156,154 @@ export default async function HomePage() {
   );
 }
 
-/* ─────────────────────────────────────────────────────────── */
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+
+const HERO_IMAGE = "/images/home/hero-living-room.jpg";
+
+const CATEGORIES: { label: string; href: string; icon: IconName }[] = [
+  { label: "All apartments", href: "/apartments", icon: "home" },
+  { label: "Studios", href: "/studio-apartments-lahore", icon: "bed" },
+  { label: "One bedroom", href: "/1-bedroom-apartments-lahore", icon: "building" },
+  { label: "Family stays", href: "/2-bedroom-apartments-lahore", icon: "user" },
+  { label: "Near the airport", href: "/buildings/gold-crest", icon: "airplane" },
+  { label: "Mall in building", href: "/buildings", icon: "bag" },
+  { label: "DHA", href: "/apartments-in-dha-lahore", icon: "location" },
+  { label: "Gulberg", href: "/apartments-in-gulberg-lahore", icon: "location" },
+  { label: "Johar Town", href: "/apartments-in-johar-town-lahore", icon: "location" },
+];
 
 function Hero({ buildings }: { buildings: BuildingRow[] }) {
   return (
-    <section className="relative overflow-hidden bg-paper pt-8 pb-5 sm:pt-16 sm:pb-16 md:pb-20">
-      <div className="section relative flex flex-col items-center text-center gap-0">
-
-        {/* Eyebrow Subheading */}
-        <p className="mb-2 block text-[11px] font-bold uppercase tracking-wide text-brand sm:text-sm sm:tracking-widest lg:whitespace-nowrap">
-          Serviced residences in Lahore&rsquo;s premium towers
-        </p>
-
-        {/* Main Heading (One Line on desktop) */}
-        <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl lg:whitespace-nowrap">
-          Luxury apartments in Lahore
+    <section className="mx-auto w-full max-w-[1440px] px-4 pt-3 sm:px-6 lg:px-10 lg:pt-6">
+      <div className="flex flex-col items-center text-center">
+        {/*
+          The keyword line is the h1, so the page still says what it is to
+          Google; "Your second home" is the large brand line under it.
+        */}
+        <h1 className="text-[15px] font-normal leading-snug text-ink sm:text-lg">
+          Luxury apartments in <strong className="font-bold">Lahore</strong>,
+          <br className="sm:hidden" /> booked on WhatsApp.
         </h1>
-
-        {/* Subheading (One Line on desktop) */}
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/65 sm:text-base font-medium lg:whitespace-nowrap">
-          Daily housekeeping, backup power, and 24/7 security. Booked instantly over WhatsApp.
+        <p className="mt-1 text-[60px] font-normal leading-[1] tracking-[-0.05em] text-ink sm:text-[96px] lg:text-[120px]">
+          Your second home
         </p>
-
-        {/* Centered Search Bar below subheading */}
-        <div className="relative z-10 mt-8 flex w-full justify-center">
-          <HeroSearch buildings={buildings} />
-        </div>
-
       </div>
+
+      {/* The photo clips itself, not the box around it, so the search popups can hang below the photo. */}
+      <div className="relative z-20 mt-5 aspect-[350/219] sm:mt-8 lg:aspect-[1360/480]">
+        <div className="absolute inset-0 overflow-hidden rounded-[28px] bg-paper-2 sm:rounded-[40px]">
+          {hasImage(HERO_IMAGE) && (
+            <Image
+              src={HERO_IMAGE}
+              alt="Bright open plan living room with a red armchair, dining table and tall windows"
+              fill
+              priority
+              sizes="(max-width: 1440px) 100vw, 1360px"
+              className="object-cover"
+            />
+          )}
+        </div>
+        <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 sm:inset-x-10">
+          <div className="mx-auto max-w-md lg:hidden">
+            <MobileSearchPill buildings={buildings} />
+          </div>
+          <div className="hidden justify-center lg:flex">
+            <HeroSearch buildings={buildings} />
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Browse apartments" className="mt-5 sm:mt-8">
+        <ul className="rail -mx-4 gap-1 px-4 sm:mx-0 sm:justify-between sm:px-0">
+          {CATEGORIES.map((c) => (
+            <li key={c.label} className="snap-start">
+              <Link
+                href={c.href}
+                className="flex min-w-[92px] flex-col items-center gap-2 rounded-2xl px-3 py-3 text-[13px] font-medium text-muted transition hover:bg-subtle hover:text-ink"
+              >
+                <Icon name={c.icon} className="h-6 w-6 text-ink" />
+                <span className="whitespace-nowrap">{c.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }
 
-function TrustStrip() {
-  const items = [
-    "No booking fees",
-    "Instant WhatsApp confirmation",
-    "Daily housekeeping",
-    "Backup power in every unit",
-    "Full refund 24 hours before check-in",
-  ];
-  // Three facts a phone visitor can take in at a glance. The hero line above
-  // already covers housekeeping and backup power.
-  const phoneItems = [
-    { label: "No booking fee", icon: "M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2ZM16 14h.01" },
-    { label: "Instant confirmation", icon: "M21 12a8 8 0 0 1-11.600 7.100L4 20l1-5A8 8 0 1 1 21 12ZM9 12l2 2 4-4" },
-    { label: "Refund 24h before", icon: "M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5" },
-  ];
-  return (
-    <>
-      <ul className="section grid grid-cols-3 gap-2 sm:hidden">
-        {phoneItems.map((item) => (
-          <li key={item.label} className="rounded-2xl bg-cool px-2.5 py-3 text-center">
-            <svg viewBox="0 0 24 24" className="mx-auto h-5 w-5 text-ink" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d={item.icon} />
-            </svg>
-            <p className="mt-1.5 text-[13px] font-medium leading-tight text-ink">{item.label}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="hidden bg-brand sm:block">
-        <div className="section flex flex-wrap justify-center gap-x-5 gap-y-1.5 py-3 text-sm font-semibold text-white lg:flex-nowrap lg:justify-between lg:text-[13px]">
-          {items.map((item) => (
-            <span key={item} className="flex items-center gap-2">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
-                <path d="m5 13 4 4L19 7" />
-              </svg>
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-    </>
-  );
-}
-
-/* The sections below share one quiet language: white page, words under photos, no boxes. */
+/* ── Shared pieces ───────────────────────────────────────────────────── */
 
 function Heading({
   title,
   subtitle,
   href,
   linkLabel,
-  stacked,
   external,
-  linkOnPhone = true,
+  dark,
 }: {
   title: React.ReactNode;
   subtitle?: string;
   href?: string;
   linkLabel?: string;
-  /** Keeps the link under the title, for a heading that sits in a narrow column. */
-  stacked?: boolean;
-  /** The link leaves the site, so it opens in a new tab. */
   external?: boolean;
-  /** Off when the page puts its own button below the content on a phone. */
-  linkOnPhone?: boolean;
+  dark?: boolean;
 }) {
   return (
-    <div className={`mb-6 flex flex-col gap-1 sm:mb-10 ${stacked ? "" : "sm:flex-row sm:items-end sm:justify-between sm:gap-10"}`}>
-      <div className="max-w-2xl">
-        <h2 className="text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">{title}</h2>
-        {subtitle && <p className="mt-2 text-sm leading-relaxed text-ink/60 sm:text-base">{subtitle}</p>}
+    <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+      <div className="max-w-4xl">
+        <h2 className={`title-xl ${dark ? "!text-white" : ""}`}>{title}</h2>
+        {subtitle && (
+          <p className={`mt-3 text-[15px] leading-relaxed sm:text-base ${dark ? "text-white/60" : "text-muted"}`}>
+            {subtitle}
+          </p>
+        )}
       </div>
       {href && linkLabel && (
         <Link
           href={href}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className={`min-h-11 shrink-0 items-center self-start text-sm font-semibold text-ink underline underline-offset-4 hover:text-ink/70 sm:inline-flex sm:self-auto ${linkOnPhone ? "inline-flex" : "hidden"}`}
+          className="pill-link hidden shrink-0 sm:inline-flex"
         >
           {linkLabel}
+          <Icon name="arrow" direction="upRight" className="h-4 w-4" />
         </Link>
       )}
     </div>
+  );
+}
+
+/** A row of four cards: a grid on desktop, a sideways rail on a phone. */
+function CardRow({
+  title,
+  subtitle,
+  href,
+  linkLabel,
+  apartments,
+  buildingOf,
+}: {
+  title: string;
+  subtitle: string;
+  href: string;
+  linkLabel: string;
+  apartments: ApartmentRow[];
+  buildingOf: (a: ApartmentRow) => BuildingRow | undefined;
+}) {
+  return (
+    <section className="section pt-12 sm:pt-20">
+      <Heading title={title} subtitle={subtitle} href={href} linkLabel={linkLabel} />
+      <div className="rail -mx-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        {apartments.map((apartment) => (
+          <div key={apartment.slug} className="w-[290px] shrink-0 snap-start sm:w-auto">
+            <ApartmentCard
+              apartment={apartment}
+              building={buildingOf(apartment)}
+              sizes="(max-width: 640px) 290px, (max-width: 1024px) 45vw, 290px"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -243,9 +311,9 @@ type Photo = { src: string; alt: string; href: string };
 type PickPhoto = (slug: string) => Photo | null;
 
 /**
- * Real apartment photos for the home page sections, each used once. A listing
- * that comes off the site is replaced by the next unused one, so removing an
- * apartment in the admin never leaves a hole.
+ * Hands out a different apartment's cover photo to each section, so the same
+ * room never appears twice. Asks for a slug by name; if that apartment is gone
+ * it falls back to the next unused one rather than leaving a hole.
  */
 function photoPicker(apartments: ApartmentRow[]): PickPhoto {
   const withPhotos = apartments.filter((a) => a.images[0]);
@@ -264,79 +332,7 @@ function photoPicker(apartments: ApartmentRow[]): PickPhoto {
   };
 }
 
-function PhotoFill({ photo, sizes }: { photo: Photo | null; sizes: string }) {
-  if (!photo) return null;
-  return <SmartImage src={photo.src} alt={photo.alt} sizes={sizes} className="object-cover" />;
-}
-
-function Gallery({ pick }: { pick: PickPhoto }) {
-  const tiles = [
-    {
-      photo: pick("studio-apartment-park-house-gulberg"),
-      place: "col-span-2 aspect-[4/3] lg:col-span-1 lg:row-span-2 lg:aspect-auto",
-      sizes: "(max-width: 1024px) 100vw, 370px",
-    },
-    {
-      photo: pick("1bhk-penta-square"),
-      place: "aspect-square lg:col-start-2 lg:row-start-1 lg:aspect-auto",
-      sizes: "(max-width: 1024px) 50vw, 370px",
-    },
-    {
-      photo: pick("gold-crest-1bhk-dark-theme"),
-      place: "aspect-square lg:col-start-2 lg:row-start-2 lg:aspect-auto",
-      sizes: "(max-width: 1024px) 50vw, 370px",
-    },
-    {
-      photo: pick("park-house-silver-leaf-one-bed"),
-      place: "col-span-2 aspect-[4/3] lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:aspect-auto",
-      sizes: "(max-width: 1024px) 100vw, 370px",
-    },
-  ];
-
-  return (
-    <section className="section py-10 sm:py-20">
-      <div className="mb-8 grid gap-5 sm:mb-10 lg:grid-cols-2 lg:items-start lg:gap-16">
-        <h2 className="text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
-          See inside our apartments
-        </h2>
-        <div>
-          <p className="max-w-lg text-sm leading-relaxed text-ink/65 sm:text-base">
-            Every photo is one of our own private apartments in Lahore. Open any of them to see the
-            full gallery and the price per night.
-          </p>
-          <Link
-            href="/apartments"
-            className="group mt-5 inline-flex items-center gap-3 rounded-full border border-ink/25 py-1.5 pl-5 pr-1.5 text-sm font-medium text-ink transition hover:border-ink"
-          >
-            View all apartments
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white transition group-hover:bg-brand">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden>
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </span>
-          </Link>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:h-[680px] lg:grid-cols-3 lg:grid-rows-2">
-        {tiles.map(
-          ({ photo, place, sizes }) =>
-            photo && (
-              <Link
-                key={photo.href}
-                href={photo.href}
-                className={`group relative block overflow-hidden rounded-2xl bg-paper-2 ${place}`}
-              >
-                <div className="absolute inset-0 transition duration-700 group-hover:scale-[1.03]">
-                  <PhotoFill photo={photo} sizes={sizes} />
-                </div>
-              </Link>
-            ),
-        )}
-      </div>
-    </section>
-  );
-}
+/* ── Where in Lahore ─────────────────────────────────────────────────── */
 
 const AREA_GUIDE: Record<AreaKey, { href: string; line: string; photos: string[] }> = {
   dha: {
@@ -376,39 +372,82 @@ const AREA_GUIDE: Record<AreaKey, { href: string; line: string; photos: string[]
 
 function Areas({ buildings, apartments }: { buildings: BuildingRow[]; apartments: ApartmentRow[] }) {
   return (
-    <section className="section py-10 sm:py-20">
+    <section className="section pt-12 sm:pt-20">
       <Heading
         title="Where in Lahore?"
         subtitle="Apartments in DHA, Gulberg and Johar Town, each area suited to a different kind of trip."
       />
-      <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+      <div className="rail -mx-4 px-4 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
         {(Object.keys(AREAS) as AreaKey[]).map((key) => {
           const { buildings: inBuildings, units } = inArea(key, buildings, apartments);
           if (!units.length) return null;
           const guide = AREA_GUIDE[key];
-          // The chosen photos first, then any other listing in the area, so the
-          // card still fills if one of them comes off the site.
           const chosen = guide.photos
             .map((slug) => units.find((u) => u.slug === slug))
             .filter((u): u is ApartmentRow => Boolean(u?.images[0]));
-          const shown = [...chosen, ...units.filter((u) => u.images[0] && !chosen.includes(u))].slice(0, 5);
+          const photos = [...chosen, ...units.filter((u) => u.images[0] && !chosen.includes(u))].slice(0, 5);
           return (
-            <Link key={key} href={guide.href} draggable={false} className="group block">
-              <div className="aspect-square overflow-hidden rounded-2xl bg-paper-2">
+            <Link
+              key={key}
+              href={guide.href}
+              draggable={false}
+              className="group block w-[290px] shrink-0 snap-start rounded-3xl bg-white p-2 md:w-auto"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-[18px] bg-paper-2">
                 <CardGallery
-                  images={shown.map((u) => u.images[0])}
-                  alts={shown.map((u) => resolveImageAlt(u, 0, `${u.name} in ${AREAS[key].name}, Lahore`))}
+                  images={photos.map((u) => u.images[0])}
+                  alts={photos.map((u) => resolveImageAlt(u, 0, `${u.name} in ${AREAS[key].name}, Lahore`))}
                   alt={`Apartments in ${AREAS[key].name}, Lahore`}
                   label={AREAS[key].name}
-                  sizes="(max-width: 1024px) 100vw, 370px"
+                  sizes="(max-width: 768px) 290px, 400px"
                 />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-ink group-hover:underline group-hover:underline-offset-4">
-                {AREAS[key].name}
-              </h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink/60">{guide.line}</p>
-              <p className="mt-1 text-[15px] text-ink/60">
-                {units.length} apartments in {inBuildings.map((b) => b.name).join(", ")}
+              <div className="px-2.5 pb-3 pt-4">
+                <h3 className="flex items-center justify-between text-lg font-semibold text-ink">
+                  {AREAS[key].name}
+                  <Icon name="arrow" direction="right" className="h-5 w-5 transition group-hover:translate-x-0.5" />
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{guide.line}</p>
+                <p className="mt-2 text-sm font-semibold text-ink">
+                  {units.length} apartments in {inBuildings.map((b) => b.name).join(", ")}
+                </p>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* ── Buildings ───────────────────────────────────────────────────────── */
+
+function Buildings({ buildings, apartments }: { buildings: BuildingRow[]; apartments: ApartmentRow[] }) {
+  return (
+    <section className="section pt-12 sm:pt-20">
+      <Heading title="Browse by building" href="/buildings" linkLabel="Show all buildings" />
+      <div className="rail -mx-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        {buildings.map((building) => {
+          const count = apartments.filter((a) => a.buildingSlug === building.slug).length;
+          return (
+            <Link
+              key={building.slug}
+              href={`/buildings/${building.slug}`}
+              className="group block w-[200px] shrink-0 snap-start sm:w-auto"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-subtle">
+                <div className="absolute inset-0 transition duration-700 group-hover:scale-[1.03]">
+                  <SmartImage
+                    src={building.image}
+                    alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
+                    label={building.name}
+                    sizes="(max-width: 640px) 200px, 240px"
+                  />
+                </div>
+              </div>
+              <h3 className="mt-3 font-semibold text-ink">{building.name}</h3>
+              <p className="mt-0.5 text-sm text-muted">
+                {building.area}, {count} {count === 1 ? "apartment" : "apartments"}
               </p>
             </Link>
           );
@@ -418,26 +457,7 @@ function Areas({ buildings, apartments }: { buildings: BuildingRow[]; apartments
   );
 }
 
-function Buildings({ buildings, apartments }: { buildings: BuildingRow[]; apartments: ApartmentRow[] }) {
-  return (
-    <section className="section py-10 sm:py-20">
-      <Heading title="Browse by building" href="/buildings" linkLabel="Show all buildings" />
-      {/* A plain list rather than a sideways rail: every building is one tap away on a phone. */}
-      <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 sm:gap-y-5 lg:grid-cols-3">
-        {buildings.map((building) => {
-          const count = apartments.filter((a) => a.buildingSlug === building.slug).length;
-          return (
-            <BuildingLink
-              key={building.slug}
-              building={building}
-              detail={`${building.area}, ${count} ${count === 1 ? "apartment" : "apartments"}`}
-            />
-          );
-        })}
-      </div>
-    </section>
-  );
-}
+/* ── How booking works ───────────────────────────────────────────────── */
 
 const BOOKING_IMAGE = "/images/home/booking-on-whatsapp.jpg";
 
@@ -448,130 +468,77 @@ function HowBookingWorks({ pick }: { pick: PickPhoto }) {
     { title: `Pay ${ADVANCE_PERCENT}% to confirm`, body: `The advance is part of your stay price. You pay the remaining ${ADVANCE_PERCENT}% at check-in.` },
     { title: "Check in with your ID", body: "One CNIC or passport check at reception, and then the apartment is yours." },
   ];
+  const fallback = hasImage(BOOKING_IMAGE) ? null : pick("zameen-aurum-1bhk-black-gold");
 
   return (
-    <section className="section py-10 sm:py-20">
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <Heading title="How booking works" subtitle="Know exactly what you pay before you send any money." />
-          <ol className="space-y-7">
+    <section className="section pt-12 sm:pt-20">
+      <div className="grid gap-2 rounded-[32px] bg-white p-2 lg:grid-cols-[1fr_1.15fr] lg:gap-6 lg:p-3">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-paper-2 lg:aspect-auto lg:min-h-[520px]">
+          {/* AI-generated illustration of booking. Never pair it with a review or present her as a real guest. */}
+          {fallback ? (
+            <SmartImage src={fallback.src} alt={fallback.alt} sizes="(max-width: 1024px) 100vw, 560px" />
+          ) : (
+            <SmartImage
+              src={BOOKING_IMAGE}
+              alt="A woman booking her stay on her phone, with apartment keys and a cup of chai on the table"
+              sizes="(max-width: 1024px) 100vw, 560px"
+            />
+          )}
+        </div>
+        <div className="flex flex-col justify-center px-4 pb-6 pt-4 sm:px-8 lg:py-10 lg:pr-12">
+          <h2 className="title-xl">How booking works</h2>
+          <p className="mt-3 text-[15px] text-muted sm:text-base">Know exactly what you pay before you send any money.</p>
+          <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
             {steps.map((step, index) => (
-              <li key={step.title} className="flex gap-5">
-                <span className="w-5 shrink-0 text-lg font-semibold text-ink">{index + 1}</span>
-                <div>
-                  <h3 className="text-lg font-semibold leading-snug text-ink">{step.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ink/60">{step.body}</p>
-                </div>
+              <li key={step.title}>
+                <span className="text-[28px] font-normal leading-none tracking-[-0.03em] text-brand">{index + 1}</span>
+                <h3 className="mt-3 font-semibold leading-snug text-ink">{step.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{step.body}</p>
               </li>
             ))}
           </ol>
-          <Link
-            href="/how-booking-works"
-            className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4 hover:text-ink/70"
-          >
-            Read the full booking terms
-          </Link>
-        </div>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-2">
-          {/* AI-generated illustration of booking. Never pair it with a review or present her as a real guest. */}
-          {hasImage(BOOKING_IMAGE) ? (
-            <SmartImage src={BOOKING_IMAGE} alt="A woman booking her stay on her phone, with apartment keys and a cup of chai on the table" sizes="(max-width: 1024px) 100vw, 540px" />
-          ) : (
-            <PhotoFill photo={pick("zameen-aurum-1bhk-black-gold")} sizes="(max-width: 1024px) 100vw, 540px" />
-          )}
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <WhatsAppButton message={`Hi ${site.name}! I'd like to book an apartment. My dates are: `}>
+              Book on WhatsApp
+            </WhatsAppButton>
+            <Link
+              href="/how-booking-works"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4 hover:text-ink/70"
+            >
+              Read the full booking terms
+            </Link>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function CancellationPolicy() {
-  return (
-    <section className="section py-10 sm:py-20">
-      <Heading
-        title="If your plans change"
-        subtitle="Our cancellation policy is simple. Tell us in the same WhatsApp chat you booked in, and your refund depends only on when you let us know."
-      />
-      <RefundCards />
-    </section>
-  );
-}
+/* ── Included ────────────────────────────────────────────────────────── */
 
-function GuestReviews() {
-  const [lead, ...others] = guestReviews;
-  const stars = (
-    <div className="text-sm tracking-wider text-brand" role="img" aria-label="5 out of 5 stars">
-      <span aria-hidden>★★★★★</span>
-    </div>
-  );
-
-  return (
-    <section className="section py-10 sm:py-20">
-      <Heading title="What guests say on Google" href={site.google.profile} linkLabel="Read all reviews on Google" external />
-      <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-        {/* One guest told large, in their own words, so this reads as a story rather than a row of cards. */}
-        <figure>
-          {stars}
-          <blockquote className="mt-4 text-xl font-medium leading-snug tracking-tight text-ink sm:text-3xl">
-            {lead.text}
-          </blockquote>
-          <figcaption className="mt-5 text-[15px] text-ink/60">
-            <span className="font-semibold text-ink">{lead.name}</span>
-            {lead.stayedAt && <>, stayed at {lead.stayedAt}</>}
-          </figcaption>
-        </figure>
-        <div className="space-y-8">
-          {others.map((review) => (
-            <figure key={review.name}>
-              {stars}
-              <blockquote className="mt-2.5 text-[15px] leading-relaxed text-ink/75">{review.text}</blockquote>
-              <figcaption className="mt-2.5 text-[15px] font-semibold text-ink">{review.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const INCLUDED_ICONS = {
-  bed: "M3 19v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 17h18M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M9 12V9.500h6V12",
-  bell: "M4 17h16M6 17a6 6 0 0 1 12 0M12 11V8M10 8h4M3 20h18",
-  bolt: "M13 3 6 13.500h5L10 21l7-10.500h-5L13 3Z",
-  car: "M5 17h14M4 13l2-6a2 2 0 0 1 1.900-1.400h8.200A2 2 0 0 1 18 7l2 6M4 13h16v4H4v-4ZM6 17v2M18 17v2M7.500 15h.01M16.500 15h.01",
-  shield: "M12 3 5 6v5.500c0 4.400 3 7.700 7 9.500 4-1.800 7-5.100 7-9.500V6l-7-3Z",
-  bag: "M6 8h12l1 12H5L6 8ZM9 8V6.500a3 3 0 0 1 6 0V8",
-} as const;
-
-function Included({ pick }: { pick: PickPhoto }) {
-  const items = [
-    { icon: "bed", title: "Daily housekeeping", body: "Cleaning, fresh linen and towels, included in the rate." },
+function Included() {
+  const items: { icon: IconName; title: string; body: string }[] = [
+    { icon: "home", title: "Daily housekeeping", body: "Cleaning, fresh linen and towels, included in the rate." },
+    { icon: "bolt", title: "Backup power in every unit", body: "Generator and UPS cover, so the AC and Wi-Fi stay on." },
+    { icon: "shieldCheck", title: "Building security", body: "CCTV, access control and guards on the residential floors." },
     { icon: "bell", title: "Reception, day and night", body: "Staffed desks and lift access at every hour, in every building." },
-    { icon: "bolt", title: "Backup power", body: "Generator and UPS cover, so the AC and Wi-Fi stay on." },
     { icon: "car", title: "Covered parking", body: "Secure basement or covered bays for your stay." },
-    { icon: "shield", title: "Building security", body: "CCTV, access control and guards on the residential floors." },
     { icon: "bag", title: "Groceries and food", body: "Supermarkets and restaurants downstairs or a minute's walk away." },
-  ] as const;
+    { icon: "chat", title: "Instant WhatsApp confirmation", body: "Know exactly what you pay before you send any money." },
+    { icon: "wallet", title: "No booking fees", body: "We confirm what is free and what it costs in the same chat." },
+  ];
 
   return (
-    <section className="section py-10 sm:py-20">
+    <section className="section pt-12 sm:pt-20">
       <Heading title="Included in every stay" />
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-        <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-paper-2">
-          <PhotoFill photo={pick("indigo-one-bed")} sizes="(max-width: 640px) 100vw, 560px" />
-        </div>
-        <div className="relative hidden aspect-[3/2] overflow-hidden rounded-2xl bg-paper-2 sm:block">
-          <PhotoFill photo={pick("park-house-one-1bhk-cozy-flat-gulberg")} sizes="560px" />
-        </div>
-      </div>
-      <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:mt-12 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-10">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
         {items.map((item) => (
-          <div key={item.title}>
-            <svg viewBox="0 0 24 24" className="h-7 w-7 text-ink" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d={INCLUDED_ICONS[item.icon]} />
-            </svg>
-            <h3 className="mt-3 font-semibold leading-snug text-ink">{item.title}</h3>
-            <p className="mt-1 text-[15px] leading-relaxed text-ink/60">{item.body}</p>
+          <div key={item.title} className="rounded-3xl bg-white p-5 sm:p-7">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-paper-2 text-ink">
+              <Icon name={item.icon} className="h-[22px] w-[22px]" />
+            </span>
+            <h3 className="mt-5 text-[15px] font-bold leading-snug text-ink sm:text-base">{item.title}</h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted sm:text-sm">{item.body}</p>
           </div>
         ))}
       </div>
@@ -579,25 +546,65 @@ function Included({ pick }: { pick: PickPhoto }) {
   );
 }
 
-function FinalCta() {
+/* ── Cancellation ────────────────────────────────────────────────────── */
+
+function CancellationPolicy() {
   return (
-    <section className="section py-10 sm:py-20">
-      <div className="rounded-card bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
-        <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-          Tell us your dates. We’ll send you what’s free tonight
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white sm:text-base">
-          No forms, no sign-ups, no waiting on email. One WhatsApp message and
-          we’ll come back with photos, prices and availability.
-        </p>
-        <WhatsAppButton
-          message={`Hi ${site.name}! I'd like to book an apartment. My dates are: `}
-          variant="ink"
-          className="mt-8 !px-8 !py-4 !text-base"
-        >
-          Message us on WhatsApp
-        </WhatsAppButton>
+    <section className="section pt-12 sm:pt-20">
+      <div className="grid gap-8 rounded-[32px] bg-ink p-6 sm:p-10 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-12 lg:p-14">
+        <div>
+          <h2 className="title-xl !text-white">If your plans change</h2>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/60 sm:text-base">
+            Our cancellation policy is simple. Tell us in the same WhatsApp chat you booked in, and
+            your refund depends only on when you let us know.
+          </p>
+        </div>
+        <RefundCards tone="dark" />
       </div>
+    </section>
+  );
+}
+
+/* ── Reviews ─────────────────────────────────────────────────────────── */
+
+function GuestReviews() {
+  return (
+    <section className="section pt-12 sm:pt-20">
+      <Heading
+        title="What guests say on Google"
+        href={site.google.profile}
+        linkLabel="Read all reviews on Google"
+        external
+      />
+      <div className="rail -mx-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        {guestReviews.map((review) => (
+          <figure
+            key={review.name}
+            className="flex w-[300px] shrink-0 snap-start flex-col rounded-3xl bg-white p-6 sm:w-auto sm:p-7"
+          >
+            <div className="flex gap-0.5 text-brand" role="img" aria-label="5 out of 5 stars">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Icon key={i} name="star" className="h-4 w-4" />
+              ))}
+            </div>
+            <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/80">{review.text}</blockquote>
+            <figcaption className="mt-5">
+              <span className="block text-[15px] font-bold text-ink">{review.name}</span>
+              <span className="text-[13px] text-muted">
+                {review.stayedAt ? `Stayed at ${review.stayedAt}` : "Google review"}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <a
+        href={site.google.profile}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pill-link mt-5 w-full justify-center sm:hidden"
+      >
+        Read all reviews on Google
+      </a>
     </section>
   );
 }

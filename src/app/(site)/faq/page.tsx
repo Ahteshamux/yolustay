@@ -21,29 +21,32 @@ export default function FaqPage() {
         subtitle="Straight answers on payment, refunds, ID, privacy and getting to your apartment"
       />
 
-      <div className="section max-w-3xl py-6 sm:py-10">
-        <nav aria-label="Topics" className="flex flex-wrap gap-2">
+      <div className="section grid gap-8 pb-16 pt-6 sm:pb-24 sm:pt-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
+        <div>
+        <nav aria-label="Topics" className="flex flex-wrap gap-2 lg:sticky lg:top-24 lg:flex-col lg:items-start">
           {faqPageGroups.map((group) => (
             <a
               key={group.title}
               href={`#${slug(group.title)}`}
-              className="rounded-full border border-line/25 px-3.5 py-2 text-sm font-medium text-ink/70 transition hover:border-ink hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-full bg-white px-[18px] text-sm font-semibold text-ink transition hover:bg-subtle"
             >
               {group.title}
             </a>
           ))}
         </nav>
+        </div>
 
+        <div className="min-w-0">
         {faqPageGroups.map((group) => (
-          <section key={group.title} id={slug(group.title)} className="mt-12 scroll-mt-24">
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">{group.title}</h2>
+          <section key={group.title} id={slug(group.title)} className="mb-12 scroll-mt-24 sm:mb-16">
+            <h2 className="title-md mb-5">{group.title}</h2>
             <FaqList faqs={group.faqs} schema={false} />
           </section>
         ))}
 
-        <section className="mt-14 rounded-[28px] bg-cool p-7 text-center sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight">Didn&rsquo;t find your question?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink/70">
+        <section className="rounded-3xl bg-ink p-7 text-center text-white sm:p-10">
+          <h2 className="title-md !text-white">Didn&rsquo;t find your question?</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-white/65">
             Ask us on WhatsApp and we will answer in the same chat.
           </p>
           <WhatsAppButton
@@ -53,6 +56,7 @@ export default function FaqPage() {
             Ask on WhatsApp
           </WhatsAppButton>
         </section>
+        </div>
       </div>
 
       <script

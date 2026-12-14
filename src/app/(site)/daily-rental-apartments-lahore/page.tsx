@@ -53,22 +53,22 @@ export default async function DailyRentalPage() {
         subtitle="Furnished apartments booked by the night. No lease, no deposit on standard stays, no agent. Studios to 3-bedrooms across DHA, Gulberg and Johar Town, confirmed on WhatsApp in minutes."
       />
 
-      <section className="section pb-2 pt-5 sm:pt-8">
-        <div className="grid gap-1.5 sm:grid-cols-3 sm:gap-8">
-          <div className="flex flex-wrap items-baseline gap-x-2 sm:block">
-            <p className="text-base font-semibold sm:text-3xl sm:tracking-tight">1 night</p>
-            <p className="text-[15px] text-ink/60 sm:mt-1 sm:text-sm">minimum stay, with no lease</p>
+      <section className="section pb-2 pt-6 sm:pt-8">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          <div className="rounded-[20px] bg-white px-3.5 py-4 sm:rounded-3xl sm:px-6 sm:py-6">
+            <p className="text-lg font-extrabold tracking-[-0.02em] sm:text-3xl">1 night</p>
+            <p className="mt-1 text-[13px] leading-snug text-muted sm:text-[15px]">minimum stay, with no lease</p>
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-2 sm:block">
-            <p className="text-base font-semibold sm:text-3xl sm:tracking-tight">No deposit</p>
-            <p className="text-[15px] text-ink/60 sm:mt-1 sm:text-sm">on standard stays</p>
+          <div className="rounded-[20px] bg-white px-3.5 py-4 sm:rounded-3xl sm:px-6 sm:py-6">
+            <p className="text-lg font-extrabold tracking-[-0.02em] sm:text-3xl">No deposit</p>
+            <p className="mt-1 text-[13px] leading-snug text-muted sm:text-[15px]">on standard stays</p>
           </div>
           {lowest && (
-            <div className="flex flex-wrap items-baseline gap-x-2 sm:block">
-              <p className="text-base font-semibold sm:text-3xl sm:tracking-tight">
+            <div className="rounded-[20px] bg-white px-3.5 py-4 sm:rounded-3xl sm:px-6 sm:py-6">
+              <p className="text-lg font-extrabold tracking-[-0.02em] sm:text-3xl">
                 PKR {lowest.pricePkr.toLocaleString()}
               </p>
-              <p className="text-[15px] text-ink/60 sm:mt-1 sm:text-sm">
+              <p className="mt-1 text-[13px] leading-snug text-muted sm:text-[15px]">
                 lowest nightly rate, at {lowestBuilding?.name ?? "one of the buildings we have apartments in"}
               </p>
             </div>
@@ -79,7 +79,7 @@ export default async function DailyRentalPage() {
       {/* On a phone the apartments come first: most visitors arrive from an ad to see what is available. */}
       <div className="flex flex-col">
         <section className="section pb-10 pt-8 sm:pb-12">
-          <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink/70">
+          <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-muted sm:text-[17px]">
             <p>
               A nightly booking here is simple: you message us the
               dates and the apartment you want, and we confirm the price in the same WhatsApp
@@ -104,8 +104,8 @@ export default async function DailyRentalPage() {
         </section>
 
         <section className="section pb-10 sm:pb-14">
-          <h2 className="mb-5 text-2xl font-semibold tracking-tight">Where a nightly stay makes sense</h2>
-          <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 sm:gap-y-5 lg:grid-cols-3">
+          <h2 className="title-md mb-6">Where a nightly stay makes sense</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {buildingsWithInventory.map((b) => (
               <BuildingLink key={b.slug} building={b} detail={b.area} />
             ))}
@@ -113,16 +113,16 @@ export default async function DailyRentalPage() {
         </section>
 
         <section className="section pb-10 pt-6 max-sm:order-first sm:pb-16 sm:pt-0">
-          <div className="mb-5 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold tracking-tight">Tonight&apos;s lowest rates</h2>
-            <Link href="/apartments" className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold underline underline-offset-4 hover:text-ink/70">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="title-md">Tonight&apos;s lowest rates</h2>
+            <Link href="/apartments" className="pill-link shrink-0">
               Show all
             </Link>
           </div>
           <ShowMore
             initial={4}
             label={`Show all ${cheapest.length} of the lowest rates`}
-            className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
           >
             {cheapest.map((a, index) => (
               <ApartmentCard
@@ -138,9 +138,9 @@ export default async function DailyRentalPage() {
 
       <StayPlanningGuides slugs={landingGuideSlugs["/daily-rental-apartments-lahore"]} />
 
-      <section className="section pb-6 sm:pb-16">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Common questions</h2>
-        <div className="max-w-3xl">
+      <section className="section pb-10 pt-6 sm:pb-24">
+        <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="title-xl">Common questions</h2>
           <FaqList faqs={dailyRentalFaqs} />
         </div>
       </section>

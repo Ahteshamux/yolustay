@@ -5,6 +5,9 @@ import {
   getCachedBuildings,
 } from "@/db/cached";
 import Link from "next/link";
+import Icon from "@/components/Icon";
+import BuildingMap from "@/components/BuildingMap";
+import { splitNearby } from "@/lib/nearby";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
 import ShowMore from "@/components/ShowMore";
@@ -89,8 +92,8 @@ export default async function BuildingPage({ params }: Props) {
   return (
     <>
       <RefCode code={listingRefCode(building.name)} />
-      <section className="section pb-4 sm:pt-6">
-        <nav aria-label="Breadcrumb" className="mb-4 hidden items-center gap-1.5 text-xs text-muted sm:flex">
+      <section className="section pb-4 pt-2 lg:pt-4">
+        <nav aria-label="Breadcrumb" className="mb-5 hidden items-center gap-1.5 text-sm text-muted sm:flex">
           <Link href="/" className="hover:text-ink">Home</Link>
           <span aria-hidden>/</span>
           <Link href="/buildings" className="hover:text-ink">Buildings</Link>
@@ -98,20 +101,11 @@ export default async function BuildingPage({ params }: Props) {
           <span className="font-medium text-ink">{building.name}</span>
         </nav>
 
-        <div className="relative -mx-4 aspect-[16/10] overflow-hidden bg-paper-2 sm:mx-0 sm:aspect-[21/9] sm:rounded-2xl">
-          <SmartImage
-            src={building.image}
-            alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
-            label={building.name}
-            sizes="(max-width: 1200px) 100vw, 1150px"
-            priority
-          />
-        </div>
-
-        <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        <h1 className="title-xl max-w-4xl">
           {resolveH1(building, building.name)}
         </h1>
-        <p className="mt-2 text-[15px] text-ink/60">
+        <p className="mt-3 flex flex-wrap items-center gap-x-1.5 text-[15px] text-muted sm:text-[17px]">
+          <Icon name="location" className="h-[18px] w-[18px] shrink-0" />
           {building.area}, {building.city}
           {units.length > 0 && (
             <>
@@ -121,7 +115,18 @@ export default async function BuildingPage({ params }: Props) {
             </>
           )}
         </p>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink/70 sm:text-base">{building.blurb}</p>
+
+        <div className="relative mt-6 aspect-[358/260] overflow-hidden rounded-3xl bg-paper-2 sm:aspect-[21/9]">
+          <SmartImage
+            src={building.image}
+            alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
+            label={building.name}
+            sizes="(max-width: 1200px) 100vw, 1150px"
+            priority
+          />
+        </div>
+
+        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-[17px]">{building.blurb}</p>
 
         <WhatsAppButton
           message={`Hi ${site.name}! I'm interested in an apartment at ${building.name}, ${building.area}. What's available?`}
@@ -138,12 +143,12 @@ export default async function BuildingPage({ params }: Props) {
        * side by side.
        */}
       <div className="flex flex-col">
-        <div className="section grid gap-10 py-10 max-lg:pt-2 lg:grid-cols-[1.6fr_minmax(280px,1fr)] lg:items-start lg:py-12">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">About {building.name}</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink/70 sm:text-base">{building.about}</p>
+        <div className="section grid gap-4 py-10 max-lg:pt-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start lg:gap-6 lg:py-16">
+          <div className="rounded-3xl bg-white p-6 sm:p-8">
+            <h2 className="title-md">About {building.name}</h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted sm:text-[17px]">{building.about}</p>
             {areaLink && (
-              <p className="mt-3 text-sm leading-relaxed text-ink/70">
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">
                 To compare other places in the same area, browse our{" "}
                 <Link href={areaLink.href} className="font-semibold underline underline-offset-4">
                   {areaLink.label}
@@ -152,20 +157,27 @@ export default async function BuildingPage({ params }: Props) {
             )}
             <BuildingDisclaimer building={building} className="mt-4" />
           </div>
-          <div className="rounded-[28px] bg-cool p-7">
-            <h2 className="text-xl font-semibold tracking-tight">What’s nearby</h2>
-            <ul className="mt-3 space-y-2">
-              {building.nearby.map((n) => (
-                <li key={n} className="text-[15px] text-ink/70">
-                  {n}
-                </li>
-              ))}
-            </ul>
+          <div className="grid gap-2.5">
+            <BuildingMap building={building} />
+            {building.nearby.length > 0 && (
+              <div className="rounded-3xl bg-white px-5 py-5 sm:px-6">
+                <h2 className="text-lg font-bold tracking-tight">What’s nearby</h2>
+                <ul className="mt-2">
+                  {building.nearby.map(splitNearby).map((n) => (
+                    <li key={n.place} className="flex items-center gap-3 py-2.5">
+                      <Icon name={/airport/i.test(n.place) ? "airplane" : "location"} className="h-5 w-5 shrink-0" />
+                      <span className="min-w-0 flex-1 text-[15px] font-medium text-ink">{n.place}</span>
+                      {n.time && <span className="shrink-0 text-sm font-semibold text-muted">{n.time}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
         <section className="section pb-10 max-lg:order-first max-lg:pt-8">
-          <h2 className="mb-5 text-2xl font-semibold tracking-tight">
+          <h2 className="title-md mb-6">
             Apartments in {building.name}
           </h2>
           <BuildingDisclaimer building={building} short className="-mt-2 mb-6 lg:hidden" />
@@ -173,16 +185,16 @@ export default async function BuildingPage({ params }: Props) {
             <ShowMore
               initial={4}
               label={`Show all ${units.length} apartments`}
-              className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
             >
               {units.map((a) => (
                 <ApartmentCard key={a.slug} apartment={a} building={building} />
               ))}
             </ShowMore>
           ) : (
-            <div className="rounded-2xl bg-cool py-16 text-center">
+            <div className="rounded-3xl bg-white px-6 py-16 text-center">
               <p className="text-base font-semibold">Nothing listed here right now</p>
-              <p className="mt-2 text-sm text-ink/60">
+              <p className="mt-2 text-sm text-muted">
                 Message us. We often have units before they go on the site.
               </p>
             </div>
@@ -197,9 +209,9 @@ export default async function BuildingPage({ params }: Props) {
       />
 
       {buildingFaqs[building.slug] && (
-        <section className="section pb-6 sm:pb-16">
-          <h2 className="mb-5 text-2xl font-semibold tracking-tight">Common questions</h2>
-          <div className="max-w-3xl">
+        <section className="section pb-10 pt-6 sm:pb-24">
+          <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <h2 className="title-xl">Common questions</h2>
             <FaqList faqs={buildingFaqs[building.slug]} />
           </div>
         </section>

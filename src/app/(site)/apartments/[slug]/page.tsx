@@ -6,17 +6,22 @@ import {
   getCachedBuildings,
 } from "@/db/cached";
 import Link from "next/link";
+import { splitNearby } from "@/lib/nearby";
 import { notFound } from "next/navigation";
 import ApartmentCard from "@/components/ApartmentCard";
 import FaqList from "@/components/FaqList";
 import Gallery from "@/components/Gallery";
 import ReadMore from "@/components/ReadMore";
 import ShowMore from "@/components/ShowMore";
-import SectionHeading from "@/components/SectionHeading";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import { RefCode } from "@/components/WhatsAppRef";
 import { listingRefCode } from "@/lib/whatsappRef";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
+import BookingCard from "@/components/BookingCard";
+import BuildingMap from "@/components/BuildingMap";
+import Icon, { type IconName } from "@/components/Icon";
+import { APARTMENT_HIGHLIGHTS } from "@/data/highlights";
+import { GUEST_FAVOURITES } from "@/data/guestFavourites";
 import BuildingDisclaimer from "@/components/BuildingDisclaimer";
 import { apartmentDetailFaqs } from "@/data/faqs";
 import { bedroomLabel } from "@/lib/format";
@@ -28,7 +33,7 @@ import {
   resolveTitleMetadata,
 } from "@/lib/seo";
 import { slugsForPrerender } from "@/lib/prerender";
-import { BUSINESS_ID, site } from "@/data/site";
+import { BUSINESS_ID, site, waLink } from "@/data/site";
 import { ogBase } from "@/lib/pageMetadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -103,13 +108,12 @@ export default async function ApartmentPage({ params }: Props) {
     getCachedBuildings(),
   ]);
 
-  const bookingMessage =
+  const bookingHead =
     `Hi ${site.name}! I'd like to book the "${apartment.name}"` +
     (building ? ` at ${building.name}, ${building.area}` : "") +
-    ` (PKR ${apartment.pricePkr.toLocaleString()}/night).\n` +
-    `Check-in: \nCheck-out: \nGuests: `;
+    ` (PKR ${apartment.pricePkr.toLocaleString()}/night).`;
+  const bookingMessage = `${bookingHead}\nCheck-in: \nCheck-out: \nGuests: `;
 
-  // Same building first, then anything else with a similar layout.
   const similar = apartments
     .filter((a) => a.slug !== apartment.slug)
     .sort((a, b) => {
@@ -120,53 +124,81 @@ export default async function ApartmentPage({ params }: Props) {
     })
     .slice(0, 3);
 
+  const highlights = APARTMENT_HIGHLIGHTS[apartment.slug] ?? [];
+  const favourite = GUEST_FAVOURITES.includes(apartment.slug);
+  const specs: { icon: IconName; label: string }[] = [
+    { icon: "bed", label: apartment.bedrooms === 0 ? "Studio" : `${apartment.bedrooms} bedroom${apartment.bedrooms > 1 ? "s" : ""}` },
+    { icon: "bath", label: `${apartment.bathrooms} bathroom${apartment.bathrooms > 1 ? "s" : ""}` },
+    { icon: "user", label: `Up to ${apartment.guests} guests` },
+    // Floor area isn't recorded for every listing yet, and "0 sq ft"
+    // reads as a broken page, so it is left out rather than printed.
+    ...(apartment.area > 0 ? [{ icon: "area" as const, label: `${apartment.area.toLocaleString()} sq ft` }] : []),
+  ];
+  const nearby = (building?.nearby ?? []).map(splitNearby);
+  const askMessage = `Hi ${site.name}! Is the "${apartment.name}"${building ? ` at ${building.name}` : ""} available? I'd like to ask a few questions first.`;
+  // Draft wording, waiting on the owner's OK before launch (Google Ads rule:
+  // new pre-filled WhatsApp messages are approved first).
+  const quickQuestions = [
+    "Is it free on my dates?",
+    "Can I check in early?",
+    "Is parking included?",
+    "How far is the airport?",
+  ];
+
   return (
     <>
       <RefCode code={listingRefCode(building?.name, apartment.bedrooms)} />
-      {/* Breadcrumb: the phone layout opens on the photo, and the schema below still carries it. */}
-      <nav aria-label="Breadcrumb" className="section hidden pb-3 pt-6 sm:block lg:pb-0">
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
-          <Crumb href="/">Home</Crumb>
-          <Sep />
-          <Crumb href="/apartments">Apartments</Crumb>
-          <Sep />
-          {building && (
-            <>
-              <Crumb href={`/buildings/${building.slug}`}>{building.name}</Crumb>
-              <Sep />
-            </>
-          )}
-          <li aria-current="page" className="font-medium text-ink">
-            {apartment.name}
-          </li>
-        </ol>
-      </nav>
 
-      {/*
-        Phone order: photos, title, price and terms, then the details.
-        Desktop: title across the top, photos and details left, booking card right.
-      */}
-      <div className="section grid pb-4 lg:grid-cols-[1.6fr_minmax(300px,1fr)] lg:gap-x-12">
-        <div className="min-w-0 pt-5 lg:col-span-2 lg:pb-6">
-          <h1 className="text-2xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            {resolveH1(apartment, apartment.name)}
-          </h1>
-          <p className="mt-1.5 text-[15px] text-ink/60">
-            {building ? `${building.name}, ${building.area}, ${building.city}` : "Lahore"}
-          </p>
-          <p className="mt-0.5 text-[15px] text-ink/60">
-            {[
-              bedroomLabel(apartment.bedrooms),
-              `${apartment.bathrooms} bath`,
-              `${apartment.guests} guests`,
-              // Floor area isn't recorded for every listing yet, and "0 sq ft"
-              // reads as a broken page, so it is left out rather than printed.
-              ...(apartment.area > 0 ? [`${apartment.area.toLocaleString()} sq ft`] : []),
-            ].join(" · ")}
-          </p>
+      <div className="section flex flex-col pt-2 lg:pt-4">
+        {/* Breadcrumb: the phone layout opens on the photo, and the schema below still carries it. */}
+        <nav aria-label="Breadcrumb" className="hidden items-center justify-between gap-4 pb-6 sm:flex">
+          <ol className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-medium text-muted">
+            <Crumb href="/">Home</Crumb>
+            <Sep />
+            <Crumb href="/apartments">Apartments</Crumb>
+            <Sep />
+            {building && (
+              <>
+                <Crumb href={`/buildings/${building.slug}`}>{building.name}</Crumb>
+                <Sep />
+              </>
+            )}
+            <li aria-current="page" className="truncate font-semibold text-ink">
+              {apartment.name}
+            </li>
+          </ol>
+          <Link href="/apartments" className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ink hover:underline">
+            <Icon name="arrow" direction="left" className="h-4 w-4" />
+            Back to apartments
+          </Link>
+        </nav>
+
+        {/* Title. On a phone it comes after the photos. */}
+        <div className="mt-6 flex flex-col gap-4 lg:mt-0 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-[34px] font-normal leading-[1.1] tracking-[-0.03em] text-ink lg:text-[56px] lg:leading-[1.08]">
+              {resolveH1(apartment, apartment.name)}
+            </h1>
+            <p className="mt-2.5 flex items-center gap-1.5 text-[15px] font-medium text-muted lg:text-base">
+              <Icon name="location" className="h-[18px] w-[18px] shrink-0" />
+              {building ? `${building.name}, ${building.area}, ${building.city}` : "Lahore"}
+            </p>
+          </div>
+          <ul className="flex shrink-0 flex-wrap gap-2">
+            {favourite && (
+              <li className="flex items-center gap-2 rounded-full bg-white py-2.5 pl-3.5 pr-4 text-sm font-semibold text-ink">
+                <Icon name="star" className="h-[18px] w-[18px] text-brand" />
+                Guest favourite
+              </li>
+            )}
+            <li className="flex items-center gap-2 rounded-full bg-white py-2.5 pl-3.5 pr-4 text-sm font-semibold text-ink">
+              <Icon name="chat" className="h-[18px] w-[18px]" />
+              Replies in 5 min
+            </li>
+          </ul>
         </div>
 
-        <div className="min-w-0 max-lg:order-first lg:row-start-2">
+        <div className="max-lg:order-first lg:mt-6">
           {/* A listing with no photos yet still needs one placeholder frame. */}
           <Gallery
             images={apartment.images.length ? apartment.images : [""]}
@@ -176,59 +208,60 @@ export default async function ApartmentPage({ params }: Props) {
             )}
           />
         </div>
+      </div>
 
-        {/* Booking card: sticky on desktop. Below tablet width the sticky bar has the booking buttons. */}
-        <aside className="mt-5 min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start">
-          <div className="lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-[0_8px_40px_-16px_rgba(0,0,0,0.25)]">
-            <div className="flex items-end gap-1.5">
-              <span className="text-2xl font-semibold leading-none tracking-tight lg:text-3xl">
-                PKR {apartment.pricePkr.toLocaleString()}
-              </span>
-              <span className="pb-0.5 text-[15px] text-ink/60">night</span>
-            </div>
-            <p className="mt-1.5 text-sm text-ink/60">
-              ≈ ${apartment.priceUsd} per night · taxes included
-            </p>
-
-            <div className="mt-4 rounded-2xl bg-cool p-4 text-sm text-ink/70">
-              <p className="font-semibold text-ink">Staying longer?</p>
-              <p className="mt-1 leading-relaxed">
-                Stay as long as the apartment is free, at the same nightly rate.
-              </p>
-            </div>
-
-            <WhatsAppButton message={bookingMessage} className="mt-5 w-full !py-4 !text-base max-md:!hidden">
-              Book on WhatsApp
-            </WhatsAppButton>
-
-            <a
-              href={`tel:${site.phone}`}
-              className="btn-ink mt-2.5 w-full flex items-center justify-center gap-2 !py-3.5 !text-sm max-md:!hidden"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              Call {site.phoneDisplay}
-            </a>
-
-            <WhatsAppButton
-              message={`Hi ${site.name}! Is the "${apartment.name}"${building ? ` at ${building.name}` : ""} available? I'd like to ask a few questions first.`}
-              variant="outline"
-              className="mt-3 w-full"
-            >
-              Ask a question
-            </WhatsAppButton>
-
-            <ul className="mt-5 space-y-2.5 text-sm text-ink/70">
-              <Perk>Instant confirmation on WhatsApp</Perk>
-              <Perk>No booking fee, no deposit on standard stays</Perk>
-              <Perk>Full refund if you cancel 24 hours or more before check-in</Perk>
-              <Perk>Check-in after 1 PM, check-out before 11:59 AM</Perk>
-            </ul>
+      {highlights.length > 0 && (
+        <section className="section mt-10 lg:mt-12">
+          <h2 className="title-md">Why guests pick this one</h2>
+          <div className="rail -mx-4 mt-5 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+            {highlights.map((h) => (
+              <div key={h.title} className="w-[250px] shrink-0 snap-start rounded-[20px] bg-white p-6 sm:w-auto">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-cream text-brand">
+                  <Icon name={h.icon} className="h-[22px] w-[22px]" />
+                </span>
+                <h3 className="mt-5 font-bold text-ink">{h.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{h.body}</p>
+              </div>
+            ))}
           </div>
+        </section>
+      )}
+
+      {/*
+        Phone order: specs, the price card, then the details.
+        Desktop: details on the left, the booking card sticky on the right.
+      */}
+      <div className="section mt-8 grid gap-x-12 gap-y-10 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <ul className="grid grid-cols-2 gap-1 self-start rounded-[20px] bg-white p-2 sm:grid-cols-4 lg:col-start-1 lg:row-start-1">
+          {specs.map((spec) => (
+            <li key={spec.label} className="flex items-center gap-2.5 px-3 py-3 text-[15px] font-semibold text-ink sm:justify-center">
+              <Icon name={spec.icon} className="h-[22px] w-[22px] shrink-0" />
+              {spec.label}
+            </li>
+          ))}
+        </ul>
+
+        <aside className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <BookingCard
+            pricePkr={apartment.pricePkr}
+            priceUsd={apartment.priceUsd}
+            maxGuests={apartment.guests}
+            messageHead={bookingHead}
+            askMessage={askMessage}
+            perks={[
+              "Instant confirmation on WhatsApp",
+              "No booking fee, no deposit on standard stays",
+              "Full refund if you cancel 24 hours or more before check-in",
+              "Check-in after 1 PM, check-out before 11:59 AM",
+            ]}
+          />
+          <p className="mt-3 rounded-[20px] bg-white px-5 py-4 text-sm leading-relaxed text-muted">
+            <span className="font-semibold text-ink">Staying longer?</span> Stay as long as the apartment is
+            free, at the same nightly rate.
+          </p>
         </aside>
 
-        <div className="min-w-0 lg:col-start-1 lg:row-start-3">
+        <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-2">
           {/*
             Both sections are dropped when they have nothing in them. A heading
             reading "About this apartment" with an empty space under it is worse
@@ -236,8 +269,8 @@ export default async function ApartmentPage({ params }: Props) {
             counts the words on it, of which there are none.
           */}
           {apartment.description.trim() && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold tracking-tight">About this apartment</h2>
+            <section>
+              <h2 className="title-md">About this apartment</h2>
               <ReadMore long={apartment.description.length > 450}>
                 {/* A blank line in the admin starts a new paragraph. */}
                 {apartment.description
@@ -245,7 +278,7 @@ export default async function ApartmentPage({ params }: Props) {
                   .map((para) => para.trim())
                   .filter(Boolean)
                   .map((para, i) => (
-                    <p key={i} className="mt-3 text-[15px] leading-relaxed text-ink/70 sm:text-base">
+                    <p key={i} className="mt-4 text-[15px] leading-[1.65] text-muted sm:text-base">
                       {para}
                     </p>
                   ))}
@@ -254,52 +287,124 @@ export default async function ApartmentPage({ params }: Props) {
           )}
 
           {apartment.amenities.length > 0 && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold tracking-tight">What’s included</h2>
-              <ShowMore
-                initial={6}
-                label={`Show all ${apartment.amenities.length} amenities`}
-                className="mt-4 grid gap-3 sm:grid-cols-2"
-              >
-                {apartment.amenities.map((a) => (
-                  <p key={a} className="flex items-center gap-3 text-[15px] text-ink/75">
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m5 13 4 4L19 7" />
-                    </svg>
-                    {a}
-                  </p>
-                ))}
-              </ShowMore>
+            <section>
+              <h2 className="title-md">What’s included</h2>
+              <div className="mt-5 rounded-3xl bg-white px-5 py-3 sm:px-6">
+                <ShowMore
+                  initial={6}
+                  label={`Show all ${apartment.amenities.length} amenities`}
+                  className="grid sm:grid-cols-2 sm:gap-x-8"
+                >
+                  {apartment.amenities.map((a) => (
+                    <p key={a} className="flex items-center gap-3 py-3 text-[15px] font-medium text-ink">
+                      <Icon name="tick" className="h-5 w-5 shrink-0" />
+                      {a}
+                    </p>
+                  ))}
+                </ShowMore>
+              </div>
             </section>
           )}
 
+          <section>
+            <h2 className="title-md">Check-in and house rules</h2>
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              {[
+                ["Check-in", "After 1 PM"],
+                ["Check-out", "Before 11:59 AM"],
+              ].map(([label, value]) => (
+                <div key={label} className="flex flex-col gap-3 rounded-[20px] bg-white p-4 sm:flex-row sm:items-center sm:p-5">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-paper-2">
+                    <Icon name="calendar" className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block text-[13px] font-medium text-muted">{label}</span>
+                    <span className="block text-base font-bold text-ink sm:text-lg">{value}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <ul className="mt-2.5 space-y-3 rounded-[20px] bg-white px-5 py-5 sm:px-6">
+              {[
+                "A CNIC or passport at check-in, original or a clear copy",
+                "No booking fee, no deposit on standard stays",
+                "Full refund if you cancel 24 hours or more before check-in",
+                "One night is the minimum stay",
+              ].map((rule) => (
+                <li key={rule} className="flex gap-3 text-[15px] font-medium leading-snug text-ink">
+                  <Icon name="tick" className="h-[18px] w-[18px] shrink-0" />
+                  {rule}
+                </li>
+              ))}
+            </ul>
+            <Link href="/how-booking-works" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+              How booking works and the cancellation policy
+            </Link>
+          </section>
+
           {building && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold tracking-tight">The building</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{building.about}</p>
+            <section>
+              <h2 className="title-md">Where you’ll be</h2>
+              <p className="mt-3 text-[15px] leading-[1.65] text-muted sm:text-base">{building.about}</p>
               <BuildingDisclaimer building={building} className="mt-4" />
-              <h3 className="mt-6 font-semibold text-ink">What’s nearby</h3>
-              <ul className="mt-2 space-y-1.5">
-                {building.nearby.map((n) => (
-                  <li key={n} className="text-[15px] text-ink/70">
-                    {n}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                <BuildingMap building={building} />
+                {nearby.length > 0 && (
+                  <ul className="rounded-3xl bg-white px-5 py-2 sm:px-6">
+                    {nearby.map((n) => (
+                      <li key={n.place} className="flex items-center gap-3 py-2.5">
+                        <Icon name={/airport/i.test(n.place) ? "airplane" : "location"} className="h-5 w-5 shrink-0" />
+                        <span className="min-w-0 flex-1 text-[15px] font-medium text-ink">{n.place}</span>
+                        {n.time && <span className="shrink-0 text-sm font-semibold text-muted">{n.time}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
               <Link
                 href={`/buildings/${building.slug}`}
-                className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-ink/70"
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-bold text-ink hover:underline"
               >
                 See all apartments in {building.name}
+                <Icon name="arrow" direction="right" className="h-4 w-4" />
               </Link>
             </section>
           )}
+
+          <section className="rounded-[28px] bg-white p-6 sm:p-7">
+            <h2 className="text-2xl font-normal tracking-[-0.02em] text-ink sm:text-[28px]">Questions? Just ask.</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">
+              Tap a question and it opens WhatsApp with it already typed. We reply within five minutes.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <a
+                href={waLink(askMessage)}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-bold text-ink"
+              >
+                <WhatsAppIcon className="h-[18px] w-[18px]" />
+                Ask anything
+              </a>
+              {quickQuestions.map((q) => (
+                <a
+                  key={q}
+                  href={waLink(`Hi ${site.name}! A question about the "${apartment.name}": ${q}`)}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="inline-flex min-h-11 items-center rounded-full bg-paper-2 px-4 text-sm font-semibold text-ink transition hover:bg-subtle"
+                >
+                  {q}
+                </a>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
 
-      <section className="section pb-4 pt-6 sm:pt-12">
-        <SectionHeading title="Common questions" />
-        <div className="max-w-3xl">
+      <section className="section pt-14 sm:pt-20">
+        <h2 className="title-md">Common questions</h2>
+        <div className="mt-5">
           <FaqList
             faqs={apartmentDetailFaqs({
               name: apartment.name,
@@ -312,32 +417,26 @@ export default async function ApartmentPage({ params }: Props) {
       </section>
 
       {/* Similar */}
-      <section className="section py-10 sm:py-16">
-        <SectionHeading
-          title="You might also like"
-          href="/apartments"
-          linkLabel="All apartments"
-        />
-        <ShowMore
-          initial={2}
-          label="Show one more"
-          className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
-        >
+      <section className="section pb-6 pt-14 sm:pt-20">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 className="title-xl">You might also like</h2>
+          <Link href="/apartments" className="pill-link hidden shrink-0 sm:inline-flex">
+            All apartments
+            <Icon name="arrow" direction="upRight" className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="rail -mx-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3">
           {similar.map((a) => (
-            <ApartmentCard
-              key={a.slug}
-              apartment={a}
-              building={buildings.find((b) => b.slug === a.buildingSlug)}
-            />
+            <div key={a.slug} className="w-[290px] shrink-0 snap-start sm:w-auto">
+              <ApartmentCard apartment={a} building={buildings.find((b) => b.slug === a.buildingSlug)} />
+            </div>
           ))}
-        </ShowMore>
+        </div>
       </section>
 
       <StickyWhatsApp
         message={bookingMessage}
-        label={`PKR ${apartment.pricePkr.toLocaleString()}`}
-        sublabel="per night"
-        cta="Book now"
+        cta="Book on WhatsApp"
       />
 
       <script
@@ -477,21 +576,12 @@ export default async function ApartmentPage({ params }: Props) {
   );
 }
 
-function Perk({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex items-center gap-2.5">
-      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="2.5">
-        <path d="m5 13 4 4L19 7" />
-      </svg>
-      {children}
-    </li>
-  );
-}
+/** "DHA Phase 5 Main Boulevard, 2 min" → place and time, for the two-column nearby list. */
 
 function Crumb({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="hover:text-ink">
+      <Link href={href} className="transition hover:text-ink">
         {children}
       </Link>
     </li>
@@ -499,7 +589,7 @@ function Crumb({ href, children }: { href: string; children: React.ReactNode }) 
 }
 
 const Sep = () => (
-  <li aria-hidden className="text-line">
+  <li aria-hidden className="text-ink/25">
     /
   </li>
 );

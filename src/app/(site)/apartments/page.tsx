@@ -34,15 +34,15 @@ export default async function ApartmentsPage() {
         what they want and is looking for the way to change it, not for a
         sentence about the towers. The h1 rides along with the result count.
       */}
-      <div className="section pb-10 pt-4">
+      <div className="section pb-10 pt-4 sm:pt-6">
         <Suspense fallback={<div className="h-40" />}>
           <ApartmentFilters apartments={apartments} buildings={buildings} />
         </Suspense>
       </div>
 
-      <section className="section pb-16">
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight">Common questions</h2>
-        <div className="max-w-3xl">
+      <section className="section pb-16 pt-6 sm:pb-24">
+        <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="title-xl">Common questions</h2>
           <FaqList faqs={apartmentsFaqs} />
         </div>
       </section>

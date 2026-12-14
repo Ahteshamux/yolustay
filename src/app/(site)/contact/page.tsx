@@ -24,10 +24,10 @@ export default function ContactPage() {
         subtitle="We run everything on WhatsApp: availability, photos, prices and confirmation, all in one chat. Usually answered within minutes"
       />
 
-      <div className="section grid gap-8 py-6 sm:py-10 lg:grid-cols-[1.2fr_minmax(280px,1fr)] lg:items-start">
-        <div className="rounded-[28px] bg-cool p-6 sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight">What are you looking for?</h2>
-          <p className="mt-2 text-sm text-ink/60">
+      <div className="section grid gap-4 py-6 sm:gap-6 sm:py-10 lg:grid-cols-[1.2fr_minmax(280px,1fr)] lg:items-start">
+        <div className="rounded-3xl bg-white p-6 sm:p-10 lg:sticky lg:top-24">
+          <h2 className="title-md">What are you looking for?</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted">
             Pick the closest option and we’ll open WhatsApp with your message
             ready to send.
           </p>
@@ -49,7 +49,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-2.5">
           <InfoCard title="WhatsApp">
             <a
               href={`https://wa.me/${site.whatsapp}`}
@@ -59,7 +59,7 @@ export default function ContactPage() {
             >
               {site.whatsappDisplay}
             </a>
-            <p className="mt-1 text-sm text-ink/60">Available 24/7 · replies in minutes</p>
+            <p className="mt-1 text-sm text-muted">Available 24/7 · replies in minutes</p>
           </InfoCard>
 
           <InfoCard title="Direct Call">
@@ -69,20 +69,20 @@ export default function ContactPage() {
             >
               {site.phoneDisplay}
             </a>
-            <p className="mt-1 text-sm text-ink/60">Call us directly anytime for bookings and support</p>
+            <p className="mt-1 text-sm text-muted">Call us directly anytime for bookings and support</p>
           </InfoCard>
 
           {/* Not "Office": there is no walk-in desk, and the label promised one. */}
           <InfoCard title="Service area">
-            <p className="text-sm leading-relaxed text-ink/70">{site.serviceArea}</p>
-            <p className="mt-1 text-sm text-ink/60">No walk-in office. Bookings are by WhatsApp or phone.</p>
+            <p className="text-[15px] leading-relaxed text-ink">{site.serviceArea}</p>
+            <p className="mt-1 text-sm text-muted">No walk-in office. Bookings are by WhatsApp or phone.</p>
           </InfoCard>
 
           <InfoCard title="Email">
             <a href={`mailto:${site.email}`} className="text-sm hover:underline">
               {site.email}
             </a>
-            <p className="mt-1 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-muted">
               For invoices and corporate bookings.
             </p>
           </InfoCard>
@@ -96,7 +96,7 @@ export default function ContactPage() {
             >
               Leave a review on Google
             </a>
-            <p className="mt-1 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-muted">
               It takes a minute and helps the next guest decide.{" "}
               <a
                 href={site.google.profile}
@@ -109,11 +109,11 @@ export default function ContactPage() {
             </p>
           </InfoCard>
 
-          <div className="rounded-[28px] bg-cool p-6">
-            <h3 className="font-semibold text-ink">
+          <div className="rounded-3xl bg-ink p-6 text-white sm:p-7">
+            <h3 className="text-lg font-bold">
               Corporate stays
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
+            <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">
               Housing a team in Lahore? We do invoicing and
               multi-unit blocks across the buildings we have apartments in.
             </p>
@@ -127,9 +127,9 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <section className="section pb-6 pt-4">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Common questions</h2>
-        <div className="max-w-3xl">
+      <section className="section pb-10 pt-6 sm:pb-24">
+        <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="title-xl">Common questions</h2>
           <FaqList faqs={contactFaqs} />
         </div>
       </section>
@@ -145,8 +145,8 @@ export default function ContactPage() {
 
 function InfoCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
-      <h3 className="mb-0.5 text-sm text-ink/55">{title}</h3>
+    <div className="rounded-3xl bg-white px-6 py-5">
+      <h3 className="mb-1 text-xs font-bold text-muted">{title}</h3>
       {children}
     </div>
   );

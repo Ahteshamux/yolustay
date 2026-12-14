@@ -55,49 +55,47 @@ export default function HowBookingWorksPage() {
         subtitle="What you pay, what you get back if your plans change, and what happens when you arrive"
       />
 
-      <div className="section max-w-4xl space-y-12 py-8 sm:py-12">
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">Four steps from message to keys</h2>
-          <ol className="mt-5 space-y-6">
+      <div className="section space-y-4 pb-16 pt-6 sm:space-y-6 sm:pb-24 sm:pt-10">
+        <section className="rounded-3xl bg-white p-6 sm:p-10">
+          <h2 className="title-md">Four steps from message to keys</h2>
+          <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {steps.map((step, index) => (
-              <li key={step.title} className="flex gap-5">
-                <span className="w-5 shrink-0 text-lg font-semibold text-ink">
+              <li key={step.title}>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-soft text-lg font-bold text-brand">
                   {index + 1}
                 </span>
-                <div>
-                  <h3 className="text-lg font-semibold leading-snug text-ink">{step.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ink/65">{step.body}</p>
-                </div>
+                <h3 className="mt-4 text-lg font-bold leading-snug text-ink">{step.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{step.body}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">Cancellation and refunds</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink/70 sm:text-base">
+        <section className="rounded-3xl bg-ink p-6 text-white sm:p-10">
+          <h2 className="title-md !text-white">Cancellation and refunds</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-white/65 sm:text-[17px]">
             Tell us in the same WhatsApp chat you booked in. Your refund depends on when you let us know.
           </p>
           <div className="mt-6">
-            <RefundCards />
+            <RefundCards tone="dark" />
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">The terms at a glance</h2>
-          <dl className="mt-3 divide-y divide-line/15">
+        <section className="rounded-3xl bg-white p-6 sm:p-10">
+          <h2 className="title-md">The terms at a glance</h2>
+          <dl className="mt-5 divide-y divide-ink/[0.06]">
             {included.map((item) => (
-              <div key={item.term} className="grid gap-1 py-3.5 text-sm sm:grid-cols-[180px_1fr] sm:gap-4">
+              <div key={item.term} className="grid gap-1 py-4 text-[15px] sm:grid-cols-[220px_1fr] sm:gap-6">
                 <dt className="font-semibold text-ink">{item.term}</dt>
-                <dd className="leading-relaxed text-ink/70">{item.value}</dd>
+                <dd className="leading-relaxed text-muted">{item.value}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section className="rounded-[28px] bg-cool p-7 sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight">Who you are booking with</h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink/70 sm:text-base">
+        <section className="rounded-3xl bg-white p-6 sm:p-10">
+          <h2 className="title-md">Who you are booking with</h2>
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted sm:text-[17px]">
             {site.name} manages its own private apartments inside residential towers in Lahore. We
             are independent and are not affiliated with any building&rsquo;s developer.{" "}
             <Link href="/about" className="font-semibold underline">More about us</Link> or{" "}

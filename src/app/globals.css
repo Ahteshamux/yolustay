@@ -28,7 +28,13 @@
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1rem;
+  --radius-card: 1.5rem;
+
+  /* New theme (Figma "Yolu Stay · Website"). The page sits on paper-2 and
+     content sits on white panels; subtle is the grey of pills and fields,
+     cream is the soft box behind every price. */
+  --color-subtle: #efefec;
+  --color-cream: #f5f2e7;
 }
 
 html {
@@ -41,7 +47,7 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-paper-2);
   color: var(--color-ink);
   font-family: var(--font-sans);
   /* room for the sticky mobile WhatsApp bar */
@@ -73,19 +79,51 @@ body {
 }
 
 @utility btn-outline {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-line/40 bg-white
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-paper-2
          px-5 py-3 text-sm font-semibold text-ink transition
-         hover:border-ink hover:bg-paper-2 active:scale-[0.98];
+         hover:bg-subtle active:scale-[0.98];
+}
+
+/* A white content panel on the off-white page. */
+@utility panel {
+  @apply rounded-3xl bg-white;
+}
+
+/* Large, light section titles: Regular weight, tight tracking, like Figma's
+   "Web/Section title" (56px desktop, 34px phone). */
+@utility title-xl {
+  @apply text-balance text-[34px] font-normal leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[56px] lg:leading-[1.08];
+}
+
+/* Smaller section titles inside a page, such as on the apartment page. */
+@utility title-md {
+  @apply text-balance text-[28px] font-normal leading-[1.1] tracking-[-0.03em] text-ink lg:text-[32px];
+}
+
+/* A soft grey pill link, used for "Show all" style links. */
+@utility pill-link {
+  @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-[18px] text-sm font-semibold text-ink transition
+         hover:bg-subtle active:scale-[0.98];
 }
 
 @utility section {
-  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-[1264px] px-4 sm:px-6 lg:px-8;
 }
 
 /* Horizontal scroll rails used on mobile listing rows */
 @utility rail {
   @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2
          [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+}
+
+/* Popups open with a short drop and fade. */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@utility animate-pop {
+  animation: pop-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: top center;
 }
 
 @media (prefers-reduced-motion: reduce) {

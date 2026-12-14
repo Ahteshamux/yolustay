@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import { getCachedApartments, getCachedBuildingsWithInventory } from "@/db/cached";
 import { countWord } from "@/lib/format";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 import SmartImage from "@/components/SmartImage";
 import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
@@ -38,7 +39,7 @@ export default async function BuildingsPage() {
         }. We look after the apartments; each building is run by its own management. Pick a building to see everything available in it`}
       />
 
-      <div className="section grid gap-x-6 gap-y-9 py-8 sm:grid-cols-2 sm:py-12 lg:grid-cols-3">
+      <div className="section grid gap-4 pb-16 pt-6 sm:grid-cols-2 sm:pb-24 sm:pt-10 lg:grid-cols-3 lg:gap-6">
         {buildings.map((building) => {
           const units = all.filter((a) => a.buildingSlug === building.slug);
           const count = units.length;
@@ -46,8 +47,8 @@ export default async function BuildingsPage() {
           const from = count ? Math.min(...units.map((a) => a.pricePkr)) : 0;
 
           return (
-            <Link key={building.slug} href={`/buildings/${building.slug}`} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper-2">
+            <Link key={building.slug} href={`/buildings/${building.slug}`} className="group flex flex-col rounded-3xl bg-white p-2 transition hover:shadow-[0_16px_40px_-20px_rgba(0,0,0,0.25)]">
+              <div className="relative aspect-[10/7] overflow-hidden rounded-[18px] bg-paper-2">
                 <SmartImage
                   src={building.image}
                   alt={resolveImageAlt(building, 0, buildingDefaults(building).alt(0))}
@@ -56,19 +57,27 @@ export default async function BuildingsPage() {
                   className="transition duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <h2 className="mt-3.5 text-lg font-semibold leading-snug text-ink">{building.name}</h2>
-              <p className="mt-0.5 text-[15px] text-ink/60">
+              <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+              <h2 className="text-[19px] font-semibold leading-snug text-ink">{building.name}</h2>
+              <p className="mt-1 flex items-center gap-1.5 text-[15px] text-muted">
+                <Icon name="location" className="h-4 w-4 shrink-0" />
                 {building.area}, {building.city}
               </p>
-              <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-ink/60">{building.about}</p>
-              <p className="mt-1.5 text-[15px] text-ink">
+              <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-muted">{building.about}</p>
+              <p className="mt-auto flex items-center justify-between gap-3 pt-4 text-[15px] text-ink">
+                <span>
                 {count} {count === 1 ? "apartment" : "apartments"}
                 {count > 0 && (
                   <>
                     , from <span className="font-semibold">PKR {from.toLocaleString()}</span> night
                   </>
                 )}
+                </span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-paper-2 transition group-hover:bg-ink group-hover:text-white">
+                  <Icon name="arrow" direction="right" className="h-4 w-4" />
+                </span>
               </p>
+              </div>
             </Link>
           );
         })}

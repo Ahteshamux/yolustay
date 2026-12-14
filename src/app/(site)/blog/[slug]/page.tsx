@@ -82,8 +82,9 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <article className="section max-w-3xl py-12">
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-muted">
+      <article className="section pb-10 pt-4 sm:pt-8">
+        <div className="mx-auto max-w-[860px]">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-sm text-muted">
           <Link href="/" className="hover:text-ink">Home</Link>
           <span aria-hidden>/</span>
           <Link href="/blog" className="hover:text-ink">Blog</Link>
@@ -92,7 +93,7 @@ export default async function BlogPostPage({ params }: Props) {
         {post.publishedAt && (
           <time
             dateTime={new Date(post.publishedAt).toISOString()}
-            className="text-[11px] font-semibold uppercase tracking-widest text-muted"
+            className="text-[13px] font-semibold text-muted"
           >
             {new Date(post.publishedAt).toLocaleDateString("en-GB", {
               day: "numeric",
@@ -102,13 +103,13 @@ export default async function BlogPostPage({ params }: Props) {
           </time>
         )}
 
-        <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        <h1 className="title-xl mt-3">
           {resolveH1(post, post.title)}
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-ink/60 sm:text-lg">{post.excerpt}</p>
+        <p className="mt-4 text-[17px] leading-relaxed text-muted sm:text-lg">{post.excerpt}</p>
 
         {post.coverImage && (
-          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-card bg-ink-2">
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl bg-ink-2">
             <SmartImage
               src={post.coverImage}
               alt={resolveImageAlt(post, 0, post.title)}
@@ -124,21 +125,21 @@ export default async function BlogPostPage({ params }: Props) {
           handle the rest.
         */}
         <div
-          className="mt-10 leading-relaxed text-ink/80
+          className="mt-6 rounded-3xl bg-white p-6 text-[16px] leading-[1.7] text-ink/80 sm:p-12 sm:text-[17px]
                      [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-2
                      [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand [&_blockquote]:pl-4 [&_blockquote]:text-ink/70
-                     [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-ink
+                     [&_h2]:mt-10 [&_h2]:text-[26px] [&_h2]:font-normal [&_h2]:leading-tight [&_h2]:tracking-[-0.02em] first:[&_h2]:mt-0 [&_h2]:text-ink
                      [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink
                      [&_li]:mb-1.5 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-5
                      [&_p]:mt-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5
                      [&_figure]:my-8 [&_figcaption]:mt-2 [&_figcaption]:text-sm [&_figcaption]:text-ink/50
-                     [&_img]:w-full [&_img]:rounded-card [&_img]:bg-paper-2"
+                     [&_img]:w-full [&_img]:rounded-[18px] [&_img]:bg-paper-2 [&>*:first-child]:!mt-0"
           dangerouslySetInnerHTML={{ __html: body }}
         />
 
-        <aside className="mt-12 rounded-card bg-brand p-6 sm:p-8">
-          <h2 className="text-xl font-semibold text-white">Staying in Lahore?</h2>
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/80">
+        <aside className="mt-6 rounded-3xl bg-ink p-6 sm:p-10">
+          <h2 className="title-md !text-white">Staying in Lahore?</h2>
+          <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/65">
             {/* The count is live: this once said "five DHA towers" when there were two. */}
             We rent out our own private apartments in {countWord(buildings.length).toLowerCase()}{" "}
             buildings across Lahore. Send us your dates and we&rsquo;ll come back with
@@ -147,28 +148,29 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <WhatsAppButton
               message={`Hi ${site.name}! I read your guide "${post.title}" and I'd like to ask about an apartment.`}
-              variant="ink"
             >
               Check availability
             </WhatsAppButton>
             <Link
               href="/apartments"
-              className="rounded-full border border-ink/25 px-5 py-3 text-center text-sm font-semibold text-ink transition hover:bg-ink hover:text-white"
+              className="rounded-full bg-white/10 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/20"
             >
               Browse apartments
             </Link>
           </div>
         </aside>
+        </div>
       </article>
 
       {more.length > 0 && (
-        <section className="section max-w-3xl pb-12">
-          <h2 className="mb-5 text-xl font-semibold tracking-tight">More guides</h2>
-          <ul className="divide-y divide-line/15 border-y border-line/15">
+        <section className="section pb-16 sm:pb-24">
+          <div className="mx-auto max-w-[860px]">
+          <h2 className="title-md mb-5">More guides</h2>
+          <ul className="grid gap-2">
             {more.map((p) => (
               <li key={p.slug}>
-                <Link href={`/blog/${p.slug}`} className="group flex items-center gap-4 py-4">
-                  <span className="font-semibold group-hover:text-ink/70">{p.title}</span>
+                <Link href={`/blog/${p.slug}`} className="group flex items-center gap-4 rounded-[20px] bg-white px-5 py-4 transition hover:bg-white/70">
+                  <span className="font-semibold leading-snug">{p.title}</span>
                   <svg
                     viewBox="0 0 24 24"
                     className="ml-auto h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5"
@@ -182,6 +184,7 @@ export default async function BlogPostPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          </div>
         </section>
       )}
 

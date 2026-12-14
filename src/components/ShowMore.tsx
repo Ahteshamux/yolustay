@@ -40,7 +40,7 @@ export default function ShowMore({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-6 min-h-12 w-full rounded-2xl bg-cool px-5 text-sm font-semibold text-ink sm:hidden"
+          className="mt-3 mb-2 min-h-12 w-full rounded-full bg-paper-2 px-5 text-sm font-semibold text-ink transition hover:bg-subtle sm:hidden"
         >
           {label}
         </button>

@@ -70,17 +70,17 @@ export default function ApartmentTypeLanding({
     <>
       <PageHeader title={title} subtitle={subtitle} />
 
-      <section className="section pb-2 pt-5 sm:pt-8">
-        <dl className="grid gap-1.5 sm:grid-cols-3 sm:gap-8">
+      <section className="section pb-2 pt-6 sm:pt-8">
+        <dl className="grid grid-cols-3 gap-2 sm:gap-4">
           {[
             { value: `${units.length}`, label: statLabel },
             { value: `${buildingCount}`, label: buildingCount === 1 ? "building to choose from" : "buildings to choose from" },
             { value: `PKR ${cheapest.toLocaleString()}`, label: "lowest nightly rate here" },
           ].map((stat) => (
-            <div key={stat.label} className="flex items-baseline gap-2 sm:block">
+            <div key={stat.label} className="rounded-[20px] bg-white px-3.5 py-4 sm:rounded-3xl sm:px-6 sm:py-6">
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="text-base font-semibold text-ink sm:text-3xl sm:tracking-tight">{stat.value}</dd>
-              <dd className="text-[15px] text-ink/60 sm:mt-1 sm:text-sm">{stat.label}</dd>
+              <dd className="text-lg font-extrabold tracking-[-0.02em] text-ink sm:text-3xl">{stat.value}</dd>
+              <dd className="mt-1 text-[13px] leading-snug text-muted sm:text-[15px]">{stat.label}</dd>
             </div>
           ))}
         </dl>
@@ -90,7 +90,7 @@ export default function ApartmentTypeLanding({
       <div className="flex flex-col">
         {intro && (
           <section className="section pb-10 pt-8 sm:pb-12">
-            <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink/70">
+            <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-muted sm:text-[17px]">
               {intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -116,10 +116,10 @@ export default function ApartmentTypeLanding({
 
         {buildings && buildings.length > 0 && (
           <section className="section pb-10 sm:pb-14">
-            <h2 className="mb-5 text-2xl font-semibold tracking-tight">
+            <h2 className="title-md mb-6">
               {buildings.length === 1 ? "The building" : `The ${buildings.length} buildings`}
             </h2>
-            <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 sm:gap-y-5 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {buildings.map((b) => {
                 const inBuilding = units.filter((u) => u.buildingSlug === b.slug);
                 const from = Math.min(...inBuilding.map((u) => u.pricePkr));
@@ -137,11 +137,11 @@ export default function ApartmentTypeLanding({
         )}
 
         <section className="section pb-10 pt-6 max-sm:order-first sm:pb-16 sm:pt-0">
-          <div className="mb-5 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold tracking-tight">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="title-md">
               {listHeading ?? `All ${units.length} listed`}
             </h2>
-            <Link href="/apartments" className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold underline underline-offset-4 hover:text-ink/70">
+            <Link href="/apartments" className="pill-link shrink-0">
               Show all
             </Link>
           </div>
@@ -149,7 +149,7 @@ export default function ApartmentTypeLanding({
             <ShowMore
               initial={4}
               label={`Show all ${cards.length} apartments`}
-              className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3"
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
             >
               {cards.map((a, index) => (
                 <ApartmentCard
@@ -161,9 +161,9 @@ export default function ApartmentTypeLanding({
               ))}
             </ShowMore>
           ) : (
-            <div className="rounded-2xl bg-cool py-16 text-center">
+            <div className="rounded-3xl bg-white px-6 py-16 text-center">
               <p className="text-base font-semibold">Nothing listed here right now</p>
-              <p className="mt-2 text-sm text-ink/60">Message us. We often have units before they go on the site.</p>
+              <p className="mt-2 text-sm text-muted">Message us. We often have units before they go on the site.</p>
             </div>
           )}
         </section>
@@ -171,9 +171,9 @@ export default function ApartmentTypeLanding({
 
       {landingGuideSlugs[path] && <StayPlanningGuides slugs={landingGuideSlugs[path]} />}
 
-      <section className="section pb-6 sm:pb-16">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Common questions</h2>
-        <div className="max-w-3xl">
+      <section className="section pb-10 pt-6 sm:pb-24">
+        <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="title-xl">Common questions</h2>
           <FaqList faqs={faqs} />
         </div>
       </section>

@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
 import PageHeader from "@/components/PageHeader";
@@ -26,9 +27,9 @@ export default async function AboutPage() {
         subtitle="An independent apartment management and booking service in Lahore, not a developer, not a real estate portal, and not affiliated with either."
       />
 
-      <div className="section max-w-3xl space-y-8 py-12 text-sm leading-relaxed text-ink/75 sm:text-base">
-        <section>
-          <h2 className="text-xl font-semibold text-ink">What we do</h2>
+      <div className="section grid gap-4 pb-16 pt-6 text-[15px] leading-relaxed text-muted sm:gap-6 sm:pb-24 sm:pt-10 sm:text-[17px] lg:grid-cols-2">
+        <section className="rounded-3xl bg-white p-6 sm:p-10">
+          <h2 className="title-md">What we do</h2>
           <p className="mt-3">
             {site.name} manages furnished apartments across Lahore (DHA, Gulberg and Johar
             Town) and rents them out for short stays, booked by the night. We handle
@@ -38,8 +39,8 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-semibold text-ink">Independence from the buildings we operate in</h2>
+        <section className="rounded-3xl bg-white p-6 sm:p-10 lg:row-span-2">
+          <h2 className="title-md">Independence from the buildings we operate in</h2>
           <p className="mt-3">
             Our apartments sit inside privately developed residential towers, and some of
             those towers carry the name of their original developer, including Zameen Opal
@@ -52,15 +53,16 @@ export default async function AboutPage() {
           </p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {buildings.map((b) => (
-              <li key={b.slug} className="rounded-xl bg-paper-2 px-4 py-2.5 text-sm">
+              <li key={b.slug} className="flex items-center gap-2.5 rounded-[14px] bg-paper-2 px-4 py-3 text-sm font-medium text-ink">
+                <Icon name="building" className="h-[18px] w-[18px] shrink-0" />
                 {b.name}, {b.area}
               </li>
             ))}
           </ul>
         </section>
 
-        <section>
-          <h2 className="text-xl font-semibold text-ink">How check-in works</h2>
+        <section className="rounded-3xl bg-white p-6 sm:p-10">
+          <h2 className="title-md">How check-in works</h2>
           <p className="mt-3">
             Every guest checks in with a CNIC or passport, nothing else required. {ID_SUMMARY} This is registered through Hotel Eye, the Punjab Police
             guest-registration system, as required under the Punjab Information of Temporary
@@ -69,35 +71,37 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-semibold text-ink">Business details</h2>
-          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+        <section className="rounded-3xl bg-white p-6 sm:p-10 lg:col-span-2">
+          <h2 className="title-md">Business details</h2>
+          <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Operating name</dt>
-              <dd className="mt-1">{site.name}</dd>
+              <dt className="text-xs font-bold text-muted">Operating name</dt>
+              <dd className="mt-1 font-semibold text-ink">{site.name}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Service area</dt>
-              <dd className="mt-1">{site.serviceArea}</dd>
+              <dt className="text-xs font-bold text-muted">Service area</dt>
+              <dd className="mt-1 font-semibold text-ink">{site.serviceArea}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Email</dt>
-              <dd className="mt-1">
+              <dt className="text-xs font-bold text-muted">Email</dt>
+              <dd className="mt-1 font-semibold text-ink">
                 <a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a>
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Phone / WhatsApp</dt>
-              <dd className="mt-1">{site.whatsappDisplay}</dd>
+              <dt className="text-xs font-bold text-muted">Phone / WhatsApp</dt>
+              <dd className="mt-1 font-semibold text-ink">{site.whatsappDisplay}</dd>
             </div>
           </dl>
         </section>
 
-        <WhatsAppButton
-          message={`Hi ${site.name}! I had a question after reading your About page.`}
-        >
-          Ask us anything
-        </WhatsAppButton>
+        <div className="lg:col-span-2">
+          <WhatsAppButton
+            message={`Hi ${site.name}! I had a question after reading your About page.`}
+          >
+            Ask us anything
+          </WhatsAppButton>
+        </div>
       </div>
 
       <StickyWhatsApp

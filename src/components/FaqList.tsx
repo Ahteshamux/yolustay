@@ -1,4 +1,5 @@
 import type { Faq } from "@/data/faqs";
+import Icon from "./Icon";
 
 /**
  * Renders one page's FAQ section, with its own FAQPage schema.
@@ -10,14 +11,14 @@ import type { Faq } from "@/data/faqs";
  */
 function FaqItem({ faq, group }: { faq: Faq; group?: string }) {
   return (
-    <details name={group} className="group py-1">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-left text-base font-semibold [&::-webkit-details-marker]:hidden">
+    <details name={group} className="group rounded-[20px] bg-white px-5 transition-colors sm:px-6">
+      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[15px] font-bold text-ink sm:text-base [&::-webkit-details-marker]:hidden">
         {faq.q}
-        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 transition duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-white">
+          <Icon name="plus" className="h-[18px] w-[18px]" />
+        </span>
       </summary>
-      <p className="pb-4 pr-8 text-[15px] leading-relaxed text-ink/65">{faq.a}</p>
+      <p className="-mt-1 pb-5 pr-10 text-[15px] leading-relaxed text-muted">{faq.a}</p>
     </details>
   );
 }
@@ -44,16 +45,16 @@ export default function FaqList({
 
   return (
     <>
-      <div className="divide-y divide-line/15 border-y border-line/15">
+      <div className="flex flex-col gap-2.5">
         {first.map((faq) => (
           <FaqItem key={faq.q} faq={faq} group={group} />
         ))}
         {rest.length > 0 && (
           <details className="group/more">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center py-3 text-sm font-semibold underline underline-offset-4 group-open/more:hidden [&::-webkit-details-marker]:hidden">
+            <summary className="pill-link cursor-pointer list-none group-open/more:hidden [&::-webkit-details-marker]:hidden">
               Show {rest.length} more questions
             </summary>
-            <div className="divide-y divide-line/15">
+            <div className="flex flex-col gap-2.5">
               {rest.map((faq) => (
                 <FaqItem key={faq.q} faq={faq} group={group} />
               ))}
