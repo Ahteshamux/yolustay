@@ -60,10 +60,15 @@ export default async function Footer() {
             <FooterLink href="/1-bedroom-apartments-lahore">One bedroom</FooterLink>
             <FooterLink href="/2-bedroom-apartments-lahore">Two &amp; three bedroom</FooterLink>
             <FooterLink href="/daily-rental-apartments-lahore">Daily rentals</FooterLink>
+            <FooterLink href="/apartments-near-lahore-airport">Near the airport</FooterLink>
+            <FooterLink href="/family-apartments-lahore">Family stays</FooterLink>
+            <FooterLink href="/wedding-group-apartments-lahore">Weddings &amp; groups</FooterLink>
+            <FooterLink href="/apartments-for-overseas-pakistanis-lahore">Coming from abroad</FooterLink>
             <FooterLink href="/apartments">All apartments</FooterLink>
           </FooterCol>
 
           <FooterCol title="Areas & buildings">
+            <FooterLink href="/apartments-in-lahore">Lahore</FooterLink>
             <FooterLink href="/apartments-in-dha-lahore">DHA</FooterLink>
             <FooterLink href="/apartments-in-gulberg-lahore">Gulberg</FooterLink>
             <FooterLink href="/apartments-in-johar-town-lahore">Johar Town</FooterLink>

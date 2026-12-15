@@ -14,6 +14,7 @@ import {
   twoAndThreeBedroomApartmentsFaqs,
   type Faq,
 } from "@/data/faqs";
+import { landingPageList, priceFrom } from "@/data/landingPages";
 import { getCachedApartments, getCachedBuildingsWithInventory, getCachedPosts } from "@/db/cached";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
 import { bookingTerms, buildSiteMarkdown } from "@/lib/agentContent";
@@ -140,6 +141,7 @@ export const MARKDOWN_STATIC_PATHS = [
   "/apartments",
   ...Object.keys(TYPE_PAGES).map((p) => `/${p}`),
   ...Object.keys(AREA_PAGES).map((p) => `/${p}`),
+  ...landingPageList.map((p) => p.path),
   "/how-booking-works",
   "/faq",
   "/contact",
@@ -177,6 +179,21 @@ export async function pageMarkdown(path: string): Promise<string | null> {
   if (first === "buildings" && second) {
     const b = buildings.find((x) => x.slug === second);
     return b ? buildingMarkdown(b, apartments.filter((a) => a.buildingSlug === b.slug)) : null;
+  }
+
+  const landing = landingPageList.find((p) => p.path === clean);
+  if (landing) {
+    const units = landing.units({ apartments, buildings });
+    const sections = landing
+      .sections(priceFrom(apartments))
+      .map((s) =>
+        [`## ${s.title}`, ...s.paragraphs, ...(s.links ?? []).map((l) => `- [${l.label}](${page(l.href)})`)].join("\n\n"),
+      );
+    return [
+      listing(landing.title, landing.subtitle, page(landing.path), landing.pick?.(units) ?? units, buildings, landing.faqs).trim(),
+      ...landing.intro,
+      ...sections,
+    ].join("\n\n");
   }
 
   if (first in TYPE_PAGES && !second) {

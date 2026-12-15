@@ -33,6 +33,11 @@ export function selectRelatedGuides<T extends { slug: string }>(slug: string, po
 
 export const landingGuideSlugs: Record<string, readonly string[]> = {
   "/daily-rental-apartments-lahore": [g.cost, g.booking],
+  "/apartments-in-lahore": [g.cost, g.comparison],
+  "/apartments-near-lahore-airport": [g.comparison, g.booking],
+  "/family-apartments-lahore": [g.cost, g.serviced],
+  "/wedding-group-apartments-lahore": [g.booking, g.cost],
+  "/apartments-for-overseas-pakistanis-lahore": [g.booking, g.safety],
   "/apartments-in-dha-lahore": [g.comparison, g.booking],
   "/apartments-in-gulberg-lahore": [g.safety, g.booking],
   "/apartments-in-johar-town-lahore": [g.cost, g.booking],

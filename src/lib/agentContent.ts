@@ -1,3 +1,4 @@
+import { landingPageList } from "@/data/landingPages";
 import { site } from "@/data/site";
 import {
   ADVANCE_SUMMARY,
@@ -94,6 +95,7 @@ ${site.name} is independent. It is not affiliated with Zameen.com or with any bu
 
 - [All apartments](${site.url}/apartments)
 - [Daily rental apartments](${site.url}/daily-rental-apartments-lahore)
+${landingPageList.map((p) => `- [${p.title}](${site.url}${p.path})`).join("\n")}
 - [Apartments in DHA](${site.url}/apartments-in-dha-lahore)
 - [Apartments in Gulberg](${site.url}/apartments-in-gulberg-lahore)
 - [Apartments in Johar Town](${site.url}/apartments-in-johar-town-lahore)

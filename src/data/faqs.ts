@@ -36,6 +36,7 @@ import {
   VISIT_SUMMARY,
   WIFI_SUMMARY,
 } from "./policies";
+import { site } from "./site";
 
 export type Faq = { q: string; a: string };
 
@@ -121,7 +122,7 @@ export const apartmentsFaqs: Faq[] = [
   },
   {
     q: "What's the cheapest apartment option in Lahore with Yolu Stay?",
-    a: "Zameen Opal in Johar Town and Park House in Gulberg are our lowest-priced buildings. Both start from PKR 9,500 a night.",
+    a: "Zameen Opal in Johar Town and Park House in Gulberg are our lowest-priced buildings. Zameen Opal starts from PKR 9,500 a night and Park House from PKR 10,000.",
   },
   {
     q: "Is a soft copy of my ID accepted, or does it need to be original?",
@@ -310,7 +311,7 @@ export const studioApartmentsFaqs: Faq[] = [
   },
   {
     q: "What's the cheapest studio apartment in Lahore with Yolu Stay?",
-    a: "Studios at Zameen Opal and Park House start from PKR 9,500 a night, the lowest price on the site.",
+    a: "Studios at Zameen Opal start from PKR 9,500 a night, the lowest price on the site. Park House studios start from PKR 10,000.",
   },
   {
     q: "Will a studio be warm enough in a Lahore winter?",
@@ -399,7 +400,7 @@ export const dailyRentalFaqs: Faq[] = [
   },
   {
     q: "What's the cheapest nightly rate in Lahore with Yolu Stay?",
-    a: "Zameen Opal in Johar Town and Park House in Gulberg both start from PKR 9,500 a night, our lowest price. Gold Crest and Penta Square run higher, depending on unit size.",
+    a: "Zameen Opal in Johar Town starts from PKR 9,500 a night, our lowest price, and Park House in Gulberg starts from PKR 10,000. Gold Crest and Penta Square run higher, depending on unit size.",
   },
   {
     q: "Do I need to sign a lease for a one-night or few-night stay?",
@@ -507,7 +508,7 @@ export const joharTownApartmentsFaqs: Faq[] = [
   },
   {
     q: "Is Johar Town cheaper than DHA or Gulberg?",
-    a: "Yes, at the entry level. Zameen Opal starts from PKR 9,500 a night, the same as our lowest price in Gulberg and below where our DHA towers start.",
+    a: "Yes, at the entry level. Zameen Opal starts from PKR 9,500 a night, just below our lowest price in Gulberg (PKR 10,000) and below where our DHA towers start.",
   },
   {
     q: "Can a student book an apartment in Johar Town without a guardian?",
@@ -538,6 +539,27 @@ export const joharTownApartmentsFaqs: Faq[] = [
  * schema across all the groups.
  */
 export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
+  {
+    title: "Prices and quick booking",
+    faqs: [
+      {
+        q: "How much is a furnished apartment per day in Lahore?",
+        a: "Furnished apartments in Lahore start from PKR 9,500 a night with Yolu Stay. At Gold Crest in DHA Phase 4, a studio is PKR 12,000 to 14,000, a one-bedroom is PKR 14,999 to 18,500, a two-bedroom is PKR 22,500 to 25,500 and a three-bedroom is PKR 27,000 to 28,500. The price is for the whole apartment, not per person.",
+      },
+      {
+        q: "Are the prices on the website final?",
+        a: "Almost. The price on each apartment page is very close to what you pay on a weekday. Weekends can be a little higher, and so can New Year and Eid. High-end and luxury apartments cost more than our standard ones. We confirm the exact price for your dates before you pay anything.",
+      },
+      {
+        q: "Can I book an apartment for the same day?",
+        a: `Yes, if an apartment is free. For a same day or urgent booking, call us on ${site.phoneDisplay} and tell us your dates. We'll quickly show you what is available and you can book it.`,
+      },
+      {
+        q: "How quickly do you reply on WhatsApp?",
+        a: `Our team is available 24 hours a day, and we usually reply within 5 minutes to 1 hour. If you need a faster answer, call us on ${site.phoneDisplay}.`,
+      },
+    ],
+  },
   {
     title: "Booking and payment",
     faqs: [
@@ -707,6 +729,56 @@ export const faqPageGroups: { title: string; faqs: Faq[] }[] = [
       {
         q: "Do you rent cars or provide private security?",
         a: "No. Yolu Stay only rents apartments. The towers have their own 24/7 reception and security for residents and guests.",
+      },
+    ],
+  },
+  {
+    title: "Choosing the right apartment",
+    faqs: [
+      {
+        q: "What is included in the apartment?",
+        a: "Every apartment is fully furnished, with a lounge, inverter AC, fresh towels and hot and cold water. The kitchen has basic crockery and a stove or hot plate, so you can make chai or coffee and cook a meal. The full list of what you get is on each apartment's page.",
+      },
+      {
+        q: "Is the apartment cleaned before I arrive?",
+        a: "Yes. Professional cleaners clean every apartment before you arrive. You'll find fresh towels, soap, tissues and the basic bathroom items ready.",
+      },
+      {
+        q: "Is Goldcrest the same as Gold Crest Mall and Residency?",
+        a: "Yes. Goldcrest, Gold Crest, Gold Crest Mall and Gold Crest Mall and Residency are all the same building in DHA Phase 4, Lahore. The shopping mall is on the lower floors and the apartments are above it.",
+      },
+      {
+        q: "Which area is best for a friends' trip to Lahore?",
+        a: "Gulberg and DHA are our top picks. In Gulberg, look at Park House, Indigo and Zameen Aurum. In and around DHA, look at Gold Crest and Defence View Apartments (DVA). If you're coming by motorway, Zameen Opal in Johar Town is the easiest, because it is close to the motorway and Thokar Niaz Baig.",
+      },
+      {
+        q: "Do you have luxury apartments for executives and VIP guests?",
+        a: "Yes. We have high-end apartments for executives and VIP guests, including some with a private snooker table and one with a massage chair. Our team is there to help 24 hours a day during your stay.",
+      },
+    ],
+  },
+  {
+    title: "Who can stay with us",
+    faqs: [
+      {
+        q: "Can foreigners book an apartment with Yolu Stay?",
+        a: "Yes. Foreign guests are welcome in every apartment we rent and check in with their original passport. Every building has 24 hour security, with simple checks at the entrance that don't get in your way.",
+      },
+      {
+        q: "Is it safe for foreigners to stay in Lahore?",
+        a: "Yes, foreign guests stay with us comfortably. Our apartments are in well-known residential and commercial areas of Lahore, with shops and restaurants close by, and every building has security 24 hours a day.",
+      },
+      {
+        q: "Can I book an apartment for a group of friends?",
+        a: "Yes. Friends, cousins, colleagues and business partners can all book with us. A two-bedroom sleeps up to 7 and a three-bedroom sleeps up to 9. At Zameen Opal and Zameen Aurum, every friend needs to bring their original ID. All we ask is that you look after the apartment like your own home.",
+      },
+      {
+        q: "Why do overseas Pakistanis choose an apartment over a hotel?",
+        a: "Space, mostly. A hotel gives you one room. An apartment gives you a bedroom, a TV lounge and a kitchen, which makes a real difference when you're home for several days. Bigger families can often book a two or three-bedroom apartment for about the price of one hotel room.",
+      },
+      {
+        q: "Do you work with companies for corporate stays?",
+        a: "Yes. We work with companies and host their teams. Corporate bookings get their own price, and if you need several apartments or a longer stay, we'll give you a good discount. Send us your dates and the number of people.",
       },
     ],
   },

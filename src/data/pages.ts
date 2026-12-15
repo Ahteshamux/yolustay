@@ -61,6 +61,51 @@ export const sitePages: SitePage[] = [
       "Short stay apartments in Lahore, booked by the night. Furnished, no lease, no agent, no deposit on standard stays. Studios to 3-bed in DHA, Gulberg, Johar Town.",
   },
   {
+    key: "city-lahore",
+    path: "/apartments-in-lahore",
+    label: "City: Lahore",
+    note: "The parent of the area pages. Compares areas, buildings and prices.",
+    title: "Furnished Apartments in Lahore: Areas and Prices",
+    description:
+      "Compare furnished apartments in Lahore by area, building and nightly price. Studios to three-bedrooms in DHA, Gulberg and Johar Town. Book on WhatsApp.",
+  },
+  {
+    key: "trip-airport",
+    path: "/apartments-near-lahore-airport",
+    label: "Trip: near the airport",
+    note: "Gold Crest and Penta Square, with drive times and late check-in.",
+    title: "Apartments Near Lahore Airport",
+    description:
+      "Furnished apartments 10 to 13 minutes from Lahore airport outside rush hour, in DHA Phase 4 and 5. Late night check-in, free parking, booked by the night.",
+  },
+  {
+    key: "trip-family",
+    path: "/family-apartments-lahore",
+    label: "Trip: family stays",
+    note: "Two and three-bedrooms, hospital visits, kitchen and laundry.",
+    title: "Family Apartments in Lahore for Short Stays",
+    description:
+      "Two and three-bedroom family apartments in Lahore with a lounge and kitchen. Sleeps up to 9, near Shaukat Khanum, LUMS and the airport. Book by the night.",
+  },
+  {
+    key: "trip-groups",
+    path: "/wedding-group-apartments-lahore",
+    label: "Trip: weddings and groups",
+    note: "Several apartments in one building for wedding guests and teams.",
+    title: "Wedding Guest and Group Apartments in Lahore",
+    description:
+      "Keep wedding guests and groups together in one Lahore building. Studios to three-bedrooms in DHA, Gulberg and Johar Town, with group prices.",
+  },
+  {
+    key: "trip-overseas",
+    path: "/apartments-for-overseas-pakistanis-lahore",
+    label: "Trip: coming from abroad",
+    note: "Overseas Pakistanis and foreign guests: paying, ID and arrival.",
+    title: "Lahore Apartments for Overseas Pakistanis",
+    description:
+      "Book a furnished apartment in Lahore before you fly. Pay by bank transfer from abroad, check in with your passport and arrive at any hour.",
+  },
+  {
     key: "area-dha",
     path: "/apartments-in-dha-lahore",
     label: "Area: DHA",

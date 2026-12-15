@@ -29,8 +29,13 @@ export const ID_STRICT_RULE =
 
 export const ID_SUMMARY = `${ID_BASE_RULE} ${ID_STRICT_RULE}`;
 
+/** Owner, 15 Dec 2026. Not a marriage-certificate check: the CNIC itself carries the name. */
+export const AURUM_COUPLE_ID_RULE =
+  "For a married couple at Zameen Aurum, both original IDs are best, but a copy of the wife's CNIC is fine if it shows her husband's name.";
+
 export function idRuleFor(buildingSlug?: string): string {
   const strict = (ID_STRICT_BUILDING_SLUGS as readonly string[]).includes(buildingSlug ?? "");
+  if (buildingSlug === "zameen-aurum") return `${ID_SUMMARY} ${AURUM_COUPLE_ID_RULE}`;
   return strict ? ID_SUMMARY : ID_BASE_RULE;
 }
 

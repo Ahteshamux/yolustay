@@ -9,6 +9,7 @@ import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import type { Faq } from "@/data/faqs";
+import type { LandingSection } from "@/data/landingPages";
 import { site } from "@/data/site";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
 import StayPlanningGuides from "@/components/StayPlanningGuides";
@@ -39,6 +40,7 @@ export default function ApartmentTypeLanding({
   breadcrumbName,
   path,
   intro,
+  sections,
   buildings,
   notice,
   shownUnits,
@@ -54,6 +56,8 @@ export default function ApartmentTypeLanding({
   path: string;
   /** Paragraphs under the stats — what this page says that no other does. */
   intro?: string[];
+  /** Headed text below the apartments, for pages about a kind of trip. */
+  sections?: LandingSection[];
   /** Buildings to link to, with their own count and starting price. */
   buildings?: BuildingRow[];
   /** Anything that must sit beside the listings, e.g. the Zameen disclaimer. */
@@ -63,6 +67,8 @@ export default function ApartmentTypeLanding({
   listHeading?: string;
 }) {
   const cards = shownUnits ?? units;
+  // Area pages sit under the Lahore city page.
+  const isArea = /^\/apartments-in-.+-lahore$/.test(path);
   const cheapest = units.length ? Math.min(...units.map((u) => u.pricePkr)) : 0;
   const buildingCount = new Set(units.map((u) => u.buildingSlug)).size;
 
@@ -133,6 +139,11 @@ export default function ApartmentTypeLanding({
               })}
             </div>
             {notice && <div className="mt-5 max-w-3xl">{notice}</div>}
+            {isArea && (
+              <Link href="/apartments-in-lahore" className="pill-link mt-5">
+                Compare all areas of Lahore
+              </Link>
+            )}
           </section>
         )}
 
@@ -169,6 +180,34 @@ export default function ApartmentTypeLanding({
         </section>
       </div>
 
+      {sections && sections.length > 0 && (
+        <section className="section pb-10 sm:pb-16">
+          <div className="max-w-3xl space-y-10">
+            {sections.map((s) => (
+              <div key={s.title}>
+                <h2 className="title-md mb-4">{s.title}</h2>
+                <div className="space-y-4 text-[15px] leading-relaxed text-muted sm:text-[17px]">
+                  {s.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                {s.links && (
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {s.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="pill-link">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {landingGuideSlugs[path] && <StayPlanningGuides slugs={landingGuideSlugs[path]} />}
 
       <section className="section pb-10 pt-6 sm:pb-24">
@@ -191,7 +230,10 @@ export default function ApartmentTypeLanding({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-              { "@type": "ListItem", position: 2, name: breadcrumbName, item: `${site.url}${path}` },
+              ...(isArea
+                ? [{ "@type": "ListItem", position: 2, name: "Apartments in Lahore", item: `${site.url}/apartments-in-lahore` }]
+                : []),
+              { "@type": "ListItem", position: isArea ? 3 : 2, name: breadcrumbName, item: `${site.url}${path}` },
             ],
           }),
         }}

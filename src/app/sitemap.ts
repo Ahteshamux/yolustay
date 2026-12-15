@@ -1,3 +1,4 @@
+import { landingPageList } from "@/data/landingPages";
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
 import { getCachedApartments, getCachedBuildingsWithInventory, getCachedPosts } from "@/db/cached";
@@ -35,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/apartments",
     "/daily-rental-apartments-lahore",
+    ...landingPageList.map((p) => p.path),
     "/apartments-in-dha-lahore",
     "/apartments-in-gulberg-lahore",
     "/apartments-in-johar-town-lahore",
