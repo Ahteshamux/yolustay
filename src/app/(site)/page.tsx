@@ -15,7 +15,7 @@ import { hasImage } from "@/data/imageManifest";
 import { buildingDefaults, resolveImageAlt } from "@/lib/seo";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { site } from "@/data/site";
+import { BUSINESS_ID, site } from "@/data/site";
 import FaqList from "@/components/FaqList";
 import { homeFaqs } from "@/data/faqs";
 import { ADVANCE_PERCENT } from "@/data/policies";
@@ -148,6 +148,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <HomeJsonLd apartments={apartments} buildings={buildings} />
+
       <StickyWhatsApp
         message={`Hi ${site.name}! I'd like to book an apartment in Lahore. Can you share availability?`}
         cta="Book on WhatsApp"
@@ -159,6 +161,69 @@ export default async function HomePage() {
 /* ── Hero ─────────────────────────────────────────────────────────────── */
 
 const HERO_IMAGE = "/images/home/hero-living-room.jpg";
+
+/**
+ * What the home page is, for search engines and AI agents: a page about the
+ * business whose main content is the list of apartments. Each apartment uses
+ * the same @id as the Apartment node on its own page, so the two join up.
+ */
+function HomeJsonLd({ apartments, buildings }: { apartments: ApartmentRow[]; buildings: BuildingRow[] }) {
+  const listId = `${site.url}/#apartments`;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": `${site.url}/#webpage`,
+              url: site.url,
+              name: `${site.name} | ${site.tagline}`,
+              description: site.description,
+              inLanguage: "en-PK",
+              isPartOf: { "@id": `${site.url}/#website` },
+              about: { "@id": BUSINESS_ID },
+              mainEntity: { "@id": listId },
+            },
+            {
+              "@type": "ItemList",
+              "@id": listId,
+              name: "Apartments in Lahore",
+              numberOfItems: apartments.length,
+              itemListElement: apartments.map((a, index) => {
+                const building = buildings.find((b) => b.slug === a.buildingSlug);
+                const photo = a.images.find((src) => src.startsWith("http"));
+                return {
+                  "@type": "ListItem",
+                  position: index + 1,
+                  item: {
+                    "@type": "Apartment",
+                    "@id": `${site.url}/apartments/${a.slug}#accommodation`,
+                    name: a.name,
+                    url: `${site.url}/apartments/${a.slug}`,
+                    ...(photo && { image: photo }),
+                    numberOfBedrooms: a.bedrooms,
+                    numberOfBathroomsTotal: a.bathrooms,
+                    occupancy: { "@type": "QuantitativeValue", maxValue: a.guests },
+                    ...(building && {
+                      containedInPlace: {
+                        "@type": "ApartmentComplex",
+                        name: building.name,
+                        url: `${site.url}/buildings/${building.slug}`,
+                      },
+                    }),
+                  },
+                };
+              }),
+            },
+          ],
+        }),
+      }}
+    />
+  );
+}
 
 const CATEGORIES: { label: string; href: string; icon: IconName }[] = [
   { label: "All apartments", href: "/apartments", icon: "home" },

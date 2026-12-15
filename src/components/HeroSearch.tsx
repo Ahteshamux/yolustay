@@ -150,6 +150,13 @@ export default function HeroSearch(props: SearchProps) {
       action="/apartments"
       method="get"
       onSubmit={submit}
+      // Declarative WebMCP: an AI agent in the visitor's browser can use this
+      // form as a tool. Plain attributes, ignored by browsers without WebMCP.
+      {...{
+        toolname: "open_apartment_search",
+        tooldescription:
+          "Open the list of Yolu Stay apartments in Lahore, filtered by building and number of guests. Dates are optional and only carried to the results page; availability is confirmed on WhatsApp.",
+      }}
       className="relative flex w-full max-w-[884px] items-center gap-1 rounded-3xl border border-white/70 bg-white/80 p-2.5
                  text-ink shadow-[0_16px_48px_-20px_rgba(0,0,0,0.45)] backdrop-blur-xl"
     >

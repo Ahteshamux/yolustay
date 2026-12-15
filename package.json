@@ -28,7 +28,7 @@
     "drizzle-orm": "^0.45.2",
     "jose": "^6.2.8",
     "next": "16.4.6",
-    "nodemailer": "10.6.1",
+    "nodemailer": "10.6.7",
     "pdf-lib": "^1.17.1",
     "postgres": "^3.4.9",
     "react": "19.2.8",
@@ -48,5 +48,13 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.12",
     "typescript": "^5"
+  },
+  "overrides": {
+    "drizzle-kit": {
+      "esbuild": "^0.28.2"
+    },
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.28.2"
+    }
   }
 }

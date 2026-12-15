@@ -3,6 +3,7 @@ import Analytics from "@/components/Analytics";
 import Clarity from "@/components/Clarity";
 import OpenAIConversions from "@/components/OpenAIConversions";
 import WhatsAppRef from "@/components/WhatsAppRef";
+import AgentTools from "@/components/AgentTools";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BUSINESS_ID, site } from "@/data/site";
@@ -40,6 +41,7 @@ export default async function SiteLayout({
       <Clarity />
       <OpenAIConversions />
       <WhatsAppRef />
+      <AgentTools />
       <Header />
       <main id="main">{children}</main>
       <Footer />
@@ -59,13 +61,23 @@ export default async function SiteLayout({
                 publisher: { "@id": BUSINESS_ID },
               },
               {
-                "@type": "LodgingBusiness",
+                // One entity with both types: the brand (Organization, which
+                // agents look for to identify who runs the site) and the
+                // lodging business guests book.
+                "@type": ["Organization", "LodgingBusiness"],
                 "@id": BUSINESS_ID,
                 name: site.name,
                 description: site.description,
                 url: site.url,
                 telephone: `+${site.whatsapp}`,
                 email: site.email,
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  contactType: "reservations",
+                  telephone: `+${site.whatsapp}`,
+                  email: site.email,
+                  areaServed: "PK",
+                },
                 image: `${site.url}/og-image.jpg`,
                 logo: `${site.url}/apple-icon.png`,
                 priceRange,

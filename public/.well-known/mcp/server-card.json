@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "yolustay",
+  "title": "Yolu Stay",
+  "description": "Search Yolu Stay's furnished apartments in Lahore, Pakistan, rented by the night, and read the booking terms. Read-only, no sign-in.",
+  "serverInfo": {
+    "name": "yolustay",
+    "title": "Yolu Stay",
+    "version": "1.0.0"
+  },
+  "websiteUrl": "https://yolustay.com",
+  "documentationUrl": "https://yolustay.com/llms.txt",
+  "iconUrl": "https://yolustay.com/apple-icon.png",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://yolustay.com/mcp"
+  },
+  "endpoints": [
+    { "type": "streamable-http", "url": "https://yolustay.com/mcp" }
+  ],
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": [
+    { "name": "search_apartments", "title": "Search apartments", "description": "Search apartments by area, building, bedrooms, guests and nightly price in PKR." },
+    { "name": "get_apartment", "title": "Get apartment details", "description": "Full details of one apartment, by slug." },
+    { "name": "get_booking_info", "title": "Booking terms and contact", "description": "ID, times, payment, cancellation, house rules and the WhatsApp number." }
+  ]
+}

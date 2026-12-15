@@ -50,6 +50,56 @@ const remotePatterns = [
  */
 const canonicalHost = new URL(site.url).hostname;
 
+/*
+ * Every page with a Markdown version (src/lib/pageMarkdown.ts) says so in a
+ * Link header (RFC 8288), and the home page also points at the llms.txt
+ * summaries and the MCP server card. Agents read these before the HTML.
+ */
+const MARKDOWN_PAGES = [
+  "/apartments",
+  "/studio-apartments-lahore",
+  "/1-bedroom-apartments-lahore",
+  "/2-bedroom-apartments-lahore",
+  "/daily-rental-apartments-lahore",
+  "/apartments-in-dha-lahore",
+  "/apartments-in-gulberg-lahore",
+  "/apartments-in-johar-town-lahore",
+  "/how-booking-works",
+  "/faq",
+  "/contact",
+  "/blog",
+];
+
+const markdownLink = (href: string) => `<${href}>; rel="alternate"; type="text/markdown"`;
+
+function agentLinkHeaders() {
+  return [
+    {
+      source: "/",
+      headers: [
+        {
+          key: "Link",
+          value: [
+            markdownLink("/index.md"),
+            '</llms.txt>; rel="describedby"; type="text/plain"',
+            '</llms-full.txt>; rel="describedby"; type="text/plain"',
+            '</.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"',
+          ].join(", "),
+        },
+      ],
+    },
+    ...MARKDOWN_PAGES.map((source) => ({
+      source,
+      headers: [{ key: "Link", value: markdownLink(`${source}.md`) }],
+    })),
+    // Slugs never contain a dot, which keeps the .md URLs themselves out.
+    ...["apartments", "buildings", "blog"].map((section) => ({
+      source: `/${section}/:slug([^/.]+)`,
+      headers: [{ key: "Link", value: markdownLink(`/${section}/:slug.md`) }],
+    })),
+  ];
+}
+
 const nextConfig: NextConfig = {
   /*
    * Next advertises itself in an "x-powered-by" header on every response.
@@ -90,6 +140,17 @@ const nextConfig: NextConfig = {
   staticPageGenerationTimeout: 180,
 
   images: { remotePatterns },
+
+  async rewrites() {
+    return {
+      /*
+       * "<page>.md" is the page as Markdown, for AI agents (the llms.txt
+       * convention). Before the filesystem, so /apartments/<slug>.md is never
+       * taken for an apartment whose slug ends in ".md".
+       */
+      beforeFiles: [{ source: "/:path+.md", destination: "/md/:path+" }],
+    };
+  },
 
   async redirects() {
     return [
@@ -155,6 +216,7 @@ const nextConfig: NextConfig = {
    */
   async headers() {
     return [
+      ...agentLinkHeaders(),
       {
         source: "/:path*",
         headers: [
