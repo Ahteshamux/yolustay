@@ -7,16 +7,16 @@ import { site } from "@/data/site";
 import WhatsAppButton from "./WhatsAppButton";
 import Icon from "./Icon";
 
-// The four pills in the desktop bar, as in Figma.
+// Every main page, in the desktop bar and the phone drawer alike. Guides and
+// Contact used to be in the drawer only, which left no way to them on a desktop.
 const nav = [
   { href: "/apartments", label: "Apartments" },
   { href: "/buildings", label: "Buildings" },
   { href: "/faq", label: "FAQ" },
   { href: "/how-booking-works", label: "How to book" },
+  { href: "/blog", label: "Guides" },
+  { href: "/contact", label: "Contact" },
 ];
-
-// The phone drawer has room for everything, so it keeps Guides and Contact.
-const drawerNav = [...nav, { href: "/blog", label: "Guides" }, { href: "/contact", label: "Contact" }];
 
 export default function Header() {
   const pathname = usePathname();
@@ -54,7 +54,7 @@ export default function Header() {
 
     // The drawer does not exist at the desktop width, so turning a tablet to a
     // wide layout must not leave an invisible menu holding the page locked.
-    const wide = window.matchMedia("(min-width: 1024px)");
+    const wide = window.matchMedia("(min-width: 1280px)");
     const closeWhenWide = () => {
       if (wide.matches) setOpenedAt(null);
     };
@@ -152,13 +152,13 @@ export default function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-subtle px-4 text-sm font-semibold text-ink transition hover:bg-[#e4e4e0] lg:hidden"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-subtle px-4 text-sm font-semibold text-ink transition hover:bg-[#e4e4e0] xl:hidden"
             >
               <Icon name={open ? "close" : "menu"} className="h-5 w-5" />
               {open ? "Close" : "Menu"}
             </button>
 
-            <nav className="hidden items-center gap-2 lg:flex">
+            <nav aria-label="Main" className="hidden items-center gap-1 xl:flex min-[1440px]:gap-1.5">
               {nav.map((item) => {
                 const active = pathname.startsWith(item.href);
                 return (
@@ -166,7 +166,7 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex h-11 items-center rounded-full px-[18px] text-sm font-semibold transition ${
+                    className={`inline-flex h-11 items-center whitespace-nowrap rounded-full px-3 text-sm min-[1440px]:px-3.5 font-semibold transition ${
                       active ? "bg-ink text-white" : "bg-subtle text-ink hover:bg-[#e4e4e0]"
                     }`}
                   >
@@ -212,10 +212,10 @@ export default function Header() {
           // (50), so the close button stays reachable. Set as a style because
           // there is no z-45 utility and the value matters to the layering.
           style={{ zIndex: 45 }}
-          className="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto overscroll-contain bg-paper-2 lg:hidden"
+          className="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto overscroll-contain bg-paper-2 xl:hidden"
         >
           <nav className="section flex flex-col gap-1 py-4">
-            {drawerNav.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

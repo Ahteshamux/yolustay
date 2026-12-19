@@ -80,6 +80,7 @@ export default async function Footer() {
           </FooterCol>
 
           <FooterCol title="Contact">
+            <FooterLink href="/contact">Contact us</FooterLink>
             <li className="text-sm text-white/60">
               <span className="mb-1 block text-white">Service area</span>
               {site.serviceArea}

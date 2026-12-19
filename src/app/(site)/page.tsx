@@ -6,8 +6,9 @@ import {
   getCachedApartments,
   getCachedBuildings,
   getCachedFeaturedApartments,
+  getCachedPosts,
 } from "@/db/cached";
-import type { ApartmentRow, BuildingRow } from "@/db/schema";
+import type { ApartmentRow, BuildingRow, PostRow } from "@/db/schema";
 import ApartmentCard from "@/components/ApartmentCard";
 import CardGallery from "@/components/CardGallery";
 import SmartImage from "@/components/SmartImage";
@@ -48,10 +49,11 @@ const BUDGET_PKR = 13_000;
 
 
 export default async function HomePage() {
-  const [featured, buildings, apartments] = await Promise.all([
+  const [featured, buildings, apartments, posts] = await Promise.all([
     getCachedFeaturedApartments(),
     getCachedBuildings(),
     getCachedApartments(),
+    getCachedPosts(),
   ]);
   // Only buildings with something to book: "Opus" with no units led to an empty search.
   const buildingsWithInventory = buildings.filter((b) =>
@@ -134,6 +136,7 @@ export default async function HomePage() {
       <Included />
       <CancellationPolicy />
       <GuestReviews />
+      <Guides posts={posts} />
 
       <section className="section py-10 sm:py-16">
         <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
@@ -229,8 +232,11 @@ const CATEGORIES: { label: string; href: string; icon: IconName }[] = [
   { label: "All apartments", href: "/apartments", icon: "home" },
   { label: "Studios", href: "/studio-apartments-lahore", icon: "bed" },
   { label: "One bedroom", href: "/1-bedroom-apartments-lahore", icon: "building" },
-  { label: "Family stays", href: "/2-bedroom-apartments-lahore", icon: "user" },
-  { label: "Near the airport", href: "/buildings/gold-crest", icon: "airplane" },
+  { label: "Two bedroom", href: "/2-bedroom-apartments-lahore", icon: "bed" },
+  { label: "Family stays", href: "/family-apartments-lahore", icon: "user" },
+  { label: "Weddings", href: "/wedding-group-apartments-lahore", icon: "calendar" },
+  { label: "Near the airport", href: "/apartments-near-lahore-airport", icon: "airplane" },
+  { label: "From abroad", href: "/apartments-for-overseas-pakistanis-lahore", icon: "globe" },
   { label: "Mall in building", href: "/buildings", icon: "bag" },
   { label: "DHA", href: "/apartments-in-dha-lahore", icon: "location" },
   { label: "Gulberg", href: "/apartments-in-gulberg-lahore", icon: "location" },
@@ -279,12 +285,12 @@ function Hero({ buildings }: { buildings: BuildingRow[] }) {
       </div>
 
       <nav aria-label="Browse apartments" className="mt-5 sm:mt-8">
-        <ul className="rail -mx-4 gap-1 px-4 sm:mx-0 sm:justify-between sm:px-0">
+        <ul className="rail -mx-4 gap-1 px-4 sm:mx-0 sm:px-0 lg:flex-wrap lg:justify-center lg:gap-0 xl:justify-between">
           {CATEGORIES.map((c) => (
             <li key={c.label} className="snap-start">
               <Link
                 href={c.href}
-                className="flex min-w-[92px] flex-col items-center gap-2 rounded-2xl px-3 py-3 text-[13px] font-medium text-muted transition hover:bg-subtle hover:text-ink"
+                className="flex min-w-[92px] flex-col items-center gap-2 rounded-2xl px-3 py-3 lg:min-w-[72px] lg:px-2 text-[13px] font-medium text-muted transition hover:bg-subtle hover:text-ink"
               >
                 <Icon name={c.icon} className="h-6 w-6 text-ink" />
                 <span className="whitespace-nowrap">{c.label}</span>
@@ -441,6 +447,8 @@ function Areas({ buildings, apartments }: { buildings: BuildingRow[]; apartments
       <Heading
         title="Where in Lahore?"
         subtitle="Apartments in DHA, Gulberg and Johar Town, each area suited to a different kind of trip."
+        href="/apartments-in-lahore"
+        linkLabel="See all of Lahore"
       />
       <div className="rail -mx-4 px-4 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
         {(Object.keys(AREAS) as AreaKey[]).map((key) => {
@@ -481,6 +489,9 @@ function Areas({ buildings, apartments }: { buildings: BuildingRow[]; apartments
           );
         })}
       </div>
+      <Link href="/apartments-in-lahore" className="pill-link mt-5 w-full justify-center sm:hidden">
+        See all of Lahore
+      </Link>
     </section>
   );
 }
@@ -670,6 +681,60 @@ function GuestReviews() {
       >
         Read all reviews on Google
       </a>
+    </section>
+  );
+}
+
+/* ── Guides ──────────────────────────────────────────────────────────── */
+
+/** Arrival, area and price: what a guest reads before booking. Newest posts fill any gap. */
+const HOME_GUIDES = [
+  "landing-at-lahore-airport-getting-to-dha",
+  "dha-phase-4-vs-5-vs-6-where-to-stay",
+  "lahore-apartment-rates-per-night",
+];
+
+function Guides({ posts }: { posts: PostRow[] }) {
+  const chosen = HOME_GUIDES.flatMap((slug) => posts.find((p) => p.slug === slug) ?? []);
+  const guides = [...chosen, ...posts.filter((p) => !chosen.includes(p))].slice(0, 3);
+  if (!guides.length) return null;
+
+  return (
+    <section className="section pt-12 sm:pt-20">
+      <Heading
+        title="Lahore guides"
+        subtitle="What things cost, which area to pick and what to expect when you land."
+        href="/blog"
+        linkLabel="See all guides"
+      />
+      <div className="rail -mx-4 px-4 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
+        {guides.map((post) => (
+          <Link
+            key={post.slug}
+            href={`/blog/${post.slug}`}
+            draggable={false}
+            className="group block w-[290px] shrink-0 snap-start rounded-3xl bg-white p-2 md:w-auto"
+          >
+            {post.coverImage && (
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-paper-2">
+                <SmartImage
+                  src={post.coverImage}
+                  alt={post.imageAlts?.[0] ?? ""}
+                  sizes="(max-width: 768px) 290px, 400px"
+                  className="transition duration-500 group-hover:scale-105"
+                />
+              </div>
+            )}
+            <div className="px-2.5 pb-3 pt-4">
+              <h3 className="text-lg font-semibold leading-snug text-ink">{post.title}</h3>
+              <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+      <Link href="/blog" className="pill-link mt-5 w-full justify-center sm:hidden">
+        See all guides
+      </Link>
     </section>
   );
 }
