@@ -3,7 +3,7 @@
 import { startTransition, useEffect, useMemo, useState } from "react";
 import { photoLoadingFor } from "@/lib/photoLoading";
 import ApartmentCard from "./ApartmentCard";
-import ShowMore from "./ShowMore";
+import SortControl, { sortApartments, type SortKey } from "./SortControl";
 import HeroSearch, { MobileSearchPill, type SearchValues } from "./HeroSearch";
 import type { ApartmentRow, BuildingRow } from "@/db/schema";
 import { AREAS, type AreaKey } from "@/lib/areas";
@@ -32,6 +32,7 @@ export default function ApartmentFilters({
   const [bedrooms, setBedrooms] = useState("all");
   const [guests, setGuests] = useState("all");
   const [dates, setDates] = useState({ from: "", to: "" });
+  const [sort, setSort] = useState<SortKey>("recommended");
 
   // Reading the URL after mount rather than during render is deliberate.
   // useSearchParams() opts this component out of server rendering, which sent
@@ -85,8 +86,9 @@ export default function ApartmentFilters({
     });
 
     // Featured first, then the order the admin gave them.
-    return [...filtered].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-  }, [apartments, buildings, building, bedrooms, guests]);
+    const featuredFirst = [...filtered].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+    return sortApartments(featuredFirst, sort);
+  }, [apartments, buildings, building, bedrooms, guests, sort]);
 
   const area = areaOf(building);
   const searchValues = {
@@ -166,13 +168,12 @@ export default function ApartmentFilters({
         <>
           {/* Cards are h3s; without this they skip a level under the h1. */}
           <h2 className="sr-only">Available apartments</h2>
-          <ShowMore
-            // Remounts on a new search, so a filtered list starts short again.
-            key={`${building}-${bedrooms}-${guests}`}
-            initial={8}
-            label={`Show all ${results.length} apartments`}
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
-          >
+          {results.length > 1 && (
+            <div className="-mt-2 mb-4 flex justify-end">
+              <SortControl value={sort} onChange={setSort} />
+            </div>
+          )}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {results.map((apartment, index) => (
               <ApartmentCard
                 key={apartment.slug}
@@ -181,7 +182,7 @@ export default function ApartmentFilters({
                 building={buildings.find((b) => b.slug === apartment.buildingSlug)}
               />
             ))}
-          </ShowMore>
+          </div>
         </>
       ) : (
         <div className="rounded-3xl bg-white px-6 py-16 text-center">

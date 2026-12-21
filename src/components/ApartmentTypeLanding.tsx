@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { photoLoadingFor } from "@/lib/photoLoading";
-import ApartmentCard from "@/components/ApartmentCard";
+import BuildingApartments from "@/components/BuildingApartments";
 import BuildingLink from "@/components/BuildingLink";
-import ShowMore from "@/components/ShowMore";
 import FaqList from "@/components/FaqList";
 import PageHeader from "@/components/PageHeader";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
@@ -148,29 +146,17 @@ export default function ApartmentTypeLanding({
         )}
 
         <section className="section pb-10 pt-6 max-sm:order-first sm:pb-16 sm:pt-0">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="title-md">
-              {listHeading ?? `All ${units.length} listed`}
-            </h2>
-            <Link href="/apartments" className="pill-link shrink-0">
-              Show all
-            </Link>
-          </div>
           {cards.length > 0 ? (
-            <ShowMore
-              initial={4}
-              label={`Show all ${cards.length} apartments`}
-              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
-            >
-              {cards.map((a, index) => (
-                <ApartmentCard
-                  key={a.slug}
-                  apartment={a}
-                  building={buildingMap[a.buildingSlug]}
-                  photoLoading={photoLoadingFor(index)}
-                />
-              ))}
-            </ShowMore>
+            <BuildingApartments
+              apartments={cards}
+              buildings={buildingMap}
+              eagerPhotos
+              heading={
+                <h2 className="text-xl font-bold leading-tight tracking-tight sm:title-md">
+                  {listHeading ?? `All ${units.length} listed`}
+                </h2>
+              }
+            />
           ) : (
             <div className="rounded-3xl bg-white px-6 py-16 text-center">
               <p className="text-base font-semibold">Nothing listed here right now</p>

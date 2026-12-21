@@ -9,8 +9,7 @@ import Icon from "@/components/Icon";
 import BuildingMap from "@/components/BuildingMap";
 import { splitNearby } from "@/lib/nearby";
 import { notFound } from "next/navigation";
-import ApartmentCard from "@/components/ApartmentCard";
-import ShowMore from "@/components/ShowMore";
+import BuildingApartments from "@/components/BuildingApartments";
 import FaqList from "@/components/FaqList";
 import SmartImage from "@/components/SmartImage";
 import StickyWhatsApp from "@/components/StickyWhatsApp";
@@ -177,27 +176,24 @@ export default async function BuildingPage({ params }: Props) {
         </div>
 
         <section className="section pb-10 max-lg:order-first max-lg:pt-8">
-          <h2 className="title-md mb-6">
-            Apartments in {building.name}
-          </h2>
-          <BuildingDisclaimer building={building} short className="-mt-2 mb-6 lg:hidden" />
           {units.length > 0 ? (
-            <ShowMore
-              initial={4}
-              label={`Show all ${units.length} apartments`}
-              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+            <BuildingApartments
+              apartments={units}
+              buildings={{ [building.slug]: building }}
+              heading={<h2 className="text-xl font-bold leading-tight tracking-tight sm:title-md">Apartments in {building.name}</h2>}
             >
-              {units.map((a) => (
-                <ApartmentCard key={a.slug} apartment={a} building={building} />
-              ))}
-            </ShowMore>
+              <BuildingDisclaimer building={building} short className="lg:hidden" />
+            </BuildingApartments>
           ) : (
-            <div className="rounded-3xl bg-white px-6 py-16 text-center">
+            <>
+              <h2 className="title-md mb-6">Apartments in {building.name}</h2>
+              <div className="rounded-3xl bg-white px-6 py-16 text-center">
               <p className="text-base font-semibold">Nothing listed here right now</p>
               <p className="mt-2 text-sm text-muted">
                 Message us. We often have units before they go on the site.
               </p>
-            </div>
+              </div>
+            </>
           )}
         </section>
       </div>
