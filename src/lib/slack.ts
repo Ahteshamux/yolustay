@@ -148,7 +148,26 @@ export async function downloadSlackFile(file: SlackFile) {
 
 /** Opens a modal. Must happen within three seconds of the slash command. */
 export async function openView(triggerId: string, view: Record<string, unknown>) {
-  await slackApi("views.open", { trigger_id: triggerId, view });
+  const res = await slackApi<{ view: { id: string } }>("views.open", { trigger_id: triggerId, view });
+  return res.view.id;
+}
+
+/** Replaces what an open modal shows. Not bound by the three seconds. */
+export async function updateView(viewId: string, view: Record<string, unknown>) {
+  await slackApi("views.update", { view_id: viewId, view });
+}
+
+/**
+ * Answers a slash command through its response_url, which stays valid for 30
+ * minutes, so it still arrives after Slack has given up on the request itself.
+ */
+export async function respondLater(responseUrl: string, body: Record<string, unknown>) {
+  const res = await fetch(responseUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Slack response_url failed: ${res.status}`);
 }
 
 /** The direct-message channel between the bot and one person. */

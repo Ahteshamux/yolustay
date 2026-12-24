@@ -8,7 +8,14 @@ import {
 import { isEmailConfigured, sendInvoiceEmail } from "@/lib/invoice/email";
 import { buildInvoice, rs, validate, type InvoiceInput } from "@/lib/invoice/model";
 import { renderInvoicePdf } from "@/lib/invoice/pdf";
-import { messageUser, openView, sendFileToUser, verifySlackSignature } from "@/lib/slack";
+import {
+  messageUser,
+  openView,
+  respondLater,
+  sendFileToUser,
+  updateView,
+  verifySlackSignature,
+} from "@/lib/slack";
 
 /**
  * Slack → invoice PDF.
@@ -30,6 +37,7 @@ import { messageUser, openView, sendFileToUser, verifySlackSignature } from "@/l
  */
 
 const CALLBACK = "yolu_invoice";
+const OPEN_BUTTON = "yolu_invoice_open";
 const UNIT_TYPES = ["Studio", "1 Bedroom", "2 Bedroom", "3 Bedroom", "4 Bedroom"];
 
 const isAllowed = (userId: string) =>
@@ -56,25 +64,75 @@ export async function POST(request: Request) {
       text: `Sorry, you can't make invoices. Ask the owner to add your member ID \`${userId}\` to SLACK_ALLOWED_USERS.`,
     });
   }
-  try {
-    await openView(form.get("trigger_id") ?? "", await invoiceForm());
-  } catch (error) {
-    console.error("Invoice form failed to open", error);
-    return NextResponse.json({
-      response_type: "ephemeral",
-      text: `The invoice form couldn't open: ${(error as Error).message}. Try /invoice again.`,
-    });
-  }
+  await openInvoiceForm(form.get("trigger_id") ?? "", userId, form.get("response_url"));
   return new NextResponse(null, { status: 200 });
 }
 
 /**
- * Building names from the database, so spellings match the website. The
- * modal has to open within three seconds, so a slow database falls back to
- * a typed field rather than making the command fail.
+ * Opens the form in two steps: an empty "Loading" modal at once, then the
+ * real form once the building names are in.
+ *
+ * Slack's trigger dies three seconds after /invoice is typed, and Hostinger
+ * stops the app after five quiet minutes, so the first command after a lull
+ * also pays for the app starting. Waiting for the database on top of that
+ * lost the race (expired_trigger_id, 24 Dec 2026).
+ *
+ * If it is lost anyway, the person gets a button. Pressing it carries a fresh
+ * trigger to an app that is awake by then.
+ */
+async function openInvoiceForm(triggerId: string, userId: string, responseUrl: string | null | undefined) {
+  let viewId: string;
+  try {
+    viewId = await openView(triggerId, loadingView());
+  } catch (error) {
+    console.error("Invoice form failed to open", error);
+    if (responseUrl) {
+      after(() =>
+        respondLater(responseUrl, openAgainMessage()).catch((e) => console.error("Could not offer the button", e)),
+      );
+    }
+    return;
+  }
+
+  after(async () => {
+    try {
+      await updateView(viewId, await invoiceForm());
+    } catch (error) {
+      console.error("Invoice form failed to load", error);
+      await messageUser(
+        userId,
+        `The invoice form couldn't load: ${(error as Error).message}. Close it and try /invoice again.`,
+      ).catch((e) => console.error("Form failed and could not say so", e));
+    }
+  });
+}
+
+const loadingView = () => ({
+  type: "modal",
+  callback_id: `${CALLBACK}_loading`,
+  title: text("New invoice"),
+  close: text("Cancel"),
+  blocks: [{ type: "section", text: text("Loading the form…") }],
+});
+
+const openAgainMessage = () => ({
+  response_type: "ephemeral",
+  text: "The invoice form is ready now. Press the button to open it.",
+  blocks: [
+    { type: "section", text: text("The invoice form is ready now. Press the button to open it.") },
+    {
+      type: "actions",
+      elements: [{ type: "button", action_id: OPEN_BUTTON, style: "primary", text: text("Open invoice form") }],
+    },
+  ],
+});
+
+/**
+ * Building names from the database, so spellings match the website. A slow
+ * database falls back to a typed field rather than leaving the form loading.
  */
 async function buildingNames() {
-  const slow = new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500));
+  const slow = new Promise<null>((resolve) => setTimeout(() => resolve(null), 5000));
   try {
     const rows = await Promise.race([getBuildings(), slow]);
     return rows?.map((b) => b.name).slice(0, 99) ?? [];
@@ -153,6 +211,13 @@ type StateValue = {
   selected_time?: string | null;
   selected_options?: { value: string }[];
 };
+type ButtonPress = {
+  type: "block_actions";
+  user: { id: string };
+  trigger_id: string;
+  response_url?: string;
+  actions?: { action_id: string }[];
+};
 type Submission = {
   type: string;
   user: { id: string };
@@ -179,8 +244,14 @@ function readForm(values: Submission["view"]["state"]["values"]): InvoiceInput {
   };
 }
 
-async function handleInteraction(payload: Submission) {
-  if (payload.type !== "view_submission" || payload.view?.callback_id !== CALLBACK) {
+async function handleInteraction(payload: Submission | ButtonPress) {
+  if ("actions" in payload) {
+    if (payload.actions?.some((a) => a.action_id === OPEN_BUTTON) && isAllowed(payload.user.id)) {
+      await openInvoiceForm(payload.trigger_id, payload.user.id, payload.response_url);
+    }
+    return new NextResponse(null, { status: 200 });
+  }
+  if (!("view" in payload) || payload.type !== "view_submission" || payload.view?.callback_id !== CALLBACK) {
     return new NextResponse(null, { status: 200 });
   }
   const userId = payload.user.id;
